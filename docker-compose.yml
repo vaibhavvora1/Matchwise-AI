@@ -17,15 +17,20 @@ services:
     image: vaibhavvora11/matchwise-ai-backend:local
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     env_file:
-      - ./backend/.env
+      - path: ./backend/.env
+        required: false
     environment:
       PORT: 3000
       NODE_ENV: development
       MONGO_URI: mongodb://mongo:27017/matchwise
-      CLIENT_URL: http://localhost:8080
+      CLIENT_URL: http://localhost:${FRONTEND_PORT:-8081}
       COOKIE_SECURE: "false"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     depends_on:
       mongo:
         condition: service_healthy
@@ -37,9 +42,13 @@ services:
     image: vaibhavvora11/matchwise-ai-frontend:local
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "127.0.0.1:${FRONTEND_PORT:-8081}:8080"
     environment:
       BACKEND_URL: http://backend:3000
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     depends_on:
       - backend
 
