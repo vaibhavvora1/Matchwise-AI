@@ -1,10 +1,10 @@
-FROM node:24.11.1-alpine3.22 AS dependencies
+FROM node:26.3.0-alpine3.22 AS dependencies
 
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
-FROM node:24.11.1-alpine3.22 AS runtime
+FROM node:26.3.0-alpine3.22 AS runtime
 
 WORKDIR /app
 ENV NODE_ENV=production
