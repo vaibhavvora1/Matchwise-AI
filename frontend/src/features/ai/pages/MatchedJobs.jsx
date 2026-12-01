@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from 'react'
+import { useCallback, useMemo, useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import useAI from '../../../context/useAI'
@@ -36,7 +36,7 @@ const MatchedJobs = () => {
     }
   }, [interestedIds])
 
-  const handleToggleInterest = (jobId) => {
+  const handleToggleInterest = useCallback((jobId) => {
     if (!jobId) return
     setInterestedIds((prev) => {
       const next = new Set(prev)
@@ -47,13 +47,14 @@ const MatchedJobs = () => {
       }
       return next
     })
-  }
+  }, [])
 
   return (
     <PageTransition>
       <SEO
-        title="Matching Jobs — MatchWise AI"
+        title="AI Job Matching | Matched Roles for Your Resume"
         description="View real-time job openings tailored to your AI-optimized resume, skills, and experience level."
+        path="/match-jobs"
         noindex={true}
       />
 

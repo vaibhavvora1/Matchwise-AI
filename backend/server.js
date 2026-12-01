@@ -27,8 +27,6 @@ import express from "express";
 import app from "./src/app.js";
 import connectDB from "./src/config/db.js";
 
-app.use(express.static("public"));
-
 const PORT = process.env.PORT || 3000;
 
 /**

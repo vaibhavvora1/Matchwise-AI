@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import mongoose from "mongoose";
 import usermodel from "../models/user.model.js";
 import BlacklistedAccessToken from "../models/blacklistedAccessToken.model.js";
 import RefreshToken from "../models/refreshToken.model.js";
@@ -22,12 +23,18 @@ import {
  * @returns {import("express").CookieOptions} Express cookie options
  */
 const getCookieOptions = (maxAge) => {
-  const useSecureCookies = process.env.COOKIE_SECURE === "true";
+  // In production (Render runs over HTTPS) cookies must be Secure.
+  // Also respect the explicit COOKIE_SECURE env var so local HTTPS setups work.
+  const useSecureCookies =
+    process.env.NODE_ENV === "production" ||
+    process.env.COOKIE_SECURE === "true";
 
   return {
     httpOnly: true,
     secure: useSecureCookies,
-    sameSite: useSecureCookies ? "none" : "lax",
+    // The browser calls the frontend origin; its Nginx proxy forwards cookies
+    // to the backend, so the refresh flow remains same-site.
+    sameSite: "lax",
     maxAge,
     path: "/",
   };
@@ -40,6 +47,25 @@ const sendAuthError = (res, statusCode, message, code) => {
 const clearAuthCookies = (res) => {
   res.clearCookie("refresh-token", getCookieOptions(0));
   res.clearCookie("csrf-token", getCookieOptions(0));
+};
+
+const normalizeEmail = (value) =>
+  String(value || "")
+    .trim()
+    .toLowerCase();
+
+const escapeRegex = (value) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const findUserByEmailNormalized = async (email, projection) => {
+  const exactMatch = await usermodel.findOne({ email }).select(projection);
+  if (exactMatch) return exactMatch;
+
+  // Fallback for legacy/seeded users saved with mixed-case emails before
+  // schema-level lowercase normalization was enforced.
+  return usermodel
+    .findOne({ email: { $regex: `^${escapeRegex(email)}$`, $options: "i" } })
+    .select(projection);
 };
 
 /**
@@ -55,9 +81,7 @@ const clearAuthCookies = (res) => {
 export async function registerUsercontroller(req, res) {
   try {
     const username = String(req.body.username || "").trim();
-    const email = String(req.body.email || "")
-      .trim()
-      .toLowerCase();
+    const email = normalizeEmail(req.body.email);
     const password = String(req.body.password || "");
 
     if (!username || !email || !password) {
@@ -79,12 +103,18 @@ export async function registerUsercontroller(req, res) {
     }
 
     const existingUser = await usermodel
-      .findOne({ $or: [{ email }, { username }] })
+      .findOne({
+        $or: [
+          { email },
+          { email: { $regex: `^${escapeRegex(email)}$`, $options: "i" } },
+          { username },
+        ],
+      })
       .select("_id");
     if (existingUser) {
       return sendAuthError(
         res,
-        400,
+        409,
         "Username or Email already exists",
         "USER_EXISTS",
       );
@@ -153,7 +183,19 @@ export async function registerUsercontroller(req, res) {
       csrfToken,
     });
   } catch (error) {
-    console.error("[Auth Controller] Register error:", error.message);
+    if (error?.code === 11000) {
+      return sendAuthError(
+        res,
+        409,
+        "Username or Email already exists",
+        "USER_EXISTS",
+      );
+    }
+    console.error("[Auth Controller] Register error:", {
+      name: error?.name,
+      code: error?.code,
+      message: error?.message,
+    });
     return sendAuthError(
       res,
       500,
@@ -175,9 +217,7 @@ export async function registerUsercontroller(req, res) {
  */
 export async function loginUsercontroller(req, res) {
   try {
-    const email = String(req.body.email || "")
-      .trim()
-      .toLowerCase();
+    const email = normalizeEmail(req.body.email);
     const password = String(req.body.password || "");
 
     if (!email || !password) {
@@ -189,10 +229,14 @@ export async function loginUsercontroller(req, res) {
       );
     }
 
-    const user = await usermodel
-      .findOne({ email })
-      .select("_id username email password");
+    const user = await findUserByEmailNormalized(
+      email,
+      "_id username email password isActive",
+    );
     if (!user) {
+      console.warn("[Auth Controller] Login failed: user not found in database", {
+        db: mongoose.connection.name,
+      });
       return sendAuthError(
         res,
         401,
@@ -201,8 +245,23 @@ export async function loginUsercontroller(req, res) {
       );
     }
 
+    if (user.isActive === false) {
+      console.warn("[Auth Controller] Login blocked: inactive user", {
+        userId: String(user._id),
+      });
+      return sendAuthError(
+        res,
+        403,
+        "This account is currently disabled.",
+        "ACCOUNT_DISABLED",
+      );
+    }
+
     const isPasswordMatch = await bcrypt.compare(password, user.password);
     if (!isPasswordMatch) {
+      console.warn("[Auth Controller] Login failed: password mismatch", {
+        userId: String(user._id),
+      });
       return sendAuthError(
         res,
         401,
@@ -363,7 +422,17 @@ export async function refreshUsercontroller(req, res) {
 
     const user = await usermodel.findById(userId).select("_id username email");
     if (!user) {
-      return sendAuthError(res, 401, "User not found.", "USER_NOT_FOUND");
+      console.warn("[Auth Controller] Refresh failed: user record missing", {
+        userId: String(userId),
+        db: mongoose.connection.name,
+      });
+      clearAuthCookies(res);
+      return sendAuthError(
+        res,
+        401,
+        "User account no longer exists for this session. Please log in again.",
+        "USER_NOT_FOUND",
+      );
     }
 
     // Mark the old token as used (short 5-min window before TTL deletes it)

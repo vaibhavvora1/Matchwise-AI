@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import Navbar from '../../../components/layout/Navbar'
 import Footer from '../../../components/layout/Footer'
 import SEO from '../../../components/ui/SEO'
@@ -8,9 +7,10 @@ const CookiePolicy = () => {
   return (
     <PageTransition>
       <SEO
-        title="MatchWise AI — Cookie Policy"
-        description="Learn about the essential cookies and token-based authentication used by MatchWise AI to keep your session secure."
-        canonical="https://matchwiseai.com/cookie-policy"
+        title="Cookie Policy | MatchWise AI Security & Privacy"
+        description="Learn how MatchWise AI uses essential cookies for secure login, ATS analysis, and account protection while respecting your browsing privacy."
+        keywords={['ATS resume checker', 'AI resume builder', 'resume analyzer online']}
+        path="/cookie-policy"
       />
       <Navbar />
 
@@ -51,7 +51,7 @@ const CookiePolicy = () => {
                 marginBottom: '12px',
               }}
             >
-              Cookie Policy
+              Cookie Policy: Essential Security & Privacy
             </h1>
             <p style={{ color: '#64748b', fontSize: '0.9375rem' }}>
               Last updated: August 14, 2026

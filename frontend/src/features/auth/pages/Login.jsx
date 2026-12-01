@@ -38,15 +38,15 @@ const LoginPage = () => {
   return (
     <>
       <SEO
-        title="MatchWise AI — Sign In"
+        title="Sign In | MatchWise AI Resume Platform"
         description="Sign in to your MatchWise AI account to access your saved resume analyses and interview prep dashboard."
-        canonical="https://matchwiseai.com/login"
-        noindex={false}
+        path="/login"
+        noindex={true}
       />
       {/* Header */}
       <div style={{ marginBottom: '32px' }}>
         <p className="section-label" style={{ marginBottom: '12px' }}>Welcome back</p>
-        <h2
+        <h1
           style={{
             fontSize: '1.75rem',
             fontWeight: 800,
@@ -56,7 +56,7 @@ const LoginPage = () => {
           }}
         >
           Sign in to MatchWise AI
-        </h2>
+        </h1>
         <p style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)' }}>
           Enter your email and password to continue.
         </p>

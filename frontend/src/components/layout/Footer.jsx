@@ -3,6 +3,7 @@ import FeedbackButton from '../../features/feedback/components/FeedbackButton'
 
 const FOOTER_NAV = [
   { label: 'Home', href: '/' },
+  { label: 'Blog', href: '/blog' },
   { label: 'About Us', href: '/about' },
   { label: 'Features', href: '/#features' },
   { label: 'Resume Analyzer', href: '/analyze' },

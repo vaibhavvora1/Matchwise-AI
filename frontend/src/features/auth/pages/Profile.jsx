@@ -235,7 +235,7 @@ const ReportModal = ({ item, onClose }) => {
 
 /* ─── Main Component ─── */
 const ProfilePage = () => {
-  const { user, loading: authLoading, handleGetUserProfile, handleLogout, handleLogoutAllDevices } = useAuth()
+  const { user, loading: authLoading, handleLogout, handleLogoutAllDevices } = useAuth()
   const navigate = useNavigate()
   const { toastSuccess, toastError } = useToast()
 
@@ -254,11 +254,6 @@ const ProfilePage = () => {
   const [modalLoading, setModalLoading] = useState(false)
   const [downloadingId, setDownloadingId] = useState(null)
   const historyRef = useRef(null)   // used to scroll history card into view on pagination
-
-  useEffect(() => {
-    handleGetUserProfile().catch(() => {})
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
 
   const fetchHistory = useCallback(async (page = 1, scrollToHistory = false) => {
     // For pagination: dim-in-place. For filter/search changes: full skeleton.
@@ -290,6 +285,8 @@ const ProfilePage = () => {
   }, [search, typeFilter])
 
   useEffect(() => {
+    // This starts the history request when the current filter state changes.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (user) fetchHistory(1)
   }, [user, search, typeFilter, fetchHistory])
 
@@ -412,8 +409,9 @@ const ProfilePage = () => {
   return (
     <>
       <SEO
-        title="MatchWise AI — Profile & History Dashboard"
+        title="User Dashboard & Resume History | MatchWise AI"
         description="View your saved ATS resume analyses, interview prep reports, and account settings."
+        path="/profile"
         noindex={true}
       />
       <Navbar />

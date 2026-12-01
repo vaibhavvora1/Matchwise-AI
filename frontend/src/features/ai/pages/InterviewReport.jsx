@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useMemo, useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import useAI from '../../../context/useAI'
@@ -165,7 +165,16 @@ const InterviewReport = () => {
   const technicalQuestions = Array.isArray(data.technicalQuestions) ? data.technicalQuestions : []
   const behavioralQuestions = Array.isArray(data.behavioralQuestions) ? data.behavioralQuestions : []
   const skillsGaps = Array.isArray(data.skillsGaps) ? data.skillsGaps : []
-  const preparationPlan = Array.isArray(data.preparationPlan) ? data.preparationPlan : []
+  const preparationPlan = Array.isArray(data.preparationPlan)
+    ? data.preparationPlan
+    : MOCK_DATA.preparationPlan
+  const preparationDays = useMemo(
+    () => preparationPlan.map((day) => ({
+      ...day,
+      taskLabels: day.tasks.map((task) => task.task),
+    })),
+    [preparationPlan],
+  )
   const matchScore = typeof data.matchScore === 'number' ? data.matchScore : 0
   const scoreRef = useRef(null)
   const scoreColor = getScoreColor(matchScore)
@@ -231,8 +240,9 @@ const InterviewReport = () => {
   return (
     <PageTransition>
       <SEO
-        title="MatchWise AI — AI Interview Report & Prep"
+        title="AI Interview Preparation Report | MatchWise AI"
         description="Detailed interview preparation report featuring predicted role-specific questions, STAR framework model answers, and a 7-day action roadmap."
+        path="/interview-report"
         noindex={true}
       />
       <Navbar />
@@ -489,13 +499,13 @@ const InterviewReport = () => {
                       </p>
                     </div>
                     <div style={{ maxWidth: '640px' }}>
-                      {preparationPlan.map((day, i) => (
+                      {preparationDays.map((day, i) => (
                         <DayCard
                           key={i}
                           index={i}
                           day={day.day}
                           focus={day.focus}
-                          tasks={day.tasks.map(t => t.task)}
+                          tasks={day.taskLabels}
                         />
                       ))}
                     </div>

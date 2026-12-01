@@ -104,6 +104,8 @@ const ReviewSection = () => {
   }, [])
 
   useEffect(() => {
+    // Loading is an external request; its async result updates the component.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadReviews()
     const intervalId = window.setInterval(() => {
       loadReviews({ silent: true })

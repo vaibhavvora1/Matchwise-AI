@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react'
+import React, { useRef, useEffect } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -14,7 +14,7 @@ const DAY_COLORS = [
   { bg: '#FFF7ED', accent: '#F97316' },
 ]
 
-const DayCard = ({ day, focus, tasks, index }) => {
+const DayCard = React.memo(({ day, focus, tasks, index }) => {
   const cardRef = useRef(null)
   const color = DAY_COLORS[(day - 1) % DAY_COLORS.length]
 
@@ -112,6 +112,8 @@ const DayCard = ({ day, focus, tasks, index }) => {
       </div>
     </div>
   )
-}
+})
+
+DayCard.displayName = 'DayCard'
 
 export default DayCard

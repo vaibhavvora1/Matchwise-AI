@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 
 // Helper to format posted date
@@ -56,7 +56,7 @@ export const getMatchDetails = (score) => {
 }
 
 // ─── Circular Match Score Ring Visual Component ───
-export const MatchScoreRing = ({ score, size = 64 }) => {
+export const MatchScoreRing = React.memo(({ score, size = 64 }) => {
   const match = getMatchDetails(score)
   const strokeWidth = 5
   const radius = (size - strokeWidth) / 2
@@ -121,10 +121,12 @@ export const MatchScoreRing = ({ score, size = 64 }) => {
       </div>
     </div>
   )
-}
+})
+
+MatchScoreRing.displayName = 'MatchScoreRing'
 
 // ─── Main JobMatchCard Component ───
-const JobMatchCard = ({
+const JobMatchCard = React.memo(({
   job = {},
   isInterested = false,
   onToggleInterest = null,
@@ -543,6 +545,8 @@ const JobMatchCard = ({
       </div>
     </motion.article>
   )
-}
+})
+
+JobMatchCard.displayName = 'JobMatchCard'
 
 export default JobMatchCard

@@ -6,6 +6,7 @@ import { getResumeMatchedJobs } from "../services/resumeJobMatchService.js";
 import authMiddleware from "../middleware/auth.middleware.js";
 import { jobMatchRateLimiter } from "../middleware/jobRateLimiter.js";
 import logActivity from "../services/activity.service.js";
+import { dailyUsageLimiter } from "../services/usageQuota.service.js";
 
 const router = express.Router();
 const upload = multer({
@@ -32,6 +33,7 @@ router.post(
   authMiddleware,
   jobMatchRateLimiter,
   upload.single("resume"),
+  dailyUsageLimiter("job_search_daily"),
   async (req, res) => {
     if (!req.file) {
       return res.status(400).json({ message: "Resume file is required." });
@@ -79,6 +81,7 @@ router.post(
   "/match-text",
   authMiddleware,
   jobMatchRateLimiter,
+  dailyUsageLimiter("job_search_daily"),
   async (req, res) => {
     const { resumeText } = req.body;
 

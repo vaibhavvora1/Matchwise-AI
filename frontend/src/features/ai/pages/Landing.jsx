@@ -7,6 +7,8 @@ import Footer from '../../../components/layout/Footer'
 import PageTransition from '../../../components/ui/PageTransition'
 import TextPressure from '../../../components/ui/TextPressure'
 import SEO from '../../../components/ui/SEO'
+import { ALL_KEYWORDS } from '../../../constants/seoKeywords'
+import { SITE_URL } from '../../../constants/site'
 
 /* ─── Product Walkthrough Capabilities ─── */
 const PRODUCT_FEATURES = [
@@ -165,13 +167,25 @@ const Landing = () => {
   const statsRef = useGSAPReveal({ stagger: 0.1, start: 'top 80%' })
   const [activeTab, setActiveTab] = useState(0)
 
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'MatchWise AI',
+    url: SITE_URL,
+    logo: `${SITE_URL}/Hero.png`,
+    description:
+      'AI resume builder, ATS resume checker, and AI interview preparation platform for job seekers.',
+    sameAs: ['https://instagram.com/ivaibhavora'],
+  }
+
   return (
     <PageTransition>
       <SEO
-        title="MatchWise AI — AI Resume Builder, ATS Checker & Mock Interview Coach"
-        description="MatchWise AI is your AI resume builder and ATS resume checker. Optimize your resume, practice role-specific mock interviews, and get hired faster."
-        canonical="https://matchwiseai.com/"
-        noindex={false}
+        title="MatchWise AI | AI Resume Builder & Interview Prep"
+        description="Build ATS friendly resumes, test ATS compatibility, and practice interview questions with MatchWise AI resume builder and interview preparation."
+        keywords={ALL_KEYWORDS}
+        path="/"
+        jsonLd={organizationJsonLd}
       />
       <Navbar />
 
@@ -219,7 +233,7 @@ const Landing = () => {
               {/* Headline with Text Pressure Effect */}
               <div style={{ marginBottom: '26px' }}>
                 <TextPressure
-                  text="Turn job search anxiety into your next job offer."
+                  text="AI Resume Builder & Interview Prep to Get You Hired."
                   accentColor="#d97706"
                   defaultColor="#18181b"
                   textAlign="left"

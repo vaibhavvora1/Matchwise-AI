@@ -157,48 +157,39 @@ const Analyze = () => {
       setAtsResumeData(data)
       navigate('/resume-result')
 
-      // Fire-and-forget: generate the interview analysis in the background
-      // using the resume that was just generated (converted to text) plus
-      // the same JD/SD. The Resume Result page reads isLoadingReport /
-      // interviewReportData from context to enable its "Check Analysis" button.
+      // Fire-and-forget: generate the interview analysis and matching jobs
+      // in parallel because they are independent once the resume text exists.
       const generatedResumeObj = data?.optimizedResume?.resume || data?.resume
       const resumeText = resumeFile ? null : resumeObjectToText(generatedResumeObj)
 
       setIsLoadingReport(true)
-      generateInterviewReport(
-        resumeFile || resumeText,
-        jobDescription,
-        selfDescription,
-      )
-        .then((reportData) => {
-          setInterviewReportData(reportData)
-        })
-        .catch((e) => {
-          console.warn('Background analysis failed:', e?.response?.data?.message || e)
-          setInterviewReportData(null)
-        })
-        .finally(() => {
-          setIsLoadingReport(false)
-        })
-
-      // Fire-and-forget: search for matching job vacancies in the background,
-      // using the generated resume's text. The backend extracts skills/title
-      // itself. The Resume Result page reads jobMatches/isLoadingJobs from
-      // context to render the "Matching Jobs" card without blocking the UI.
       setJobMatches(null)
       setJobsWarning('')
       setIsLoadingJobs(true)
 
-      getMatchingJobs(resumeObjectToText(generatedResumeObj))
-        .then(({ jobs, warning }) => {
+      Promise.allSettled([
+        generateInterviewReport(
+          resumeFile || resumeText,
+          jobDescription,
+          selfDescription,
+        ).then((reportData) => {
+          setInterviewReportData(reportData)
+          return reportData
+        }),
+        getMatchingJobs(resumeObjectToText(generatedResumeObj)).then(({ jobs, warning }) => {
           setJobMatches(jobs)
           setJobsWarning(warning || '')
-        })
+          return { jobs, warning }
+        }),
+      ])
         .catch((e) => {
+          console.warn('Background analysis failed:', e?.response?.data?.message || e)
+          setInterviewReportData(null)
           setJobMatches([])
           setJobsWarning(getErrorMessage(e, 'Job search is temporarily unavailable.'))
         })
         .finally(() => {
+          setIsLoadingReport(false)
           setIsLoadingJobs(false)
         })
     } catch (e) {
@@ -231,8 +222,9 @@ const Analyze = () => {
   return (
     <PageTransition>
       <SEO
-        title="MatchWise AI — Resume & Job Analysis"
+        title="Analyze Profile | AI Resume Builder & ATS Checker"
         description="Analyze your resume against job postings to generate ATS scores, bullet optimizations, and role-specific interview coaching."
+        path="/analyze"
         noindex={true}
       />
       <Navbar />
@@ -252,7 +244,7 @@ const Analyze = () => {
             >
               <p className="section-label" style={{ marginBottom: '8px' }}>Step 1 of 1</p>
               <h1 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.025em', color: 'var(--color-text-primary)', marginBottom: '8px' }}>
-                Analyze Your Profile
+                AI Resume Builder & Profile Analysis
               </h1>
               <p style={{ color: 'var(--color-text-secondary)', fontSize: '1rem' }}>
                 Paste the job description and tell us about yourself. Uploading a resume is optional when generating a new one — but required for the Interview Report.

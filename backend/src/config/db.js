@@ -33,9 +33,10 @@ const loadMongoose = async () => {
 };
 
 const connectDB = async () => {
-  if (!process.env.MONGO_URI) {
+  const mongoUri = process.env.MONGO_URI || process.env.MONGODB_URI;
+  if (!mongoUri) {
     console.error(
-      "MongoDB connection failed: MONGO_URI is missing in backend/.env",
+      "MongoDB connection failed: MONGO_URI (or MONGODB_URI) is missing in environment variables",
     );
     process.exit(1);
   }
@@ -53,11 +54,18 @@ const connectDB = async () => {
   }
 
   try {
-    await mongooseClient.connect(process.env.MONGO_URI, {
+    await mongooseClient.connect(mongoUri, {
       serverSelectionTimeoutMS: 10000,
     });
 
-    console.log("MongoDB connected");
+    const dbName = mongooseClient.connection.name;
+    const dbHost = mongooseClient.connection.host;
+    console.log(`MongoDB connected (host=${dbHost}, db=${dbName})`);
+    if (dbName === "test") {
+      console.warn(
+        "[DB Warning] Connected to default 'test' database. Ensure MONGO_URI includes an explicit database name (e.g. /genai) if your users live in another database.",
+      );
+    }
   } catch (error) {
     console.error("MongoDB connection failed:", error.message);
     process.exit(1);

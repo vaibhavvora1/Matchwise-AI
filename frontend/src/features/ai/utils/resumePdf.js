@@ -1,4 +1,4 @@
-export const handleDownloadPDF = async (resume) => {
+export const createResumePdfBlob = async (resume) => {
   const { default: jsPDF } = await import("jspdf");
 
   const doc = new jsPDF({ unit: "pt", format: "letter" });
@@ -111,6 +111,24 @@ export const handleDownloadPDF = async (resume) => {
     });
   }
 
-  const fileName = (resume.name || "ATS_Resume").trim().replace(/\s+/g, "_");
-  doc.save(`${fileName}.pdf`);
+  return doc.output("blob");
+};
+
+export const getResumePdfFilename = (resume) => {
+  const safeName = (resume?.name || "ATS_Resume").trim().replace(/[^\w-]+/g, "_").slice(0, 80);
+  return `${safeName || "ATS_Resume"}.pdf`;
+};
+
+export const handleDownloadPDF = async (resume) => {
+  const blob = await createResumePdfBlob(resume);
+  downloadResumePdfBlob(blob, resume);
+};
+
+export const downloadResumePdfBlob = (blob, resume) => {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = getResumePdfFilename(resume);
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 };

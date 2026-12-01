@@ -61,10 +61,11 @@ export default function AboutUs() {
   return (
     <main style={{ background: "#FBFAF7", color: "#151812" }}>
       <SEO
-        title="MatchWise AI — About Us"
-        description="Learn about MatchWise AI — built to eliminate job search anxiety through transparent AI resume scoring, bullet optimization, and mock interview coaching."
-        canonical="https://matchwiseai.com/about"
-        noindex={false}
+        title="About MatchWise AI | Resume, ATS & Interview Coaching"
+        description="Learn how MatchWise AI helps job seekers improve resumes, pass ATS filters, and prepare for interviews with honest, practical career coaching."
+        keywords={['AI resume builder', 'ATS resume checker', 'AI interview preparation', 'resume analyzer online']}
+        path="/about"
+
       />
       {/* Hero */}
       <section
@@ -105,7 +106,7 @@ export default function AboutUs() {
             marginBottom: "24px",
           }}
         >
-          Software built to get you the interview, not just look good doing it
+          AI Resume & Interview Prep Software Built to Get You Hired
         </motion.h1>
 
         <motion.p

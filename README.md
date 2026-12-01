@@ -1,113 +1,94 @@
-# Matchwise AI
+# MatchWise AI
 
-An AI-powered career platform that helps users optimize their resumes, match them with job descriptions, analyze ATS scores, and prepare for interviews.
+MatchWise AI is a React/Vite application with an Express API and MongoDB. The
+frontend and backend are built and deployed as separate Docker images; the
+frontend's Nginx server proxies `/api/` requests to the backend.
 
-## Features
+## Local development
 
-- AI Resume Analysis
-- ATS Score Checker
-- Resume vs Job Description Matching
-- Interview Report Generation
-- Job Recommendations
-- Authentication
-- Responsive UI
-- Dashboard
+Copy `backend/.env.example` to `backend/.env` and set MongoDB, JWT, Gemini, and
+RapidAPI values. Do not place API credentials in any frontend environment
+file. Start the API and frontend in separate terminals:
 
-## Tech Stack
-
-### Frontend
-
-- React
-- Vite
-- Tailwind CSS
-- React Router
-- Axios
-
-### Backend
-
-- Node.js
-- Express.js
-- Prisma
-- PostgreSQL
-- Supabase Auth
-- JWT
-- Cloudinary
-
-### AI
-
-- OpenAI API (or your AI provider)
-
-## Folder Structure
-
-```
-MatchwiseAI/
-├── client/
-├── server/
-├── prisma/
-├── public/
-└── README.md
-```
-
-## Installation
-
-### Clone the repository
-
-```bash
-git clone https://github.com/vaibhavvora1/Matchwise-AI.git
-```
-
-### Install dependencies
-
-Frontend
-
-```bash
-cd client
-npm install
+```powershell
+cd backend
+npm ci
 npm run dev
 ```
 
-Backend
-
-```bash
-cd server
-npm install
+```powershell
+cd frontend
+npm ci
 npm run dev
 ```
 
-## Environment Variables
+Vite proxies `/api/` to `http://localhost:3000` by default. To use a different
+local API host, set `API_PROXY_TARGET` in the shell that starts Vite.
 
-Create a `.env` file.
+To run the complete container stack, including a local MongoDB:
 
-```env
-DATABASE_URL=
-SUPABASE_URL=
-SUPABASE_ANON_KEY=
-JWT_SECRET=
-OPENAI_API_KEY=
-CLOUDINARY_CLOUD_NAME=
-CLOUDINARY_API_KEY=
-CLOUDINARY_API_SECRET=
+```powershell
+Copy-Item backend/.env.example backend/.env
+# Set valid local JWT secrets and API keys in backend/.env.
+docker compose up --build
 ```
 
-## Screenshots
+Open <http://localhost:8080>. Compose keeps the API at port 3000 and the
+frontend at port 8080. The backend image serves only API routes; Nginx serves
+the SPA and proxies `/api/` to the backend.
 
-Add screenshots here.
+## Build images
 
-## Roadmap
+```powershell
+docker build -t vaibhavvora11/matchwise-ai-backend:local ./backend
+docker build -t vaibhavvora11/matchwise-ai-frontend:local ./frontend
+```
 
-- Resume Builder
-- ATS Resume Scanner
-- AI Mock Interview
-- Job Tracking
-- Company Dashboard
-- Admin Panel
+The frontend image requires the runtime environment variable `BACKEND_URL`,
+which must be the backend origin without a trailing slash (for example,
+`https://<backend-service>.onrender.com`). It is substituted into Nginx at
+container startup and is never compiled into the JavaScript bundle.
 
-## Contributing
+## Render deployment
 
-Pull requests are welcome.
+Create two Render **Web Services** using the Docker runtime:
 
-## Author
+1. **Backend service** — use the `vaibhavvora11/matchwise-ai-backend` image.
+   Set `NODE_ENV=production`, `COOKIE_SECURE=true`, `MONGO_URI`,
+   `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `GOOGLE_GENAI_API_KEY`,
+   `RAPID_API_KEY`, and `CLIENT_URL` to the public frontend service URL. Let
+   Render provide `PORT`; the image defaults to port 3000 locally.
+   Configure health checks to use `/api/health`.
+2. **Frontend service** — use the `vaibhavvora11/matchwise-ai-frontend` image.
+   Set `BACKEND_URL` to the backend service's public origin, without a trailing
+   slash. Nginx listens on Render's `PORT` (8080 by default locally); expose
+   the service through Render's HTTPS endpoint.
 
-**Vaibhav Vora**
+The frontend makes same-origin requests. Nginx forwards those requests to the
+backend, including the browser's frontend `Origin`; therefore `CLIENT_URL`
+must exactly match the frontend's public origin. Refresh and CSRF cookies are
+host-only cookies for the frontend hostname, remain `HttpOnly`/`Secure` as
+configured by the API, and are forwarded transparently by Nginx. Do not set a
+cookie `Domain` attribute.
 
-GitHub: <https://github.com/vaibhavvora1>
+## CI/CD setup
+
+GitHub Actions runs backend/frontend checks, secret scanning, filesystem
+scanning, and Dockerfile linting. To enable publishing and deployment, add
+these repository secrets:
+
+- `DOCKERHUB_USERNAME` — Docker Hub username
+- `DOCKERHUB_TOKEN` — Docker Hub access token (not the account password)
+- `RENDER_BACKEND_DEPLOY_HOOK` — backend Render deploy hook
+- `RENDER_FRONTEND_DEPLOY_HOOK` — frontend Render deploy hook
+
+The CD workflow publishes both images with the commit SHA and `latest` tags,
+scans them before publishing, then deploys the backend before the frontend.
+The workflow uses the GitHub `production` environment for deployment approval.
+
+## Environment files
+
+`backend/.env.example` contains placeholders for local API configuration.
+`frontend/.env.example` only documents the public site URL used for SEO. Never
+put API keys, JWT secrets, MongoDB credentials, or deploy credentials in
+`VITE_*` variables: Vite embeds those values in public browser assets.

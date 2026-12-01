@@ -24,5 +24,5 @@ export async function getApprovedReviews({ page = 1, limit = 6 } = {}) {
 
 // NOTE: Admin feedback functions (getAdminFeedback, updateFeedbackStatus, deleteFeedback)
 // have been removed from the public application.
-// Feedback administration is handled exclusively by the Admin Server at localhost:4000.
-// Use the Admin Panel at localhost:3001 to manage feedback.
+// Feedback administration is handled exclusively by the Admin Server (local dev: port 4000).
+// Use the Admin Panel (local dev: port 3001) to manage feedback.

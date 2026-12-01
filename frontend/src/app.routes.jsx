@@ -2,14 +2,14 @@
 import { createBrowserRouter } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 
-// ─── Auth pages (existing, kept intact) ───
-import Register from './features/auth/pages/Register'
-import Login from './features/auth/pages/Login'
+// ─── Auth layout and route-level pages ───
 import AuthShell from './features/auth/pages/Authshell'
 import SecureRoute from './features/auth/components/SecureRoute'
-import ErrorPage from './features/auth/pages/Error.page'
 
 // ─── AI pages (lazy loaded) ───
+const Register = lazy(() => import('./features/auth/pages/Register'))
+const Login = lazy(() => import('./features/auth/pages/Login'))
+const ErrorPage = lazy(() => import('./features/auth/pages/Error.page'))
 const Landing = lazy(() => import('./features/ai/pages/Landing'))
 const Analyze = lazy(() => import('./features/ai/pages/Analyze'))
 const ResumeResult = lazy(() => import('./features/ai/pages/ResumeResult'))
@@ -24,6 +24,8 @@ const Contact = lazy(() => import('./features/ai/pages/Contact'))
 const PrivacyPolicy = lazy(() => import('./features/ai/pages/PrivacyPolicy'))
 const Terms = lazy(() => import('./features/ai/pages/Terms'))
 const CookiePolicy = lazy(() => import('./features/ai/pages/CookiePolicy'))
+const BlogList = lazy(() => import('./features/blog/pages/BlogList'))
+const BlogPost = lazy(() => import('./features/blog/pages/BlogPost'))
 // ─── Loading fallback ───
 const PageLoader = () => (
   <div style={{
@@ -121,6 +123,22 @@ export const Router = createBrowserRouter([
 
   // ─── Static / info routes (public, footer links) ───
   {
+    path: '/blog',
+    element: (
+      <Suspense fallback={<PageLoader />}>
+        <BlogList />
+      </Suspense>
+    ),
+  },
+  {
+    path: '/blog/:slug',
+    element: (
+      <Suspense fallback={<PageLoader />}>
+        <BlogPost />
+      </Suspense>
+    ),
+  },
+  {
     path: '/about',
     element: (
       <Suspense fallback={<PageLoader />}>
@@ -173,14 +191,32 @@ export const Router = createBrowserRouter([
   {
     element: <AuthShell />,
     children: [
-      { path: '/login', element: <Login /> },
-      { path: '/register', element: <Register /> },
+      {
+        path: '/login',
+        element: (
+          <Suspense fallback={<PageLoader />}>
+            <Login />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/register',
+        element: (
+          <Suspense fallback={<PageLoader />}>
+            <Register />
+          </Suspense>
+        ),
+      },
     ],
   },
 
   // ─── 404 ───
   {
     path: '*',
-    element: <ErrorPage />,
+    element: (
+      <Suspense fallback={<PageLoader />}>
+        <ErrorPage />
+      </Suspense>
+    ),
   },
 ])

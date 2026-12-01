@@ -1,6 +1,7 @@
 import { Router } from "express";
 import multer from "multer";
 import authMiddleware from "../middleware/auth.middleware.js";
+import { dailyUsageLimiter } from "../services/usageQuota.service.js";
 import validateRequest from "../middleware/validate.middleware.js";
 import {
   generateResumeSchema,
@@ -25,6 +26,7 @@ aiRouter.post(
   authMiddleware,
   upload.single("resume"),
   validateRequest(analyzeResumeSchema),
+  dailyUsageLimiter("career_ai_daily"),
   generateInterviewReportController,
 );
 
@@ -40,6 +42,7 @@ aiRouter.post(
   authMiddleware,
   upload.single("resume"),
   validateRequest(generateResumeSchema),
+  dailyUsageLimiter("career_ai_daily"),
   generateATSResumeController,
 );
 

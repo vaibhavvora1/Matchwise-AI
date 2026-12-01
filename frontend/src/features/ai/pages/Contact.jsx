@@ -60,9 +60,10 @@ const Contact = () => {
   return (
     <PageTransition>
       <SEO
-        title="MatchWise AI — Contact & Support"
-        description="Need help with resume analysis or job matching? Contact MatchWise AI support via helpline 8153875076 or Instagram @ivaibhavora."
-        canonical="https://matchwiseai.com/contact"
+        title="MatchWise AI Support | Resume & Interview Help"
+        description="Need help with resume feedback, ATS scoring, or interview prep? Contact MatchWise AI support for direct answers and practical next steps."
+        keywords={['ATS resume checker', 'AI resume builder', 'AI interview preparation', 'resume analyzer online']}
+        path="/contact"
       />
       <Navbar />
 
@@ -103,7 +104,7 @@ const Contact = () => {
                 marginBottom: '16px',
               }}
             >
-              MatchWise AI Support
+              MatchWise AI Support: Resume & Interview Help
             </h1>
             <p style={{ color: '#64748b', fontSize: '1.05rem', maxWidth: '620px', margin: '0 auto', lineHeight: 1.6 }}>
               Have questions about your resume score, ATS optimization, or account settings? Reach out to our dedicated support team.

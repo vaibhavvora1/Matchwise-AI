@@ -44,15 +44,15 @@ const RegisterPage = () => {
   return (
     <>
       <SEO
-        title="MatchWise AI — Create Account"
+        title="Create Account | MatchWise AI Resume Platform"
         description="Create a free MatchWise AI account to start optimizing your resume and preparing for target job interviews."
-        canonical="https://matchwiseai.com/register"
-        noindex={false}
+        path="/register"
+        noindex={true}
       />
       {/* Header */}
       <div style={{ marginBottom: '32px' }}>
         <p className="section-label" style={{ marginBottom: '12px' }}>Get started</p>
-        <h2
+        <h1
           style={{
             fontSize: '1.75rem',
             fontWeight: 800,
@@ -62,7 +62,7 @@ const RegisterPage = () => {
           }}
         >
           Create your account
-        </h2>
+        </h1>
         <p style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)' }}>
           Sign up with your username, email, and password.
         </p>

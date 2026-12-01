@@ -1,24 +1,14 @@
-import axios from "axios";
+﻿import axios from "axios";
 
 /**
- * Resolves the base URL for API requests.
- * Supports:
- * - Host URL: "http://localhost:3000" -> "http://localhost:3000/api"
- * - Full URL with /api: "http://localhost:3000/api" -> "http://localhost:3000/api"
- * - Remote backend URL: "http://backend.example.com" -> "http://backend.example.com/api"
- * - Relative / empty (same-origin container / reverse proxy): "" -> "/api"
+ * API base URL strategy:
+ *  - Production (single-origin app): frontend and backend share the same
+ *    origin, so all API calls use the relative path "/api".
+ *  - Local development: the same relative URL works through the local proxy,
+ *    and no hardcoded production hostname is embedded in the client bundle.
  */
-const getBaseUrl = () => {
-  const envUrl = import.meta.env.VITE_API_URL;
-  if (!envUrl || !envUrl.trim()) {
-    return "/api";
-  }
-  const cleanUrl = envUrl.trim().replace(/\/+$/, "");
-  return cleanUrl.endsWith("/api") ? cleanUrl : `${cleanUrl}/api`;
-};
-
 const api = axios.create({
-  baseURL: getBaseUrl(),
+  baseURL: "/api",
   timeout: 120000,
   withCredentials: true,
 });

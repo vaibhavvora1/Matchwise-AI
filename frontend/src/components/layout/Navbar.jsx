@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useAuth } from '../../features/auth/hooks/userAuth'
@@ -7,6 +7,7 @@ const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Analyze', href: '/analyze' },
   { label: 'Features', href: '/#features' },
+  { label: 'Blog', href: '/blog' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Support', href: '/contact' },
 ]
@@ -30,6 +31,7 @@ const Navbar = () => {
   // mobileOpen itself, or opening the menu re-triggers this and closes
   // it again on the same tick.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMobileOpen(false)
   }, [location.pathname, location.hash])
 
@@ -37,10 +39,16 @@ const Navbar = () => {
   useEffect(() => {
     try {
       document.body.style.overflow = mobileOpen ? 'hidden' : ''
-    } catch (e) {
-      // ignore in environments without document
+    } catch {
+      // The document body may not be available in non-browser renders.
     }
-    return () => { try { document.body.style.overflow = '' } catch (e) {} }
+    return () => {
+      try {
+        document.body.style.overflow = ''
+      } catch {
+        // The document body may not be available in non-browser renders.
+      }
+    }
   }, [mobileOpen])
 
   const shouldReduceMotion = useReducedMotion()

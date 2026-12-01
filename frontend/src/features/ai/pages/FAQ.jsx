@@ -125,9 +125,10 @@ const FAQ = () => {
   return (
     <PageTransition>
       <SEO
-        title="MatchWise AI — Frequently Asked Questions (FAQ)"
-        description="Find answers to common questions about MatchWise AI resume analysis, ATS compatibility scoring, job matching logic, and interview preparation."
-        canonical="https://matchwiseai.com/faq"
+        title="MatchWise AI FAQ | Resume, ATS & Interview Questions"
+        description="Find clear answers about MatchWise AI resume analysis, ATS compatibility checks, job matching, interview prep, privacy, and support."
+        keywords={['ATS resume checker', 'AI resume builder', 'mock interview questions AI', 'resume score checker']}
+        path="/faq"
       />
       <Navbar />
 
@@ -168,7 +169,7 @@ const FAQ = () => {
                 marginBottom: '16px',
               }}
             >
-              Frequently Asked Questions
+              Frequently Asked Questions: AI Resume & Interview Prep
             </h1>
             <p style={{ color: '#64748b', fontSize: '1.05rem', maxWidth: '640px', margin: '0 auto', lineHeight: 1.6 }}>
               Have questions about MatchWise AI? Find clear answers regarding our resume analyzer, job match score, interview report, and account security.

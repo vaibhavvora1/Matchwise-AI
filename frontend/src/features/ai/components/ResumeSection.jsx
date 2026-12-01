@@ -1,5 +1,3 @@
-import React from 'react';
-
 const SECTION_CONTAINER_STYLE = { marginBottom: '28px' };
 const HEADER_CONTAINER_STYLE = {
   display: 'flex',
@@ -17,7 +15,7 @@ const HEADER_TITLE_STYLE = {
   color: 'var(--color-text-primary)',
 };
 
-const ResumeSection = React.memo(({ title, children }) => {
+const ResumeSection = ({ title, children }) => {
   return (
     <div style={SECTION_CONTAINER_STYLE}>
       <div style={HEADER_CONTAINER_STYLE}>
@@ -28,8 +26,6 @@ const ResumeSection = React.memo(({ title, children }) => {
       {children}
     </div>
   );
-});
-
-ResumeSection.displayName = 'ResumeSection';
+};
 
 export default ResumeSection;

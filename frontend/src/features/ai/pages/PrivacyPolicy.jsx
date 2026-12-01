@@ -8,9 +8,10 @@ const PrivacyPolicy = () => {
   return (
     <PageTransition>
       <SEO
-        title="MatchWise AI — Privacy Policy"
-        description="Learn how MatchWise AI protects your personal information, processes uploaded resumes in memory, and keeps your career data secure."
-        canonical="https://matchwiseai.com/privacy"
+        title="Privacy Policy | MatchWise AI Resume Data Safety"
+        description="Review how MatchWise AI protects resume uploads, account details, ATS analysis data, and job search information while keeping your career data secure."
+        keywords={['AI resume builder', 'ATS resume checker', 'resume analyzer online']}
+        path="/privacy"
       />
       <Navbar />
 
@@ -51,7 +52,7 @@ const PrivacyPolicy = () => {
                 marginBottom: '12px',
               }}
             >
-              Privacy Policy
+              Privacy Policy: Resume & Career Data Protection
             </h1>
             <p style={{ color: '#64748b', fontSize: '0.9375rem' }}>
               Last updated: August 14, 2026

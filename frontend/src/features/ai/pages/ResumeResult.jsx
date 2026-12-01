@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useAI from '../../../context/useAI';
 import Navbar from '../../../components/layout/Navbar';
@@ -15,7 +15,7 @@ import ResumeSidebar from '../components/ResumeSidebar';
 
 import { normalizeAtsData } from '../utils/normalizeAtsData';
 import { buildPlainText } from '../utils/buildPlainText';
-import { handleDownloadPDF } from '../utils/resumePdf';
+import { createResumePdfBlob, downloadResumePdfBlob } from '../utils/resumePdf';
 
 const GRID_CONTAINER_STYLE = {
   display: 'grid',
@@ -44,6 +44,19 @@ const ResumeResult = () => {
   const atsReport = data.atsReport;
 
   const score = useMemo(() => atsReport.score || 0, [atsReport.score]);
+  const resumePdfCache = useRef({ resume: null, blob: null });
+
+  const getResumeBlob = useCallback(() => {
+    if (resumePdfCache.current.resume !== resume) resumePdfCache.current = { resume, blob: null };
+    if (!resumePdfCache.current.blob) {
+      const pending = createResumePdfBlob(resume);
+      resumePdfCache.current.blob = pending.catch((error) => {
+        if (resumePdfCache.current.resume === resume) resumePdfCache.current.blob = null;
+        throw error;
+      });
+    }
+    return resumePdfCache.current.blob;
+  }, [resume]);
 
   // ─── Kick off job matching once, using the newly generated (optimized) resume text ───
   useEffect(() => {
@@ -104,9 +117,9 @@ const ResumeResult = () => {
   }, [resume]);
 
   // ─── Download as .pdf ───
-  const handleDownload = useCallback(() => {
-    handleDownloadPDF(resume);
-  }, [resume]);
+  const handleDownload = useCallback(async () => {
+    downloadResumePdfBlob(await getResumeBlob(), resume);
+  }, [getResumeBlob, resume]);
 
   if (isLoadingResume) {
     return (
@@ -124,8 +137,9 @@ const ResumeResult = () => {
   return (
     <PageTransition>
       <SEO
-        title="MatchWise AI — Optimized Resume Result"
+        title="ATS Resume Builder Result | MatchWise AI"
         description="Your AI-optimized resume is ready with custom bullet enhancements, ATS score breakdown, and job recommendations."
+        path="/resume-result"
         noindex={true}
       />
       <Navbar />

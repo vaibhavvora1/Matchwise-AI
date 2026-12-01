@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import Navbar from '../../../components/layout/Navbar'
 import Footer from '../../../components/layout/Footer'
 import SEO from '../../../components/ui/SEO'
@@ -8,9 +7,10 @@ const Terms = () => {
   return (
     <PageTransition>
       <SEO
-        title="MatchWise AI — Terms & Conditions"
-        description="Read the Terms and Conditions for using MatchWise AI resume analysis, job matching, and interview preparation platform."
-        canonical="https://matchwiseai.com/terms"
+        title="Terms & Conditions | MatchWise AI Platform Agreement"
+        description="Read the MatchWise AI service agreement covering resume analysis, ATS checks, interview prep, account access, and responsible platform use."
+        keywords={['AI resume builder', 'ATS friendly resume', 'AI interview preparation']}
+        path="/terms"
       />
       <Navbar />
 
@@ -51,7 +51,7 @@ const Terms = () => {
                 marginBottom: '12px',
               }}
             >
-              Terms & Conditions
+              Terms & Conditions: AI Resume & Career Services
             </h1>
             <p style={{ color: '#64748b', fontSize: '0.9375rem' }}>
               Last updated: August 14, 2026

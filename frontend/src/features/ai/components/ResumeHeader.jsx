@@ -1,6 +1,4 @@
-import React from 'react';
-
-const ResumeHeader = React.memo(({ children }) => {
+const ResumeHeader = ({ children }) => {
   return (
     <div style={{ background: 'var(--color-surface)', borderBottom: '1px solid var(--color-border)', padding: '40px 0' }}>
       <div className="container">
@@ -16,8 +14,6 @@ const ResumeHeader = React.memo(({ children }) => {
       </div>
     </div>
   );
-});
-
-ResumeHeader.displayName = 'ResumeHeader';
+};
 
 export default ResumeHeader;

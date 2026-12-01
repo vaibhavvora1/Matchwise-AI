@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * TextPressure Component
@@ -40,6 +40,7 @@ export default function TextPressure({
     if (!canHover || prefersReduced) {
       // Ensure a clean state for touch/reduced-motion devices
       mousePos.current = { x: -1000, y: -1000 }
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsHovered(false)
       return
     }
@@ -78,7 +79,7 @@ export default function TextPressure({
 
     if (!canHover || prefersReduced) {
       // Apply a lightweight static rendering: set base weight & color and skip RAF loop
-      lettersRef.current.forEach((el, idx) => {
+      lettersRef.current.forEach((el) => {
         if (!el) return
         const w = Math.round(minWeight)
         el.style.fontWeight = w

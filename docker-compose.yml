@@ -1,31 +1,47 @@
 services:
-  # ─── Public Application (MatchWise AI) ────────────────────────────────────
-  app:
+  mongo:
+    image: mongo:8.0.5
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
     build:
-      context: .
+      context: ./backend
       dockerfile: Dockerfile
-      args:
-        - VITE_API_URL=${VITE_API_URL:-http://MatchwiseAI-1052301444.ap-south-1.elb.amazonaws.com}
-    container_name: matchwise-app
+    image: vaibhavvora11/matchwise-ai-backend:local
     restart: unless-stopped
     ports:
       - "3000:3000"
+    env_file:
+      - ./backend/.env
     environment:
-      - PORT=3000
-      - NODE_ENV=production
-      - MONGO_URI=${MONGODB_URI:-${MONGO_URI}}
-      - CLIENT_URL=http://MatchwiseAI-1052301444.ap-south-1.elb.amazonaws.com
-      - COOKIE_SECURE=false
-      - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET}
-      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
-      - ACCESS_TOKEN_EXPIRY=${ACCESS_TOKEN_EXPIRY:-15m}
-      - REFRESH_TOKEN_EXPIRY=${REFRESH_TOKEN_EXPIRY:-7d}
-      - BCRYPT_SALT_ROUNDS=${BCRYPT_SALT_ROUNDS:-12}
-      - GOOGLE_GENAI_API_KEY=${GOOGLE_GENAI_API_KEY}
-      - RAPID_API_KEY=${RAPID_API_KEY}
-    networks:
-      - matchwise-network
+      PORT: 3000
+      NODE_ENV: development
+      MONGO_URI: mongodb://mongo:27017/matchwise
+      CLIENT_URL: http://localhost:8080
+      COOKIE_SECURE: "false"
+    depends_on:
+      mongo:
+        condition: service_healthy
 
-networks:
-  matchwise-network:
-    driver: bridge
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: vaibhavvora11/matchwise-ai-frontend:local
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      BACKEND_URL: http://backend:3000
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
