@@ -15,3 +15,6 @@ COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=builder /app/dist /usr/share/nginx/html
 
 EXPOSE 8080
+
+# Explicitly run the production container as non-root.
+USER 101
