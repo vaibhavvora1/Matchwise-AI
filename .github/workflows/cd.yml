@@ -17,9 +17,9 @@ jobs:
   ci:
     name: Run CI before deployment
     uses: ./.github/workflows/ci.yml
+    if: github.ref == 'refs/heads/main'
     permissions:
       contents: read
-    timeout-minutes: 60
 
   build-and-scan:
     name: Build and scan ${{ matrix.name }}
