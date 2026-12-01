@@ -3,8 +3,8 @@
   "Trivy": {
     "Version": "0.76.2"
   },
-  "ReportID": "01a230a1-d6bf-796b-b99c-c157d7090e4f",
-  "CreatedAt": "2026-12-01T08:04:02.367621596Z",
+  "ReportID": "01a230be-6f31-724c-bcff-52c106555b61",
+  "CreatedAt": "2026-12-01T08:35:16.401155366Z",
   "ArtifactName": "/workspace/admin/client/Dockerfile",
   "ArtifactType": "filesystem",
   "Results": [

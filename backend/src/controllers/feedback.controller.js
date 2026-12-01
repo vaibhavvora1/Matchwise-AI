@@ -4,6 +4,7 @@ import Feedback, {
 } from "../models/feedback.model.js";
 import usermodel from "../models/user.model.js";
 import logActivity from "../services/activity.service.js";
+import { sendFeedbackNotification } from "../services/feedbackEmail.service.js";
 
 const MIN_MESSAGE_LENGTH = 10;
 const MAX_MESSAGE_LENGTH = 2000;
@@ -41,8 +42,10 @@ const parsePageLimit = (query, defaultLimit) => {
 
 const validateFeedbackPayload = (body) => {
   const rating = Number(body?.rating);
-  const type = String(body?.type || "").trim();
-  const message = normalizeMessage(body?.message);
+  const type = typeof body?.type === "string" ? body.type.trim() : "";
+  const message = normalizeMessage(
+    typeof body?.message === "string" ? body.message : "",
+  );
   const errors = [];
 
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
@@ -107,7 +110,7 @@ export async function createFeedbackController(req, res) {
     if (req.user?.id) {
       user = await usermodel
         .findById(req.user.id)
-        .select("_id username isActive")
+        .select("_id username email isActive")
         .lean();
 
       // If the account lookup fails, continue as anonymous rather than erroring
@@ -149,6 +152,26 @@ export async function createFeedbackController(req, res) {
       status: "pending",
     });
 
+    try {
+      const notificationResult = await sendFeedbackNotification({ feedback, user });
+      console.info("[Feedback Notification] Delivery accepted.", {
+        feedbackId: String(feedback._id),
+        acceptedCount: notificationResult.accepted.length,
+      });
+    } catch (notificationError) {
+      const errorCode =
+        typeof notificationError?.code === "string" &&
+        /^[A-Z0-9_-]{1,40}$/i.test(notificationError.code)
+          ? notificationError.code
+          : "DELIVERY_FAILED";
+
+      // Never log SMTP responses, credentials, addresses, or feedback content.
+      console.error("[Feedback Notification] Delivery failed.", {
+        feedbackId: String(feedback._id),
+        errorCode,
+      });
+    }
+
     if (user?._id) {
       logActivity({
         userId: user._id,
@@ -174,7 +197,12 @@ export async function createFeedbackController(req, res) {
       },
     });
   } catch (error) {
-    console.error("[Feedback Controller] Create error:", error.message);
+    console.error("[Feedback Controller] Create error:", {
+      errorCode:
+        typeof error?.code === "string" && /^[A-Z0-9_-]{1,40}$/i.test(error.code)
+          ? error.code
+          : "FEEDBACK_CREATE_FAILED",
+    });
     return sendError(
       res,
       500,

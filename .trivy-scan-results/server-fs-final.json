@@ -3,8 +3,8 @@
   "Trivy": {
     "Version": "0.76.2"
   },
-  "ReportID": "01a230a3-ab84-705a-9296-b32125dcbb8f",
-  "CreatedAt": "2026-12-01T08:06:02.372031774Z",
+  "ReportID": "01a230bf-4ce7-7ee3-af76-eb9381912298",
+  "CreatedAt": "2026-12-01T08:36:13.159980602Z",
   "ArtifactName": "/workspace/admin/server",
   "ArtifactType": "filesystem",
   "Results": [
@@ -18,7 +18,7 @@
           "Name": "bcrypt",
           "Identifier": {
             "PURL": "pkg:npm/bcrypt@6.0.0",
-            "UID": "fc917c2d683abec3"
+            "UID": "595bbb066fc210c6"
           },
           "Version": "6.0.0",
           "Licenses": [
@@ -31,8 +31,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 158,
-              "EndLine": 171
+              "StartLine": 168,
+              "EndLine": 181
             }
           ],
           "AnalyzedBy": "npm"
@@ -42,7 +42,7 @@
           "Name": "compression",
           "Identifier": {
             "PURL": "pkg:npm/compression@1.8.2",
-            "UID": "cf6e61d16a5d5991"
+            "UID": "99235fc1cfbfabc1"
           },
           "Version": "1.8.2",
           "Licenses": [
@@ -61,8 +61,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 359,
-              "EndLine": 381
+              "StartLine": 371,
+              "EndLine": 393
             }
           ],
           "AnalyzedBy": "npm"
@@ -72,7 +72,7 @@
           "Name": "cookie-parser",
           "Identifier": {
             "PURL": "pkg:npm/cookie-parser@1.4.7",
-            "UID": "ab09df021608c532"
+            "UID": "27a5252a91ce8965"
           },
           "Version": "1.4.7",
           "Licenses": [
@@ -85,8 +85,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 420,
-              "EndLine": 432
+              "StartLine": 425,
+              "EndLine": 437
             }
           ],
           "AnalyzedBy": "npm"
@@ -96,7 +96,7 @@
           "Name": "cors",
           "Identifier": {
             "PURL": "pkg:npm/cors@2.8.6",
-            "UID": "2d916acfa6310f77"
+            "UID": "64a09d7d1a293592"
           },
           "Version": "2.8.6",
           "Licenses": [
@@ -109,8 +109,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 439,
-              "EndLine": 455
+              "StartLine": 444,
+              "EndLine": 460
             }
           ],
           "AnalyzedBy": "npm"
@@ -120,7 +120,7 @@
           "Name": "dotenv",
           "Identifier": {
             "PURL": "pkg:npm/dotenv@17.4.2",
-            "UID": "9bfaa1f8398c539c"
+            "UID": "9607c9a584ae6548"
           },
           "Version": "17.4.2",
           "Licenses": [
@@ -129,8 +129,8 @@
           "Relationship": "direct",
           "Locations": [
             {
-              "StartLine": 484,
-              "EndLine": 495
+              "StartLine": 489,
+              "EndLine": 500
             }
           ],
           "AnalyzedBy": "npm"
@@ -140,7 +140,7 @@
           "Name": "express",
           "Identifier": {
             "PURL": "pkg:npm/express@5.2.1",
-            "UID": "9b0e4d53faa69204"
+            "UID": "72be6330845dd852"
           },
           "Version": "5.2.1",
           "Licenses": [
@@ -179,8 +179,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 695,
-              "EndLine": 737
+              "StartLine": 700,
+              "EndLine": 742
             }
           ],
           "AnalyzedBy": "npm"
@@ -190,7 +190,7 @@
           "Name": "express-rate-limit",
           "Identifier": {
             "PURL": "pkg:npm/express-rate-limit@8.6.2",
-            "UID": "ac1433eb92e80b4b"
+            "UID": "5e6c20673c227bc4"
           },
           "Version": "8.6.2",
           "Licenses": [
@@ -204,8 +204,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 738,
-              "EndLine": 756
+              "StartLine": 743,
+              "EndLine": 761
             }
           ],
           "AnalyzedBy": "npm"
@@ -215,7 +215,7 @@
           "Name": "helmet",
           "Identifier": {
             "PURL": "pkg:npm/helmet@8.3.0",
-            "UID": "e553e3596811f6fb"
+            "UID": "cfcecb11e4c18e68"
           },
           "Version": "8.3.0",
           "Licenses": [
@@ -224,8 +224,8 @@
           "Relationship": "direct",
           "Locations": [
             {
-              "StartLine": 1007,
-              "EndLine": 1018
+              "StartLine": 1012,
+              "EndLine": 1023
             }
           ],
           "AnalyzedBy": "npm"
@@ -235,7 +235,7 @@
           "Name": "jsonwebtoken",
           "Identifier": {
             "PURL": "pkg:npm/jsonwebtoken@9.0.3",
-            "UID": "6593941e14f916b7"
+            "UID": "205e7c47f086390e"
           },
           "Version": "9.0.3",
           "Licenses": [
@@ -256,8 +256,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1138,
-              "EndLine": 1159
+              "StartLine": 1143,
+              "EndLine": 1164
             }
           ],
           "AnalyzedBy": "npm"
@@ -267,7 +267,7 @@
           "Name": "mongoose",
           "Identifier": {
             "PURL": "pkg:npm/mongoose@8.24.7",
-            "UID": "e15a2e8d32f272ab"
+            "UID": "e4015bec1d4bd06e"
           },
           "Version": "8.24.7",
           "Licenses": [
@@ -285,8 +285,41 @@
           ],
           "Locations": [
             {
-              "StartLine": 1372,
-              "EndLine": 1393
+              "StartLine": 1381,
+              "EndLine": 1402
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "nodemon@3.1.14",
+          "Name": "nodemon",
+          "Identifier": {
+            "PURL": "pkg:npm/nodemon@3.1.14",
+            "UID": "d3f0e888cd74460d"
+          },
+          "Version": "3.1.14",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "chokidar@3.6.0",
+            "debug@4.4.3",
+            "ignore-by-default@1.0.1",
+            "minimatch@11.0.10",
+            "pstree.remy@1.1.8",
+            "semver@7.8.5",
+            "simple-update-notifier@2.0.0",
+            "supports-color@5.5.0",
+            "touch@3.1.1",
+            "undefsafe@2.0.5"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1488,
+              "EndLine": 1516
             }
           ],
           "AnalyzedBy": "npm"
@@ -296,7 +329,7 @@
           "Name": "socket.io",
           "Identifier": {
             "PURL": "pkg:npm/socket.io@4.8.3",
-            "UID": "20c986acd1662c4f"
+            "UID": "17458a7331e87f5b"
           },
           "Version": "4.8.3",
           "Licenses": [
@@ -314,8 +347,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1958,
-              "EndLine": 1975
+              "StartLine": 1967,
+              "EndLine": 1984
             }
           ],
           "AnalyzedBy": "npm"
@@ -325,7 +358,7 @@
           "Name": "zod",
           "Identifier": {
             "PURL": "pkg:npm/zod@4.6.6",
-            "UID": "cb59ead33bbaba"
+            "UID": "1c4bc3a78034f193"
           },
           "Version": "4.6.6",
           "Licenses": [
@@ -334,8 +367,30 @@
           "Relationship": "direct",
           "Locations": [
             {
-              "StartLine": 2297,
-              "EndLine": 2305
+              "StartLine": 2306,
+              "EndLine": 2314
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@isaacs/nonrecursive-glob-match@1.1.0",
+          "Name": "@isaacs/nonrecursive-glob-match",
+          "Identifier": {
+            "PURL": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.0",
+            "UID": "357e2c29ebb228d5"
+          },
+          "Version": "1.1.0",
+          "Dev": true,
+          "Licenses": [
+            "BlueOak-1.0.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 29,
+              "EndLine": 35
             }
           ],
           "AnalyzedBy": "npm"
@@ -345,7 +400,7 @@
           "Name": "@mongodb-js/saslprep",
           "Identifier": {
             "PURL": "pkg:npm/%40mongodb-js/saslprep@1.5.0",
-            "UID": "fde34e883602a9e3"
+            "UID": "8a0c24249f4894de"
           },
           "Version": "1.5.0",
           "Licenses": [
@@ -358,8 +413,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 29,
-              "EndLine": 37
+              "StartLine": 36,
+              "EndLine": 44
             }
           ],
           "AnalyzedBy": "npm"
@@ -369,7 +424,7 @@
           "Name": "@socket.io/component-emitter",
           "Identifier": {
             "PURL": "pkg:npm/%40socket.io/component-emitter@3.1.2",
-            "UID": "1dc6d33e614a8ba4"
+            "UID": "ba3cf6f8ef02bd16"
           },
           "Version": "3.1.2",
           "Licenses": [
@@ -379,8 +434,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 38,
-              "EndLine": 43
+              "StartLine": 45,
+              "EndLine": 50
             }
           ],
           "AnalyzedBy": "npm"
@@ -390,7 +445,7 @@
           "Name": "@types/cors",
           "Identifier": {
             "PURL": "pkg:npm/%40types/cors@2.8.19",
-            "UID": "a180037dc1c2bca6"
+            "UID": "c655a7e430c731eb"
           },
           "Version": "2.8.19",
           "Licenses": [
@@ -403,8 +458,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 44,
-              "EndLine": 52
+              "StartLine": 51,
+              "EndLine": 59
             }
           ],
           "AnalyzedBy": "npm"
@@ -414,7 +469,7 @@
           "Name": "@types/node",
           "Identifier": {
             "PURL": "pkg:npm/%40types/node@26.2.0",
-            "UID": "43cfa27e9327e319"
+            "UID": "57a8cb4d3e64ef2c"
           },
           "Version": "26.2.0",
           "Licenses": [
@@ -427,8 +482,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 53,
-              "EndLine": 61
+              "StartLine": 60,
+              "EndLine": 68
             }
           ],
           "AnalyzedBy": "npm"
@@ -438,7 +493,7 @@
           "Name": "@types/webidl-conversions",
           "Identifier": {
             "PURL": "pkg:npm/%40types/webidl-conversions@7.0.3",
-            "UID": "dcfb9deb449f5de9"
+            "UID": "4fb0597b8d440e33"
           },
           "Version": "7.0.3",
           "Licenses": [
@@ -448,8 +503,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 62,
-              "EndLine": 67
+              "StartLine": 69,
+              "EndLine": 74
             }
           ],
           "AnalyzedBy": "npm"
@@ -459,7 +514,7 @@
           "Name": "@types/whatwg-url",
           "Identifier": {
             "PURL": "pkg:npm/%40types/whatwg-url@11.0.5",
-            "UID": "2cc6fbc563d6743d"
+            "UID": "d11aa12aed3bd585"
           },
           "Version": "11.0.5",
           "Licenses": [
@@ -472,8 +527,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 68,
-              "EndLine": 76
+              "StartLine": 75,
+              "EndLine": 83
             }
           ],
           "AnalyzedBy": "npm"
@@ -483,7 +538,7 @@
           "Name": "@types/ws",
           "Identifier": {
             "PURL": "pkg:npm/%40types/ws@8.18.1",
-            "UID": "988528d8bce08c8c"
+            "UID": "d74ab18c815321fb"
           },
           "Version": "8.18.1",
           "Licenses": [
@@ -496,8 +551,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 77,
-              "EndLine": 85
+              "StartLine": 84,
+              "EndLine": 92
             }
           ],
           "AnalyzedBy": "npm"
@@ -507,7 +562,7 @@
           "Name": "accepts",
           "Identifier": {
             "PURL": "pkg:npm/accepts@1.3.8",
-            "UID": "6526607beef3b91d"
+            "UID": "60d2c187ab7de8a8"
           },
           "Version": "1.3.8",
           "Licenses": [
@@ -521,12 +576,12 @@
           ],
           "Locations": [
             {
-              "StartLine": 563,
-              "EndLine": 575
+              "StartLine": 568,
+              "EndLine": 580
             },
             {
-              "StartLine": 2045,
-              "EndLine": 2057
+              "StartLine": 2054,
+              "EndLine": 2066
             }
           ],
           "AnalyzedBy": "npm"
@@ -536,7 +591,7 @@
           "Name": "accepts",
           "Identifier": {
             "PURL": "pkg:npm/accepts@2.0.0",
-            "UID": "dfd3bd8c15d657de"
+            "UID": "fa8964d7bb729793"
           },
           "Version": "2.0.0",
           "Licenses": [
@@ -550,8 +605,56 @@
           ],
           "Locations": [
             {
-              "StartLine": 86,
-              "EndLine": 98
+              "StartLine": 93,
+              "EndLine": 105
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "anymatch@3.1.3",
+          "Name": "anymatch",
+          "Identifier": {
+            "PURL": "pkg:npm/anymatch@3.1.3",
+            "UID": "6686761e70ee8b9b"
+          },
+          "Version": "3.1.3",
+          "Dev": true,
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "normalize-path@3.0.0",
+            "picomatch@2.3.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 135,
+              "EndLine": 148
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "balanced-match@4.0.4",
+          "Name": "balanced-match",
+          "Identifier": {
+            "PURL": "pkg:npm/balanced-match@4.0.4",
+            "UID": "3c1b4e33b3fcd48b"
+          },
+          "Version": "4.0.4",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 149,
+              "EndLine": 158
             }
           ],
           "AnalyzedBy": "npm"
@@ -561,7 +664,7 @@
           "Name": "base64id",
           "Identifier": {
             "PURL": "pkg:npm/base64id@2.0.0",
-            "UID": "e93d1d10198dd9b0"
+            "UID": "7a22ed5d3c1e1722"
           },
           "Version": "2.0.0",
           "Licenses": [
@@ -571,8 +674,30 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 149,
-              "EndLine": 157
+              "StartLine": 159,
+              "EndLine": 167
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "binary-extensions@2.3.0",
+          "Name": "binary-extensions",
+          "Identifier": {
+            "PURL": "pkg:npm/binary-extensions@2.3.0",
+            "UID": "1e14e4ad4f765bd"
+          },
+          "Version": "2.3.0",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 182,
+              "EndLine": 194
             }
           ],
           "AnalyzedBy": "npm"
@@ -582,7 +707,7 @@
           "Name": "body-parser",
           "Identifier": {
             "PURL": "pkg:npm/body-parser@2.4.0",
-            "UID": "9866001cf4133708"
+            "UID": "f931d71071c72a42"
           },
           "Version": "2.4.0",
           "Licenses": [
@@ -603,8 +728,58 @@
           ],
           "Locations": [
             {
-              "StartLine": 185,
-              "EndLine": 208
+              "StartLine": 195,
+              "EndLine": 218
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "brace-expansion@5.1.2",
+          "Name": "brace-expansion",
+          "Identifier": {
+            "PURL": "pkg:npm/brace-expansion@5.1.2",
+            "UID": "e3387acde33b1a0b"
+          },
+          "Version": "5.1.2",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "balanced-match@4.0.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 255,
+              "EndLine": 267
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "braces@3.0.3",
+          "Name": "braces",
+          "Identifier": {
+            "PURL": "pkg:npm/braces@3.0.3",
+            "UID": "93495d7ed5484e7"
+          },
+          "Version": "3.0.3",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "fill-range@7.1.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 268,
+              "EndLine": 280
             }
           ],
           "AnalyzedBy": "npm"
@@ -614,7 +789,7 @@
           "Name": "bson",
           "Identifier": {
             "PURL": "pkg:npm/bson@6.10.4",
-            "UID": "22876105bad99dd5"
+            "UID": "5cb2030d22a697a7"
           },
           "Version": "6.10.4",
           "Licenses": [
@@ -624,8 +799,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 269,
-              "EndLine": 277
+              "StartLine": 281,
+              "EndLine": 289
             }
           ],
           "AnalyzedBy": "npm"
@@ -635,7 +810,7 @@
           "Name": "buffer-equal-constant-time",
           "Identifier": {
             "PURL": "pkg:npm/buffer-equal-constant-time@1.0.1",
-            "UID": "a0da24e1e0b84998"
+            "UID": "2c47e4f53e64fc13"
           },
           "Version": "1.0.1",
           "Licenses": [
@@ -645,8 +820,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 278,
-              "EndLine": 283
+              "StartLine": 290,
+              "EndLine": 295
             }
           ],
           "AnalyzedBy": "npm"
@@ -656,7 +831,7 @@
           "Name": "bytes",
           "Identifier": {
             "PURL": "pkg:npm/bytes@3.1.2",
-            "UID": "2f4c285acbb832d0"
+            "UID": "31c16583d42cdfb3"
           },
           "Version": "3.1.2",
           "Licenses": [
@@ -666,8 +841,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 284,
-              "EndLine": 292
+              "StartLine": 296,
+              "EndLine": 304
             }
           ],
           "AnalyzedBy": "npm"
@@ -677,7 +852,7 @@
           "Name": "call-bind-apply-helpers",
           "Identifier": {
             "PURL": "pkg:npm/call-bind-apply-helpers@1.0.2",
-            "UID": "c4de56193b3178a0"
+            "UID": "3327e437e885c0bf"
           },
           "Version": "1.0.2",
           "Licenses": [
@@ -691,8 +866,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 293,
-              "EndLine": 305
+              "StartLine": 305,
+              "EndLine": 317
             }
           ],
           "AnalyzedBy": "npm"
@@ -702,7 +877,7 @@
           "Name": "call-bound",
           "Identifier": {
             "PURL": "pkg:npm/call-bound@1.0.4",
-            "UID": "eb9e8b28da94ee6b"
+            "UID": "712bbb276ae08d71"
           },
           "Version": "1.0.4",
           "Licenses": [
@@ -716,8 +891,40 @@
           ],
           "Locations": [
             {
-              "StartLine": 306,
-              "EndLine": 321
+              "StartLine": 318,
+              "EndLine": 333
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "chokidar@3.6.0",
+          "Name": "chokidar",
+          "Identifier": {
+            "PURL": "pkg:npm/chokidar@3.6.0",
+            "UID": "fcdc335f3e11f795"
+          },
+          "Version": "3.6.0",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "anymatch@3.1.3",
+            "braces@3.0.3",
+            "fsevents@2.3.3",
+            "glob-parent@5.1.2",
+            "is-binary-path@2.1.0",
+            "is-glob@4.0.3",
+            "normalize-path@3.0.0",
+            "readdirp@3.6.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 334,
+              "EndLine": 358
             }
           ],
           "AnalyzedBy": "npm"
@@ -727,7 +934,7 @@
           "Name": "compressible",
           "Identifier": {
             "PURL": "pkg:npm/compressible@2.0.18",
-            "UID": "e8e84133efe6cf0f"
+            "UID": "fe7b2d1fe877f3e7"
           },
           "Version": "2.0.18",
           "Licenses": [
@@ -740,8 +947,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 347,
-              "EndLine": 358
+              "StartLine": 359,
+              "EndLine": 370
             }
           ],
           "AnalyzedBy": "npm"
@@ -751,7 +958,7 @@
           "Name": "content-disposition",
           "Identifier": {
             "PURL": "pkg:npm/content-disposition@1.1.0",
-            "UID": "a7f5c66f400bbc1a"
+            "UID": "b7f82786564952ff"
           },
           "Version": "1.1.0",
           "Licenses": [
@@ -761,8 +968,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 389,
-              "EndLine": 401
+              "StartLine": 394,
+              "EndLine": 406
             }
           ],
           "AnalyzedBy": "npm"
@@ -772,7 +979,7 @@
           "Name": "content-type",
           "Identifier": {
             "PURL": "pkg:npm/content-type@1.0.5",
-            "UID": "22773011afcdd197"
+            "UID": "4323cb54ae188c9d"
           },
           "Version": "1.0.5",
           "Licenses": [
@@ -782,8 +989,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 402,
-              "EndLine": 410
+              "StartLine": 407,
+              "EndLine": 415
             }
           ],
           "AnalyzedBy": "npm"
@@ -793,7 +1000,7 @@
           "Name": "content-type",
           "Identifier": {
             "PURL": "pkg:npm/content-type@2.1.0",
-            "UID": "5211367ff19290a2"
+            "UID": "50209dabf610ab7d"
           },
           "Version": "2.1.0",
           "Licenses": [
@@ -803,16 +1010,16 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 99,
-              "EndLine": 111
+              "StartLine": 106,
+              "EndLine": 118
             },
             {
-              "StartLine": 209,
-              "EndLine": 221
+              "StartLine": 219,
+              "EndLine": 231
             },
             {
-              "StartLine": 2204,
-              "EndLine": 2216
+              "StartLine": 2213,
+              "EndLine": 2225
             }
           ],
           "AnalyzedBy": "npm"
@@ -822,7 +1029,7 @@
           "Name": "cookie",
           "Identifier": {
             "PURL": "pkg:npm/cookie@0.7.2",
-            "UID": "52c147cff871e144"
+            "UID": "21bb69f7de85ef1b"
           },
           "Version": "0.7.2",
           "Licenses": [
@@ -832,8 +1039,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 411,
-              "EndLine": 419
+              "StartLine": 416,
+              "EndLine": 424
             }
           ],
           "AnalyzedBy": "npm"
@@ -843,7 +1050,7 @@
           "Name": "cookie-signature",
           "Identifier": {
             "PURL": "pkg:npm/cookie-signature@1.0.6",
-            "UID": "bb95b897c6203f2"
+            "UID": "ebb9bec50f928136"
           },
           "Version": "1.0.6",
           "Licenses": [
@@ -853,8 +1060,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 433,
-              "EndLine": 438
+              "StartLine": 438,
+              "EndLine": 443
             }
           ],
           "AnalyzedBy": "npm"
@@ -864,7 +1071,7 @@
           "Name": "cookie-signature",
           "Identifier": {
             "PURL": "pkg:npm/cookie-signature@1.2.2",
-            "UID": "72bb393fb38d47e0"
+            "UID": "6aedecad399c773e"
           },
           "Version": "1.2.2",
           "Licenses": [
@@ -874,8 +1081,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 780,
-              "EndLine": 788
+              "StartLine": 785,
+              "EndLine": 793
             }
           ],
           "AnalyzedBy": "npm"
@@ -885,7 +1092,7 @@
           "Name": "debug",
           "Identifier": {
             "PURL": "pkg:npm/debug@2.6.9",
-            "UID": "c540da7256264537"
+            "UID": "b18a7b8511e0727a"
           },
           "Version": "2.6.9",
           "Licenses": [
@@ -898,8 +1105,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 456,
-              "EndLine": 464
+              "StartLine": 461,
+              "EndLine": 469
             }
           ],
           "AnalyzedBy": "npm"
@@ -909,7 +1116,7 @@
           "Name": "debug",
           "Identifier": {
             "PURL": "pkg:npm/debug@4.4.3",
-            "UID": "d58e3c8aa79c3776"
+            "UID": "91cdb12cd6f67b70"
           },
           "Version": "4.4.3",
           "Licenses": [
@@ -922,52 +1129,52 @@
           ],
           "Locations": [
             {
-              "StartLine": 222,
-              "EndLine": 238
+              "StartLine": 232,
+              "EndLine": 248
             },
             {
-              "StartLine": 576,
-              "EndLine": 592
+              "StartLine": 581,
+              "EndLine": 597
             },
             {
-              "StartLine": 757,
-              "EndLine": 773
+              "StartLine": 762,
+              "EndLine": 778
             },
             {
-              "StartLine": 789,
-              "EndLine": 805
+              "StartLine": 794,
+              "EndLine": 810
             },
             {
-              "StartLine": 846,
-              "EndLine": 862
+              "StartLine": 851,
+              "EndLine": 867
             },
             {
-              "StartLine": 1421,
-              "EndLine": 1437
+              "StartLine": 1430,
+              "EndLine": 1446
             },
             {
-              "StartLine": 1508,
-              "EndLine": 1525
+              "StartLine": 1517,
+              "EndLine": 1534
             },
             {
-              "StartLine": 1732,
-              "EndLine": 1748
+              "StartLine": 1741,
+              "EndLine": 1757
             },
             {
-              "StartLine": 1819,
-              "EndLine": 1835
+              "StartLine": 1828,
+              "EndLine": 1844
             },
             {
-              "StartLine": 1986,
-              "EndLine": 2002
+              "StartLine": 1995,
+              "EndLine": 2011
             },
             {
-              "StartLine": 2022,
-              "EndLine": 2038
+              "StartLine": 2031,
+              "EndLine": 2047
             },
             {
-              "StartLine": 2058,
-              "EndLine": 2074
+              "StartLine": 2067,
+              "EndLine": 2083
             }
           ],
           "AnalyzedBy": "npm"
@@ -977,7 +1184,7 @@
           "Name": "depd",
           "Identifier": {
             "PURL": "pkg:npm/depd@2.0.0",
-            "UID": "15271f8c924c8555"
+            "UID": "4177c734a1daabc8"
           },
           "Version": "2.0.0",
           "Licenses": [
@@ -987,8 +1194,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 465,
-              "EndLine": 473
+              "StartLine": 470,
+              "EndLine": 478
             }
           ],
           "AnalyzedBy": "npm"
@@ -998,7 +1205,7 @@
           "Name": "destroy",
           "Identifier": {
             "PURL": "pkg:npm/destroy@1.2.0",
-            "UID": "e3c8d6f79eb97cd"
+            "UID": "5f34f8f900b5f42d"
           },
           "Version": "1.2.0",
           "Licenses": [
@@ -1008,8 +1215,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 474,
-              "EndLine": 483
+              "StartLine": 479,
+              "EndLine": 488
             }
           ],
           "AnalyzedBy": "npm"
@@ -1019,7 +1226,7 @@
           "Name": "dunder-proto",
           "Identifier": {
             "PURL": "pkg:npm/dunder-proto@1.0.1",
-            "UID": "8487b775f5958228"
+            "UID": "c54f67e8fe55b3fa"
           },
           "Version": "1.0.1",
           "Licenses": [
@@ -1034,8 +1241,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 496,
-              "EndLine": 509
+              "StartLine": 501,
+              "EndLine": 514
             }
           ],
           "AnalyzedBy": "npm"
@@ -1045,7 +1252,7 @@
           "Name": "ecdsa-sig-formatter",
           "Identifier": {
             "PURL": "pkg:npm/ecdsa-sig-formatter@1.0.11",
-            "UID": "219afb385019c8ad"
+            "UID": "32e430767c3fbb44"
           },
           "Version": "1.0.11",
           "Licenses": [
@@ -1058,8 +1265,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 510,
-              "EndLine": 518
+              "StartLine": 515,
+              "EndLine": 523
             }
           ],
           "AnalyzedBy": "npm"
@@ -1069,7 +1276,7 @@
           "Name": "ee-first",
           "Identifier": {
             "PURL": "pkg:npm/ee-first@1.1.1",
-            "UID": "dd2dfeade2dc3729"
+            "UID": "b7230fa64e982086"
           },
           "Version": "1.1.1",
           "Licenses": [
@@ -1079,8 +1286,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 519,
-              "EndLine": 524
+              "StartLine": 524,
+              "EndLine": 529
             }
           ],
           "AnalyzedBy": "npm"
@@ -1090,7 +1297,7 @@
           "Name": "encodeurl",
           "Identifier": {
             "PURL": "pkg:npm/encodeurl@2.0.0",
-            "UID": "2035bf0b07cab413"
+            "UID": "4fc0fc4fe17da0bb"
           },
           "Version": "2.0.0",
           "Licenses": [
@@ -1100,8 +1307,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 525,
-              "EndLine": 533
+              "StartLine": 530,
+              "EndLine": 538
             }
           ],
           "AnalyzedBy": "npm"
@@ -1111,7 +1318,7 @@
           "Name": "engine.io",
           "Identifier": {
             "PURL": "pkg:npm/engine.io@6.6.13",
-            "UID": "7cb64a0e6a24c7fc"
+            "UID": "2d75d319c85180a"
           },
           "Version": "6.6.13",
           "Licenses": [
@@ -1132,8 +1339,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 534,
-              "EndLine": 553
+              "StartLine": 539,
+              "EndLine": 558
             }
           ],
           "AnalyzedBy": "npm"
@@ -1143,7 +1350,7 @@
           "Name": "engine.io-parser",
           "Identifier": {
             "PURL": "pkg:npm/engine.io-parser@5.2.3",
-            "UID": "be83292ab7014d51"
+            "UID": "2f4181d2239d1c19"
           },
           "Version": "5.2.3",
           "Licenses": [
@@ -1153,8 +1360,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 554,
-              "EndLine": 562
+              "StartLine": 559,
+              "EndLine": 567
             }
           ],
           "AnalyzedBy": "npm"
@@ -1164,7 +1371,7 @@
           "Name": "es-define-property",
           "Identifier": {
             "PURL": "pkg:npm/es-define-property@1.0.1",
-            "UID": "e15c0b51072845fd"
+            "UID": "d3742ce077a05960"
           },
           "Version": "1.0.1",
           "Licenses": [
@@ -1174,8 +1381,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 650,
-              "EndLine": 658
+              "StartLine": 655,
+              "EndLine": 663
             }
           ],
           "AnalyzedBy": "npm"
@@ -1185,7 +1392,7 @@
           "Name": "es-errors",
           "Identifier": {
             "PURL": "pkg:npm/es-errors@1.3.0",
-            "UID": "5740d8f2c3c6ea8e"
+            "UID": "ab072f2210de9d64"
           },
           "Version": "1.3.0",
           "Licenses": [
@@ -1195,8 +1402,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 659,
-              "EndLine": 667
+              "StartLine": 664,
+              "EndLine": 672
             }
           ],
           "AnalyzedBy": "npm"
@@ -1206,7 +1413,7 @@
           "Name": "es-object-atoms",
           "Identifier": {
             "PURL": "pkg:npm/es-object-atoms@1.1.2",
-            "UID": "8755c8e2fa283422"
+            "UID": "ca98084acbff1e5"
           },
           "Version": "1.1.2",
           "Licenses": [
@@ -1219,8 +1426,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 668,
-              "EndLine": 679
+              "StartLine": 673,
+              "EndLine": 684
             }
           ],
           "AnalyzedBy": "npm"
@@ -1230,7 +1437,7 @@
           "Name": "escape-html",
           "Identifier": {
             "PURL": "pkg:npm/escape-html@1.0.3",
-            "UID": "71dda101f7269b41"
+            "UID": "fecd3b2e8cd4a809"
           },
           "Version": "1.0.3",
           "Licenses": [
@@ -1240,8 +1447,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 680,
-              "EndLine": 685
+              "StartLine": 685,
+              "EndLine": 690
             }
           ],
           "AnalyzedBy": "npm"
@@ -1251,7 +1458,7 @@
           "Name": "etag",
           "Identifier": {
             "PURL": "pkg:npm/etag@1.8.1",
-            "UID": "96322023edeae2b3"
+            "UID": "22b5c68dde47164e"
           },
           "Version": "1.8.1",
           "Licenses": [
@@ -1261,8 +1468,33 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 686,
-              "EndLine": 694
+              "StartLine": 691,
+              "EndLine": 699
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "fill-range@7.1.1",
+          "Name": "fill-range",
+          "Identifier": {
+            "PURL": "pkg:npm/fill-range@7.1.1",
+            "UID": "70bdd3d8bca16269"
+          },
+          "Version": "7.1.1",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "to-regex-range@5.0.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 817,
+              "EndLine": 829
             }
           ],
           "AnalyzedBy": "npm"
@@ -1272,7 +1504,7 @@
           "Name": "finalhandler",
           "Identifier": {
             "PURL": "pkg:npm/finalhandler@2.1.1",
-            "UID": "e2aca1dd79e70903"
+            "UID": "4f91e265bad4a8ea"
           },
           "Version": "2.1.1",
           "Licenses": [
@@ -1290,8 +1522,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 825,
-              "EndLine": 845
+              "StartLine": 830,
+              "EndLine": 850
             }
           ],
           "AnalyzedBy": "npm"
@@ -1301,7 +1533,7 @@
           "Name": "forwarded",
           "Identifier": {
             "PURL": "pkg:npm/forwarded@0.2.0",
-            "UID": "31852c20046b116c"
+            "UID": "305e71e0fc7b68b4"
           },
           "Version": "0.2.0",
           "Licenses": [
@@ -1311,8 +1543,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 869,
-              "EndLine": 877
+              "StartLine": 874,
+              "EndLine": 882
             }
           ],
           "AnalyzedBy": "npm"
@@ -1322,7 +1554,7 @@
           "Name": "fresh",
           "Identifier": {
             "PURL": "pkg:npm/fresh@2.0.0",
-            "UID": "a3ec5dbe765af79"
+            "UID": "12611a7190626b99"
           },
           "Version": "2.0.0",
           "Licenses": [
@@ -1332,8 +1564,30 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 878,
-              "EndLine": 886
+              "StartLine": 883,
+              "EndLine": 891
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "fsevents@2.3.3",
+          "Name": "fsevents",
+          "Identifier": {
+            "PURL": "pkg:npm/fsevents@2.3.3",
+            "UID": "80753d1016ed4373"
+          },
+          "Version": "2.3.3",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 892,
+              "EndLine": 906
             }
           ],
           "AnalyzedBy": "npm"
@@ -1343,7 +1597,7 @@
           "Name": "function-bind",
           "Identifier": {
             "PURL": "pkg:npm/function-bind@1.1.2",
-            "UID": "3484c29a2073aa58"
+            "UID": "1229ef23cc185aa9"
           },
           "Version": "1.1.2",
           "Licenses": [
@@ -1353,8 +1607,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 902,
-              "EndLine": 910
+              "StartLine": 907,
+              "EndLine": 915
             }
           ],
           "AnalyzedBy": "npm"
@@ -1364,7 +1618,7 @@
           "Name": "get-intrinsic",
           "Identifier": {
             "PURL": "pkg:npm/get-intrinsic@1.3.0",
-            "UID": "fcc87b168e71032a"
+            "UID": "2ad236acd0699eca"
           },
           "Version": "1.3.0",
           "Licenses": [
@@ -1386,8 +1640,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 911,
-              "EndLine": 934
+              "StartLine": 916,
+              "EndLine": 939
             }
           ],
           "AnalyzedBy": "npm"
@@ -1397,7 +1651,7 @@
           "Name": "get-proto",
           "Identifier": {
             "PURL": "pkg:npm/get-proto@1.0.1",
-            "UID": "47251293a299555d"
+            "UID": "b91bda8e07cfc04d"
           },
           "Version": "1.0.1",
           "Licenses": [
@@ -1411,8 +1665,33 @@
           ],
           "Locations": [
             {
-              "StartLine": 935,
-              "EndLine": 947
+              "StartLine": 940,
+              "EndLine": 952
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "glob-parent@5.1.2",
+          "Name": "glob-parent",
+          "Identifier": {
+            "PURL": "pkg:npm/glob-parent@5.1.2",
+            "UID": "8ee623a8381e0dd9"
+          },
+          "Version": "5.1.2",
+          "Dev": true,
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "is-glob@4.0.3"
+          ],
+          "Locations": [
+            {
+              "StartLine": 953,
+              "EndLine": 965
             }
           ],
           "AnalyzedBy": "npm"
@@ -1422,7 +1701,7 @@
           "Name": "gopd",
           "Identifier": {
             "PURL": "pkg:npm/gopd@1.2.0",
-            "UID": "7a52cf411dd3c047"
+            "UID": "31a772dbd9a09614"
           },
           "Version": "1.2.0",
           "Licenses": [
@@ -1432,8 +1711,30 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 961,
-              "EndLine": 972
+              "StartLine": 966,
+              "EndLine": 977
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "has-flag@3.0.0",
+          "Name": "has-flag",
+          "Identifier": {
+            "PURL": "pkg:npm/has-flag@3.0.0",
+            "UID": "2e17a82414aa4ef9"
+          },
+          "Version": "3.0.0",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 978,
+              "EndLine": 987
             }
           ],
           "AnalyzedBy": "npm"
@@ -1443,7 +1744,7 @@
           "Name": "has-symbols",
           "Identifier": {
             "PURL": "pkg:npm/has-symbols@1.1.0",
-            "UID": "5aeb2cd9a50bc97c"
+            "UID": "f96db95eba5df187"
           },
           "Version": "1.1.0",
           "Licenses": [
@@ -1453,8 +1754,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 983,
-              "EndLine": 994
+              "StartLine": 988,
+              "EndLine": 999
             }
           ],
           "AnalyzedBy": "npm"
@@ -1464,7 +1765,7 @@
           "Name": "hasown",
           "Identifier": {
             "PURL": "pkg:npm/hasown@2.0.4",
-            "UID": "b4ed97ade2fae253"
+            "UID": "52121f524c7a4a25"
           },
           "Version": "2.0.4",
           "Licenses": [
@@ -1477,8 +1778,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 995,
-              "EndLine": 1006
+              "StartLine": 1000,
+              "EndLine": 1011
             }
           ],
           "AnalyzedBy": "npm"
@@ -1488,7 +1789,7 @@
           "Name": "http-errors",
           "Identifier": {
             "PURL": "pkg:npm/http-errors@2.0.1",
-            "UID": "90a9e15b6bcec056"
+            "UID": "30edc0718b99bcd"
           },
           "Version": "2.0.1",
           "Licenses": [
@@ -1505,8 +1806,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1019,
-              "EndLine": 1038
+              "StartLine": 1024,
+              "EndLine": 1043
             }
           ],
           "AnalyzedBy": "npm"
@@ -1516,7 +1817,7 @@
           "Name": "iconv-lite",
           "Identifier": {
             "PURL": "pkg:npm/iconv-lite@0.7.3",
-            "UID": "2e730040377a7db9"
+            "UID": "bf3d45ff4d5addac"
           },
           "Version": "0.7.3",
           "Licenses": [
@@ -1529,8 +1830,30 @@
           ],
           "Locations": [
             {
-              "StartLine": 1039,
-              "EndLine": 1054
+              "StartLine": 1044,
+              "EndLine": 1059
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "ignore-by-default@1.0.1",
+          "Name": "ignore-by-default",
+          "Identifier": {
+            "PURL": "pkg:npm/ignore-by-default@1.0.1",
+            "UID": "1cbbbdf34a61d2d8"
+          },
+          "Version": "1.0.1",
+          "Dev": true,
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1060,
+              "EndLine": 1066
             }
           ],
           "AnalyzedBy": "npm"
@@ -1540,7 +1863,7 @@
           "Name": "inherits",
           "Identifier": {
             "PURL": "pkg:npm/inherits@2.0.4",
-            "UID": "c37b141f5e513e74"
+            "UID": "6d96b4e70bc99f10"
           },
           "Version": "2.0.4",
           "Licenses": [
@@ -1550,8 +1873,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1062,
-              "EndLine": 1067
+              "StartLine": 1067,
+              "EndLine": 1072
             }
           ],
           "AnalyzedBy": "npm"
@@ -1561,7 +1884,7 @@
           "Name": "ip-address",
           "Identifier": {
             "PURL": "pkg:npm/ip-address@10.7.7",
-            "UID": "278e472467558593"
+            "UID": "ebfeff080a51bbf0"
           },
           "Version": "10.7.7",
           "Licenses": [
@@ -1571,8 +1894,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1068,
-              "EndLine": 1076
+              "StartLine": 1073,
+              "EndLine": 1081
             }
           ],
           "AnalyzedBy": "npm"
@@ -1582,7 +1905,7 @@
           "Name": "ipaddr.js",
           "Identifier": {
             "PURL": "pkg:npm/ipaddr.js@1.9.1",
-            "UID": "7a0357993877d64c"
+            "UID": "ba6db606eb65f964"
           },
           "Version": "1.9.1",
           "Licenses": [
@@ -1592,8 +1915,102 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1077,
-              "EndLine": 1085
+              "StartLine": 1082,
+              "EndLine": 1090
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "is-binary-path@2.1.0",
+          "Name": "is-binary-path",
+          "Identifier": {
+            "PURL": "pkg:npm/is-binary-path@2.1.0",
+            "UID": "d42592b6fbee8bdf"
+          },
+          "Version": "2.1.0",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "binary-extensions@2.3.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1091,
+              "EndLine": 1103
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "is-extglob@2.1.1",
+          "Name": "is-extglob",
+          "Identifier": {
+            "PURL": "pkg:npm/is-extglob@2.1.1",
+            "UID": "9c2dc584844444e0"
+          },
+          "Version": "2.1.1",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1104,
+              "EndLine": 1113
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "is-glob@4.0.3",
+          "Name": "is-glob",
+          "Identifier": {
+            "PURL": "pkg:npm/is-glob@4.0.3",
+            "UID": "3c9e363db4950fac"
+          },
+          "Version": "4.0.3",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "is-extglob@2.1.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1114,
+              "EndLine": 1126
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "is-number@7.0.0",
+          "Name": "is-number",
+          "Identifier": {
+            "PURL": "pkg:npm/is-number@7.0.0",
+            "UID": "fbef5a4accde36f7"
+          },
+          "Version": "7.0.0",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1127,
+              "EndLine": 1136
             }
           ],
           "AnalyzedBy": "npm"
@@ -1603,7 +2020,7 @@
           "Name": "is-promise",
           "Identifier": {
             "PURL": "pkg:npm/is-promise@4.0.0",
-            "UID": "788556157f2f7dab"
+            "UID": "8a8185a6cbffbba8"
           },
           "Version": "4.0.0",
           "Licenses": [
@@ -1613,8 +2030,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1132,
-              "EndLine": 1137
+              "StartLine": 1137,
+              "EndLine": 1142
             }
           ],
           "AnalyzedBy": "npm"
@@ -1624,7 +2041,7 @@
           "Name": "jwa",
           "Identifier": {
             "PURL": "pkg:npm/jwa@2.0.1",
-            "UID": "f150c0e8bcb16c92"
+            "UID": "9f46ee5999fe034c"
           },
           "Version": "2.0.1",
           "Licenses": [
@@ -1639,8 +2056,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1166,
-              "EndLine": 1176
+              "StartLine": 1171,
+              "EndLine": 1181
             }
           ],
           "AnalyzedBy": "npm"
@@ -1650,7 +2067,7 @@
           "Name": "jws",
           "Identifier": {
             "PURL": "pkg:npm/jws@4.0.1",
-            "UID": "b428dfedcce34930"
+            "UID": "349a52ede8be6226"
           },
           "Version": "4.0.1",
           "Licenses": [
@@ -1664,8 +2081,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1177,
-              "EndLine": 1186
+              "StartLine": 1182,
+              "EndLine": 1191
             }
           ],
           "AnalyzedBy": "npm"
@@ -1675,7 +2092,7 @@
           "Name": "kareem",
           "Identifier": {
             "PURL": "pkg:npm/kareem@2.6.3",
-            "UID": "5a323c08733828a9"
+            "UID": "7b930f74e8a1dd38"
           },
           "Version": "2.6.3",
           "Licenses": [
@@ -1685,8 +2102,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1187,
-              "EndLine": 1195
+              "StartLine": 1192,
+              "EndLine": 1200
             }
           ],
           "AnalyzedBy": "npm"
@@ -1696,7 +2113,7 @@
           "Name": "lodash.includes",
           "Identifier": {
             "PURL": "pkg:npm/lodash.includes@4.3.0",
-            "UID": "a44144acdbc36724"
+            "UID": "408e2d71d2c6243b"
           },
           "Version": "4.3.0",
           "Licenses": [
@@ -1706,8 +2123,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1196,
-              "EndLine": 1201
+              "StartLine": 1201,
+              "EndLine": 1206
             }
           ],
           "AnalyzedBy": "npm"
@@ -1717,7 +2134,7 @@
           "Name": "lodash.isboolean",
           "Identifier": {
             "PURL": "pkg:npm/lodash.isboolean@3.0.3",
-            "UID": "2ae74a6317ef1fca"
+            "UID": "778eb48e614e44c3"
           },
           "Version": "3.0.3",
           "Licenses": [
@@ -1727,8 +2144,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1202,
-              "EndLine": 1207
+              "StartLine": 1207,
+              "EndLine": 1212
             }
           ],
           "AnalyzedBy": "npm"
@@ -1738,7 +2155,7 @@
           "Name": "lodash.isinteger",
           "Identifier": {
             "PURL": "pkg:npm/lodash.isinteger@4.0.4",
-            "UID": "bf703aedc5a882a8"
+            "UID": "d36d5764887c55dd"
           },
           "Version": "4.0.4",
           "Licenses": [
@@ -1748,8 +2165,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1208,
-              "EndLine": 1213
+              "StartLine": 1213,
+              "EndLine": 1218
             }
           ],
           "AnalyzedBy": "npm"
@@ -1759,7 +2176,7 @@
           "Name": "lodash.isnumber",
           "Identifier": {
             "PURL": "pkg:npm/lodash.isnumber@3.0.3",
-            "UID": "159672fd1eb9b2e3"
+            "UID": "ffe331681cfe7f9c"
           },
           "Version": "3.0.3",
           "Licenses": [
@@ -1769,8 +2186,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1214,
-              "EndLine": 1219
+              "StartLine": 1219,
+              "EndLine": 1224
             }
           ],
           "AnalyzedBy": "npm"
@@ -1780,7 +2197,7 @@
           "Name": "lodash.isplainobject",
           "Identifier": {
             "PURL": "pkg:npm/lodash.isplainobject@4.0.6",
-            "UID": "9d2963c03eb4f203"
+            "UID": "3b08c9f3740aa415"
           },
           "Version": "4.0.6",
           "Licenses": [
@@ -1790,8 +2207,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1220,
-              "EndLine": 1225
+              "StartLine": 1225,
+              "EndLine": 1230
             }
           ],
           "AnalyzedBy": "npm"
@@ -1801,7 +2218,7 @@
           "Name": "lodash.isstring",
           "Identifier": {
             "PURL": "pkg:npm/lodash.isstring@4.0.1",
-            "UID": "44ec5e02a9ecfe48"
+            "UID": "1015124f4d3c473a"
           },
           "Version": "4.0.1",
           "Licenses": [
@@ -1811,8 +2228,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1226,
-              "EndLine": 1231
+              "StartLine": 1231,
+              "EndLine": 1236
             }
           ],
           "AnalyzedBy": "npm"
@@ -1822,7 +2239,7 @@
           "Name": "lodash.once",
           "Identifier": {
             "PURL": "pkg:npm/lodash.once@4.1.1",
-            "UID": "c9515b4f3c297cf4"
+            "UID": "2eb78676e0a17c3"
           },
           "Version": "4.1.1",
           "Licenses": [
@@ -1832,8 +2249,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1232,
-              "EndLine": 1237
+              "StartLine": 1237,
+              "EndLine": 1242
             }
           ],
           "AnalyzedBy": "npm"
@@ -1843,7 +2260,7 @@
           "Name": "math-intrinsics",
           "Identifier": {
             "PURL": "pkg:npm/math-intrinsics@1.1.0",
-            "UID": "91c0e2799560b2f4"
+            "UID": "1a90a5d3100a4cab"
           },
           "Version": "1.1.0",
           "Licenses": [
@@ -1853,8 +2270,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1238,
-              "EndLine": 1246
+              "StartLine": 1243,
+              "EndLine": 1251
             }
           ],
           "AnalyzedBy": "npm"
@@ -1864,7 +2281,7 @@
           "Name": "media-typer",
           "Identifier": {
             "PURL": "pkg:npm/media-typer@1.1.1",
-            "UID": "1a758bfd74237f06"
+            "UID": "b3d48277a53d3354"
           },
           "Version": "1.1.1",
           "Licenses": [
@@ -1874,8 +2291,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1247,
-              "EndLine": 1259
+              "StartLine": 1252,
+              "EndLine": 1264
             }
           ],
           "AnalyzedBy": "npm"
@@ -1885,7 +2302,7 @@
           "Name": "memory-pager",
           "Identifier": {
             "PURL": "pkg:npm/memory-pager@1.5.0",
-            "UID": "e24de20f62ae45c3"
+            "UID": "5c1922a5b1c0c47e"
           },
           "Version": "1.5.0",
           "Licenses": [
@@ -1895,8 +2312,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1260,
-              "EndLine": 1265
+              "StartLine": 1265,
+              "EndLine": 1270
             }
           ],
           "AnalyzedBy": "npm"
@@ -1906,7 +2323,7 @@
           "Name": "merge-descriptors",
           "Identifier": {
             "PURL": "pkg:npm/merge-descriptors@2.0.0",
-            "UID": "37f39b7adcd011d8"
+            "UID": "d8c5f99a38fb2acc"
           },
           "Version": "2.0.0",
           "Licenses": [
@@ -1916,8 +2333,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1266,
-              "EndLine": 1277
+              "StartLine": 1271,
+              "EndLine": 1282
             }
           ],
           "AnalyzedBy": "npm"
@@ -1927,7 +2344,7 @@
           "Name": "mime-db",
           "Identifier": {
             "PURL": "pkg:npm/mime-db@1.52.0",
-            "UID": "e2689ef716dec518"
+            "UID": "7a18b2fefaae9793"
           },
           "Version": "1.52.0",
           "Licenses": [
@@ -1937,12 +2354,12 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 593,
-              "EndLine": 601
+              "StartLine": 598,
+              "EndLine": 606
             },
             {
-              "StartLine": 2075,
-              "EndLine": 2083
+              "StartLine": 2084,
+              "EndLine": 2092
             }
           ],
           "AnalyzedBy": "npm"
@@ -1952,7 +2369,7 @@
           "Name": "mime-db",
           "Identifier": {
             "PURL": "pkg:npm/mime-db@1.54.0",
-            "UID": "9a479404550a245c"
+            "UID": "856915ebb58099f0"
           },
           "Version": "1.54.0",
           "Licenses": [
@@ -1962,8 +2379,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1278,
-              "EndLine": 1286
+              "StartLine": 1283,
+              "EndLine": 1291
             }
           ],
           "AnalyzedBy": "npm"
@@ -1973,7 +2390,7 @@
           "Name": "mime-types",
           "Identifier": {
             "PURL": "pkg:npm/mime-types@2.1.35",
-            "UID": "bac1d1048ff2d353"
+            "UID": "bc7cfe93b79ac062"
           },
           "Version": "2.1.35",
           "Licenses": [
@@ -1986,12 +2403,12 @@
           ],
           "Locations": [
             {
-              "StartLine": 602,
-              "EndLine": 613
+              "StartLine": 607,
+              "EndLine": 618
             },
             {
-              "StartLine": 2084,
-              "EndLine": 2095
+              "StartLine": 2093,
+              "EndLine": 2104
             }
           ],
           "AnalyzedBy": "npm"
@@ -2001,7 +2418,7 @@
           "Name": "mime-types",
           "Identifier": {
             "PURL": "pkg:npm/mime-types@3.0.2",
-            "UID": "a4e71bee89963563"
+            "UID": "6ad8e70f54882224"
           },
           "Version": "3.0.2",
           "Licenses": [
@@ -2014,8 +2431,34 @@
           ],
           "Locations": [
             {
-              "StartLine": 1287,
-              "EndLine": 1302
+              "StartLine": 1292,
+              "EndLine": 1307
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "minimatch@11.0.10",
+          "Name": "minimatch",
+          "Identifier": {
+            "PURL": "pkg:npm/minimatch@11.0.10",
+            "UID": "ce5f8296094255b7"
+          },
+          "Version": "11.0.10",
+          "Dev": true,
+          "Licenses": [
+            "BlueOak-1.0.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@isaacs/nonrecursive-glob-match@1.1.0",
+            "brace-expansion@5.1.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1308,
+              "EndLine": 1324
             }
           ],
           "AnalyzedBy": "npm"
@@ -2025,7 +2468,7 @@
           "Name": "mongodb",
           "Identifier": {
             "PURL": "pkg:npm/mongodb@6.20.0",
-            "UID": "424155a3a7db2021"
+            "UID": "8203cc0c42a1e7e6"
           },
           "Version": "6.20.0",
           "Licenses": [
@@ -2040,8 +2483,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1316,
-              "EndLine": 1361
+              "StartLine": 1325,
+              "EndLine": 1370
             }
           ],
           "AnalyzedBy": "npm"
@@ -2051,7 +2494,7 @@
           "Name": "mongodb-connection-string-url",
           "Identifier": {
             "PURL": "pkg:npm/mongodb-connection-string-url@3.0.2",
-            "UID": "f7eae33f7bcc7f52"
+            "UID": "c0d66fe1c4cbcc13"
           },
           "Version": "3.0.2",
           "Licenses": [
@@ -2065,8 +2508,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1362,
-              "EndLine": 1371
+              "StartLine": 1371,
+              "EndLine": 1380
             }
           ],
           "AnalyzedBy": "npm"
@@ -2076,7 +2519,7 @@
           "Name": "mpath",
           "Identifier": {
             "PURL": "pkg:npm/mpath@0.9.0",
-            "UID": "3ae3c8d2770a929f"
+            "UID": "3a260479244b9c92"
           },
           "Version": "0.9.0",
           "Licenses": [
@@ -2086,8 +2529,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1400,
-              "EndLine": 1408
+              "StartLine": 1409,
+              "EndLine": 1417
             }
           ],
           "AnalyzedBy": "npm"
@@ -2097,7 +2540,7 @@
           "Name": "mquery",
           "Identifier": {
             "PURL": "pkg:npm/mquery@5.0.1",
-            "UID": "9bbaebb53d0d2c51"
+            "UID": "21ed198ea06390c7"
           },
           "Version": "5.0.1",
           "Licenses": [
@@ -2110,8 +2553,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1409,
-              "EndLine": 1420
+              "StartLine": 1418,
+              "EndLine": 1429
             }
           ],
           "AnalyzedBy": "npm"
@@ -2121,7 +2564,7 @@
           "Name": "ms",
           "Identifier": {
             "PURL": "pkg:npm/ms@2.0.0",
-            "UID": "e998e586e8a84aa7"
+            "UID": "57335a3882f7edca"
           },
           "Version": "2.0.0",
           "Licenses": [
@@ -2131,8 +2574,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1444,
-              "EndLine": 1449
+              "StartLine": 1453,
+              "EndLine": 1458
             }
           ],
           "AnalyzedBy": "npm"
@@ -2142,7 +2585,7 @@
           "Name": "ms",
           "Identifier": {
             "PURL": "pkg:npm/ms@2.1.3",
-            "UID": "e29e3a422edd5101"
+            "UID": "1ec7a41d8118c303"
           },
           "Version": "2.1.3",
           "Licenses": [
@@ -2152,60 +2595,60 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 239,
-              "EndLine": 244
+              "StartLine": 249,
+              "EndLine": 254
             },
             {
-              "StartLine": 614,
-              "EndLine": 619
+              "StartLine": 619,
+              "EndLine": 624
             },
             {
-              "StartLine": 774,
-              "EndLine": 779
+              "StartLine": 779,
+              "EndLine": 784
             },
             {
-              "StartLine": 806,
-              "EndLine": 811
+              "StartLine": 811,
+              "EndLine": 816
             },
             {
-              "StartLine": 863,
-              "EndLine": 868
+              "StartLine": 868,
+              "EndLine": 873
             },
             {
-              "StartLine": 1160,
-              "EndLine": 1165
+              "StartLine": 1165,
+              "EndLine": 1170
             },
             {
-              "StartLine": 1394,
-              "EndLine": 1399
+              "StartLine": 1403,
+              "EndLine": 1408
             },
             {
-              "StartLine": 1438,
-              "EndLine": 1443
+              "StartLine": 1447,
+              "EndLine": 1452
             },
             {
-              "StartLine": 1526,
-              "EndLine": 1532
+              "StartLine": 1535,
+              "EndLine": 1541
             },
             {
-              "StartLine": 1749,
-              "EndLine": 1754
+              "StartLine": 1758,
+              "EndLine": 1763
             },
             {
-              "StartLine": 1836,
-              "EndLine": 1841
+              "StartLine": 1845,
+              "EndLine": 1850
             },
             {
-              "StartLine": 2003,
-              "EndLine": 2008
+              "StartLine": 2012,
+              "EndLine": 2017
             },
             {
-              "StartLine": 2039,
-              "EndLine": 2044
+              "StartLine": 2048,
+              "EndLine": 2053
             },
             {
-              "StartLine": 2096,
-              "EndLine": 2101
+              "StartLine": 2105,
+              "EndLine": 2110
             }
           ],
           "AnalyzedBy": "npm"
@@ -2215,7 +2658,7 @@
           "Name": "negotiator",
           "Identifier": {
             "PURL": "pkg:npm/negotiator@0.6.3",
-            "UID": "99d3834ea4f648b4"
+            "UID": "a805fc5a5a96cbf4"
           },
           "Version": "0.6.3",
           "Licenses": [
@@ -2225,12 +2668,12 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 620,
-              "EndLine": 628
+              "StartLine": 625,
+              "EndLine": 633
             },
             {
-              "StartLine": 2102,
-              "EndLine": 2110
+              "StartLine": 2111,
+              "EndLine": 2119
             }
           ],
           "AnalyzedBy": "npm"
@@ -2240,54 +2683,9 @@
           "Name": "negotiator",
           "Identifier": {
             "PURL": "pkg:npm/negotiator@0.6.4",
-            "UID": "4b34bd129756bf58"
+            "UID": "2372d4fb6bf06de"
           },
           "Version": "0.6.4",
-          "Licenses": [
-            "MIT"
-          ],
-          "Indirect": true,
-          "Relationship": "indirect",
-          "Locations": [
-            {
-              "StartLine": 1450,
-              "EndLine": 1458
-            }
-          ],
-          "AnalyzedBy": "npm"
-        },
-        {
-          "ID": "negotiator@1.1.0",
-          "Name": "negotiator",
-          "Identifier": {
-            "PURL": "pkg:npm/negotiator@1.1.0",
-            "UID": "51c8beba8a60664f"
-          },
-          "Version": "1.1.0",
-          "Licenses": [
-            "MIT"
-          ],
-          "Indirect": true,
-          "Relationship": "indirect",
-          "DependsOn": [
-            "content-type@2.1.0"
-          ],
-          "Locations": [
-            {
-              "StartLine": 112,
-              "EndLine": 127
-            }
-          ],
-          "AnalyzedBy": "npm"
-        },
-        {
-          "ID": "node-addon-api@8.9.2",
-          "Name": "node-addon-api",
-          "Identifier": {
-            "PURL": "pkg:npm/node-addon-api@8.9.2",
-            "UID": "15f7b78c07440be3"
-          },
-          "Version": "8.9.2",
           "Licenses": [
             "MIT"
           ],
@@ -2302,11 +2700,56 @@
           "AnalyzedBy": "npm"
         },
         {
+          "ID": "negotiator@1.1.0",
+          "Name": "negotiator",
+          "Identifier": {
+            "PURL": "pkg:npm/negotiator@1.1.0",
+            "UID": "82ae920e43dcdd9d"
+          },
+          "Version": "1.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "content-type@2.1.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 119,
+              "EndLine": 134
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "node-addon-api@8.9.2",
+          "Name": "node-addon-api",
+          "Identifier": {
+            "PURL": "pkg:npm/node-addon-api@8.9.2",
+            "UID": "f4d1602ac46b6caf"
+          },
+          "Version": "8.9.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1468,
+              "EndLine": 1476
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
           "ID": "node-gyp-build@4.8.4",
           "Name": "node-gyp-build",
           "Identifier": {
             "PURL": "pkg:npm/node-gyp-build@4.8.4",
-            "UID": "c41139de87d0c72d"
+            "UID": "a4c81c943c44739e"
           },
           "Version": "4.8.4",
           "Licenses": [
@@ -2316,8 +2759,30 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1468,
-              "EndLine": 1478
+              "StartLine": 1477,
+              "EndLine": 1487
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "normalize-path@3.0.0",
+          "Name": "normalize-path",
+          "Identifier": {
+            "PURL": "pkg:npm/normalize-path@3.0.0",
+            "UID": "5141a938f663bf98"
+          },
+          "Version": "3.0.0",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1542,
+              "EndLine": 1551
             }
           ],
           "AnalyzedBy": "npm"
@@ -2327,7 +2792,7 @@
           "Name": "object-assign",
           "Identifier": {
             "PURL": "pkg:npm/object-assign@4.1.1",
-            "UID": "7e3dcb1c390ee05f"
+            "UID": "66f283f5ae22c88c"
           },
           "Version": "4.1.1",
           "Licenses": [
@@ -2337,8 +2802,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1543,
-              "EndLine": 1551
+              "StartLine": 1552,
+              "EndLine": 1560
             }
           ],
           "AnalyzedBy": "npm"
@@ -2348,7 +2813,7 @@
           "Name": "object-inspect",
           "Identifier": {
             "PURL": "pkg:npm/object-inspect@1.13.4",
-            "UID": "7198d3d01bd3f247"
+            "UID": "8264cd006f5688d5"
           },
           "Version": "1.13.4",
           "Licenses": [
@@ -2358,8 +2823,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1552,
-              "EndLine": 1563
+              "StartLine": 1561,
+              "EndLine": 1572
             }
           ],
           "AnalyzedBy": "npm"
@@ -2369,7 +2834,7 @@
           "Name": "on-finished",
           "Identifier": {
             "PURL": "pkg:npm/on-finished@2.4.1",
-            "UID": "e646ea88638f5934"
+            "UID": "ffc1bd4a6e24cb8f"
           },
           "Version": "2.4.1",
           "Licenses": [
@@ -2382,8 +2847,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1564,
-              "EndLine": 1575
+              "StartLine": 1573,
+              "EndLine": 1584
             }
           ],
           "AnalyzedBy": "npm"
@@ -2393,7 +2858,7 @@
           "Name": "on-headers",
           "Identifier": {
             "PURL": "pkg:npm/on-headers@1.1.0",
-            "UID": "87c14aee6a102275"
+            "UID": "63b3d2c47c4fa9a8"
           },
           "Version": "1.1.0",
           "Licenses": [
@@ -2403,8 +2868,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1576,
-              "EndLine": 1584
+              "StartLine": 1585,
+              "EndLine": 1593
             }
           ],
           "AnalyzedBy": "npm"
@@ -2414,7 +2879,7 @@
           "Name": "once",
           "Identifier": {
             "PURL": "pkg:npm/once@1.4.0",
-            "UID": "84e1e885b25ee33f"
+            "UID": "9b992d2e89effcf9"
           },
           "Version": "1.4.0",
           "Licenses": [
@@ -2427,8 +2892,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1585,
-              "EndLine": 1593
+              "StartLine": 1594,
+              "EndLine": 1602
             }
           ],
           "AnalyzedBy": "npm"
@@ -2438,7 +2903,7 @@
           "Name": "parseurl",
           "Identifier": {
             "PURL": "pkg:npm/parseurl@1.3.3",
-            "UID": "536033a563acb104"
+            "UID": "9344a93c75799c0c"
           },
           "Version": "1.3.3",
           "Licenses": [
@@ -2448,8 +2913,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1594,
-              "EndLine": 1602
+              "StartLine": 1603,
+              "EndLine": 1611
             }
           ],
           "AnalyzedBy": "npm"
@@ -2459,7 +2924,7 @@
           "Name": "path-to-regexp",
           "Identifier": {
             "PURL": "pkg:npm/path-to-regexp@8.4.2",
-            "UID": "41feff2ac5bdf813"
+            "UID": "71fb53f49301f2b1"
           },
           "Version": "8.4.2",
           "Licenses": [
@@ -2469,8 +2934,30 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1603,
-              "EndLine": 1612
+              "StartLine": 1612,
+              "EndLine": 1621
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "picomatch@2.3.2",
+          "Name": "picomatch",
+          "Identifier": {
+            "PURL": "pkg:npm/picomatch@2.3.2",
+            "UID": "8a7e14499b7ea4f2"
+          },
+          "Version": "2.3.2",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1622,
+              "EndLine": 1634
             }
           ],
           "AnalyzedBy": "npm"
@@ -2480,7 +2967,7 @@
           "Name": "proxy-addr",
           "Identifier": {
             "PURL": "pkg:npm/proxy-addr@2.0.8",
-            "UID": "80910613b34fd4a2"
+            "UID": "5f83eb0fc8d46984"
           },
           "Version": "2.0.8",
           "Licenses": [
@@ -2494,8 +2981,30 @@
           ],
           "Locations": [
             {
-              "StartLine": 1626,
-              "EndLine": 1642
+              "StartLine": 1635,
+              "EndLine": 1651
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "pstree.remy@1.1.8",
+          "Name": "pstree.remy",
+          "Identifier": {
+            "PURL": "pkg:npm/pstree.remy@1.1.8",
+            "UID": "a5dd0be7963a9f15"
+          },
+          "Version": "1.1.8",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1652,
+              "EndLine": 1658
             }
           ],
           "AnalyzedBy": "npm"
@@ -2505,7 +3014,7 @@
           "Name": "punycode",
           "Identifier": {
             "PURL": "pkg:npm/punycode@2.3.1",
-            "UID": "5875a5efc46cb56d"
+            "UID": "c6ba8885974fa42e"
           },
           "Version": "2.3.1",
           "Licenses": [
@@ -2515,8 +3024,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1650,
-              "EndLine": 1658
+              "StartLine": 1659,
+              "EndLine": 1667
             }
           ],
           "AnalyzedBy": "npm"
@@ -2526,7 +3035,7 @@
           "Name": "qs",
           "Identifier": {
             "PURL": "pkg:npm/qs@6.17.1",
-            "UID": "2d6ff59cedcd2d33"
+            "UID": "5e48a91d9ced0355"
           },
           "Version": "6.17.1",
           "Licenses": [
@@ -2540,8 +3049,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1659,
-              "EndLine": 1674
+              "StartLine": 1668,
+              "EndLine": 1683
             }
           ],
           "AnalyzedBy": "npm"
@@ -2551,7 +3060,7 @@
           "Name": "range-parser",
           "Identifier": {
             "PURL": "pkg:npm/range-parser@1.3.0",
-            "UID": "6bc0f4fce7894e40"
+            "UID": "5b0424100cf73eff"
           },
           "Version": "1.3.0",
           "Licenses": [
@@ -2561,8 +3070,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1675,
-              "EndLine": 1687
+              "StartLine": 1684,
+              "EndLine": 1696
             }
           ],
           "AnalyzedBy": "npm"
@@ -2572,7 +3081,7 @@
           "Name": "raw-body",
           "Identifier": {
             "PURL": "pkg:npm/raw-body@3.0.2",
-            "UID": "bc17e61877e43d0f"
+            "UID": "68bb82c1992ea4f5"
           },
           "Version": "3.0.2",
           "Licenses": [
@@ -2588,8 +3097,33 @@
           ],
           "Locations": [
             {
-              "StartLine": 1688,
-              "EndLine": 1702
+              "StartLine": 1697,
+              "EndLine": 1711
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "readdirp@3.6.0",
+          "Name": "readdirp",
+          "Identifier": {
+            "PURL": "pkg:npm/readdirp@3.6.0",
+            "UID": "b801fff62ff1a18"
+          },
+          "Version": "3.6.0",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "picomatch@2.3.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1712,
+              "EndLine": 1724
             }
           ],
           "AnalyzedBy": "npm"
@@ -2599,7 +3133,7 @@
           "Name": "router",
           "Identifier": {
             "PURL": "pkg:npm/router@2.2.0",
-            "UID": "a66d858defbcce70"
+            "UID": "e3cd28cf5958e751"
           },
           "Version": "2.2.0",
           "Licenses": [
@@ -2616,8 +3150,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1716,
-              "EndLine": 1731
+              "StartLine": 1725,
+              "EndLine": 1740
             }
           ],
           "AnalyzedBy": "npm"
@@ -2627,7 +3161,7 @@
           "Name": "safe-buffer",
           "Identifier": {
             "PURL": "pkg:npm/safe-buffer@5.2.1",
-            "UID": "1bc62cecefdbb566"
+            "UID": "3eaf1aa50720d490"
           },
           "Version": "5.2.1",
           "Licenses": [
@@ -2637,8 +3171,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1755,
-              "EndLine": 1774
+              "StartLine": 1764,
+              "EndLine": 1783
             }
           ],
           "AnalyzedBy": "npm"
@@ -2648,7 +3182,7 @@
           "Name": "safer-buffer",
           "Identifier": {
             "PURL": "pkg:npm/safer-buffer@2.1.2",
-            "UID": "86880f6f31685f3f"
+            "UID": "c7a85406fa07777"
           },
           "Version": "2.1.2",
           "Licenses": [
@@ -2658,8 +3192,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1775,
-              "EndLine": 1780
+              "StartLine": 1784,
+              "EndLine": 1789
             }
           ],
           "AnalyzedBy": "npm"
@@ -2669,7 +3203,7 @@
           "Name": "semver",
           "Identifier": {
             "PURL": "pkg:npm/semver@7.8.5",
-            "UID": "551673cc648d239a"
+            "UID": "6741d5e5209d53ac"
           },
           "Version": "7.8.5",
           "Licenses": [
@@ -2679,8 +3213,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1781,
-              "EndLine": 1792
+              "StartLine": 1790,
+              "EndLine": 1801
             }
           ],
           "AnalyzedBy": "npm"
@@ -2690,7 +3224,7 @@
           "Name": "send",
           "Identifier": {
             "PURL": "pkg:npm/send@1.2.1",
-            "UID": "59a32742dbd8d128"
+            "UID": "63ef34bac57640a9"
           },
           "Version": "1.2.1",
           "Licenses": [
@@ -2713,8 +3247,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1793,
-              "EndLine": 1818
+              "StartLine": 1802,
+              "EndLine": 1827
             }
           ],
           "AnalyzedBy": "npm"
@@ -2724,7 +3258,7 @@
           "Name": "serve-static",
           "Identifier": {
             "PURL": "pkg:npm/serve-static@2.2.1",
-            "UID": "30a7aa73c79e99bb"
+            "UID": "58bb032105003bb"
           },
           "Version": "2.2.1",
           "Licenses": [
@@ -2740,8 +3274,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1842,
-              "EndLine": 1860
+              "StartLine": 1851,
+              "EndLine": 1869
             }
           ],
           "AnalyzedBy": "npm"
@@ -2751,7 +3285,7 @@
           "Name": "setprototypeof",
           "Identifier": {
             "PURL": "pkg:npm/setprototypeof@1.2.0",
-            "UID": "973f2deebb51f869"
+            "UID": "73b08a7a01537d5d"
           },
           "Version": "1.2.0",
           "Licenses": [
@@ -2761,8 +3295,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1861,
-              "EndLine": 1866
+              "StartLine": 1870,
+              "EndLine": 1875
             }
           ],
           "AnalyzedBy": "npm"
@@ -2772,7 +3306,7 @@
           "Name": "side-channel",
           "Identifier": {
             "PURL": "pkg:npm/side-channel@1.1.1",
-            "UID": "6b61bea49f96499b"
+            "UID": "72393dc1250c999c"
           },
           "Version": "1.1.1",
           "Licenses": [
@@ -2789,8 +3323,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1867,
-              "EndLine": 1885
+              "StartLine": 1876,
+              "EndLine": 1894
             }
           ],
           "AnalyzedBy": "npm"
@@ -2800,7 +3334,7 @@
           "Name": "side-channel-list",
           "Identifier": {
             "PURL": "pkg:npm/side-channel-list@1.0.1",
-            "UID": "5bebc132c8161282"
+            "UID": "ebe022bdbda01249"
           },
           "Version": "1.0.1",
           "Licenses": [
@@ -2814,8 +3348,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1886,
-              "EndLine": 1901
+              "StartLine": 1895,
+              "EndLine": 1910
             }
           ],
           "AnalyzedBy": "npm"
@@ -2825,7 +3359,7 @@
           "Name": "side-channel-map",
           "Identifier": {
             "PURL": "pkg:npm/side-channel-map@1.0.1",
-            "UID": "c582be45533e20ea"
+            "UID": "54af517839302063"
           },
           "Version": "1.0.1",
           "Licenses": [
@@ -2841,8 +3375,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1902,
-              "EndLine": 1919
+              "StartLine": 1911,
+              "EndLine": 1928
             }
           ],
           "AnalyzedBy": "npm"
@@ -2852,7 +3386,7 @@
           "Name": "side-channel-weakmap",
           "Identifier": {
             "PURL": "pkg:npm/side-channel-weakmap@1.0.2",
-            "UID": "d39e2d0a1ea7cfd5"
+            "UID": "f1422cf22431d1d3"
           },
           "Version": "1.0.2",
           "Licenses": [
@@ -2869,8 +3403,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1920,
-              "EndLine": 1938
+              "StartLine": 1929,
+              "EndLine": 1947
             }
           ],
           "AnalyzedBy": "npm"
@@ -2880,7 +3414,7 @@
           "Name": "sift",
           "Identifier": {
             "PURL": "pkg:npm/sift@17.1.3",
-            "UID": "4c2dd4aff18e4a7a"
+            "UID": "1e5b27c72a863c32"
           },
           "Version": "17.1.3",
           "Licenses": [
@@ -2890,8 +3424,33 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 1939,
-              "EndLine": 1944
+              "StartLine": 1948,
+              "EndLine": 1953
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "simple-update-notifier@2.0.0",
+          "Name": "simple-update-notifier",
+          "Identifier": {
+            "PURL": "pkg:npm/simple-update-notifier@2.0.0",
+            "UID": "fe4a35863b04f37f"
+          },
+          "Version": "2.0.0",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "semver@7.8.5"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1954,
+              "EndLine": 1966
             }
           ],
           "AnalyzedBy": "npm"
@@ -2901,7 +3460,7 @@
           "Name": "socket.io-adapter",
           "Identifier": {
             "PURL": "pkg:npm/socket.io-adapter@2.5.8",
-            "UID": "a472dfb51cc8fb7c"
+            "UID": "87b0afc9bfcda9b8"
           },
           "Version": "2.5.8",
           "Licenses": [
@@ -2915,8 +3474,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 1976,
-              "EndLine": 1985
+              "StartLine": 1985,
+              "EndLine": 1994
             }
           ],
           "AnalyzedBy": "npm"
@@ -2926,7 +3485,7 @@
           "Name": "socket.io-parser",
           "Identifier": {
             "PURL": "pkg:npm/socket.io-parser@4.2.7",
-            "UID": "5aecc0a74181fe75"
+            "UID": "b8c1d449f292bc26"
           },
           "Version": "4.2.7",
           "Licenses": [
@@ -2940,8 +3499,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 2009,
-              "EndLine": 2021
+              "StartLine": 2018,
+              "EndLine": 2030
             }
           ],
           "AnalyzedBy": "npm"
@@ -2951,7 +3510,7 @@
           "Name": "sparse-bitfield",
           "Identifier": {
             "PURL": "pkg:npm/sparse-bitfield@3.0.3",
-            "UID": "76a47ba0a4d2209"
+            "UID": "e3caf46fc00af4ea"
           },
           "Version": "3.0.3",
           "Licenses": [
@@ -2964,8 +3523,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 2111,
-              "EndLine": 2119
+              "StartLine": 2120,
+              "EndLine": 2128
             }
           ],
           "AnalyzedBy": "npm"
@@ -2975,7 +3534,7 @@
           "Name": "statuses",
           "Identifier": {
             "PURL": "pkg:npm/statuses@2.0.2",
-            "UID": "602adda78db96260"
+            "UID": "91b2e7d241a6cc95"
           },
           "Version": "2.0.2",
           "Licenses": [
@@ -2985,8 +3544,58 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2120,
-              "EndLine": 2128
+              "StartLine": 2129,
+              "EndLine": 2137
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "supports-color@5.5.0",
+          "Name": "supports-color",
+          "Identifier": {
+            "PURL": "pkg:npm/supports-color@5.5.0",
+            "UID": "df3be16bd06d3377"
+          },
+          "Version": "5.5.0",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "has-flag@3.0.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2138,
+              "EndLine": 2150
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "to-regex-range@5.0.1",
+          "Name": "to-regex-range",
+          "Identifier": {
+            "PURL": "pkg:npm/to-regex-range@5.0.1",
+            "UID": "f79252051da3a131"
+          },
+          "Version": "5.0.1",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "is-number@7.0.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2151,
+              "EndLine": 2163
             }
           ],
           "AnalyzedBy": "npm"
@@ -2996,7 +3605,7 @@
           "Name": "toidentifier",
           "Identifier": {
             "PURL": "pkg:npm/toidentifier@1.0.1",
-            "UID": "bef379e55cb36f6a"
+            "UID": "f1aaf20aaa99eb21"
           },
           "Version": "1.0.1",
           "Licenses": [
@@ -3006,8 +3615,30 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2155,
-              "EndLine": 2163
+              "StartLine": 2164,
+              "EndLine": 2172
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "touch@3.1.1",
+          "Name": "touch",
+          "Identifier": {
+            "PURL": "pkg:npm/touch@3.1.1",
+            "UID": "49103a02b319fb98"
+          },
+          "Version": "3.1.1",
+          "Dev": true,
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2173,
+              "EndLine": 2182
             }
           ],
           "AnalyzedBy": "npm"
@@ -3017,7 +3648,7 @@
           "Name": "tr46",
           "Identifier": {
             "PURL": "pkg:npm/tr46@5.1.1",
-            "UID": "a33da8b716741751"
+            "UID": "5376b2a688cd7717"
           },
           "Version": "5.1.1",
           "Licenses": [
@@ -3030,8 +3661,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 2174,
-              "EndLine": 2185
+              "StartLine": 2183,
+              "EndLine": 2194
             }
           ],
           "AnalyzedBy": "npm"
@@ -3041,7 +3672,7 @@
           "Name": "type-is",
           "Identifier": {
             "PURL": "pkg:npm/type-is@2.1.0",
-            "UID": "1a296f76fd776867"
+            "UID": "85a579e4d805b464"
           },
           "Version": "2.1.0",
           "Licenses": [
@@ -3056,8 +3687,30 @@
           ],
           "Locations": [
             {
-              "StartLine": 2186,
-              "EndLine": 2203
+              "StartLine": 2195,
+              "EndLine": 2212
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "undefsafe@2.0.5",
+          "Name": "undefsafe",
+          "Identifier": {
+            "PURL": "pkg:npm/undefsafe@2.0.5",
+            "UID": "97265c2383301a61"
+          },
+          "Version": "2.0.5",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2226,
+              "EndLine": 2232
             }
           ],
           "AnalyzedBy": "npm"
@@ -3067,7 +3720,7 @@
           "Name": "undici-types",
           "Identifier": {
             "PURL": "pkg:npm/undici-types@8.3.0",
-            "UID": "1efb241ffcd9a86b"
+            "UID": "86d1cf4c2b8f81fd"
           },
           "Version": "8.3.0",
           "Licenses": [
@@ -3077,8 +3730,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2224,
-              "EndLine": 2229
+              "StartLine": 2233,
+              "EndLine": 2238
             }
           ],
           "AnalyzedBy": "npm"
@@ -3088,30 +3741,9 @@
           "Name": "unpipe",
           "Identifier": {
             "PURL": "pkg:npm/unpipe@1.0.0",
-            "UID": "8966bef32b1223fe"
+            "UID": "45d5276902967c67"
           },
           "Version": "1.0.0",
-          "Licenses": [
-            "MIT"
-          ],
-          "Indirect": true,
-          "Relationship": "indirect",
-          "Locations": [
-            {
-              "StartLine": 2230,
-              "EndLine": 2238
-            }
-          ],
-          "AnalyzedBy": "npm"
-        },
-        {
-          "ID": "vary@1.1.2",
-          "Name": "vary",
-          "Identifier": {
-            "PURL": "pkg:npm/vary@1.1.2",
-            "UID": "cd63cdc87115675"
-          },
-          "Version": "1.1.2",
           "Licenses": [
             "MIT"
           ],
@@ -3126,15 +3758,15 @@
           "AnalyzedBy": "npm"
         },
         {
-          "ID": "webidl-conversions@7.0.0",
-          "Name": "webidl-conversions",
+          "ID": "vary@1.1.2",
+          "Name": "vary",
           "Identifier": {
-            "PURL": "pkg:npm/webidl-conversions@7.0.0",
-            "UID": "a22c168e87e6f906"
+            "PURL": "pkg:npm/vary@1.1.2",
+            "UID": "4aa51186b643247c"
           },
-          "Version": "7.0.0",
+          "Version": "1.1.2",
           "Licenses": [
-            "BSD-2-Clause"
+            "MIT"
           ],
           "Indirect": true,
           "Relationship": "indirect",
@@ -3147,11 +3779,32 @@
           "AnalyzedBy": "npm"
         },
         {
+          "ID": "webidl-conversions@7.0.0",
+          "Name": "webidl-conversions",
+          "Identifier": {
+            "PURL": "pkg:npm/webidl-conversions@7.0.0",
+            "UID": "676f4e2876710c7e"
+          },
+          "Version": "7.0.0",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2257,
+              "EndLine": 2265
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
           "ID": "whatwg-url@14.2.0",
           "Name": "whatwg-url",
           "Identifier": {
             "PURL": "pkg:npm/whatwg-url@14.2.0",
-            "UID": "76fc66064030d74d"
+            "UID": "cd1e809ba1229ed8"
           },
           "Version": "14.2.0",
           "Licenses": [
@@ -3165,8 +3818,8 @@
           ],
           "Locations": [
             {
-              "StartLine": 2257,
-              "EndLine": 2269
+              "StartLine": 2266,
+              "EndLine": 2278
             }
           ],
           "AnalyzedBy": "npm"
@@ -3176,7 +3829,7 @@
           "Name": "wrappy",
           "Identifier": {
             "PURL": "pkg:npm/wrappy@1.0.2",
-            "UID": "c78692c01ca411c0"
+            "UID": "eda09bac14e874a5"
           },
           "Version": "1.0.2",
           "Licenses": [
@@ -3186,8 +3839,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2270,
-              "EndLine": 2275
+              "StartLine": 2279,
+              "EndLine": 2284
             }
           ],
           "AnalyzedBy": "npm"
@@ -3197,7 +3850,7 @@
           "Name": "ws",
           "Identifier": {
             "PURL": "pkg:npm/ws@8.21.3",
-            "UID": "2af4adf482b25639"
+            "UID": "a31f239af82bef7b"
           },
           "Version": "8.21.3",
           "Licenses": [
@@ -3207,8 +3860,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 2276,
-              "EndLine": 2296
+              "StartLine": 2285,
+              "EndLine": 2305
             }
           ],
           "AnalyzedBy": "npm"
@@ -3218,7 +3871,7 @@
           "Name": "ws",
           "Identifier": {
             "PURL": "pkg:npm/ws@8.23.1",
-            "UID": "1cb44f50baf660b1"
+            "UID": "71b2f034029913c4"
           },
           "Version": "8.23.1",
           "Licenses": [
@@ -3228,8 +3881,8 @@
           "Relationship": "indirect",
           "Locations": [
             {
-              "StartLine": 629,
-              "EndLine": 649
+              "StartLine": 634,
+              "EndLine": 654
             }
           ],
           "AnalyzedBy": "npm"

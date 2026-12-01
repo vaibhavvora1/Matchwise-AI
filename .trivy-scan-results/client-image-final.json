@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.76.2"
   },
-  "ReportID": "01a230a0-3ca3-7601-8b95-c8dcc53ca618",
-  "CreatedAt": "2026-12-01T08:02:17.379433748Z",
-  "ArtifactID": "sha256:0d598a11a9b8ec74fc5c2a97b94b0857c9cce704360fb45a49be1607a967a74c",
+  "ReportID": "01a230be-a891-7d61-8eae-b6089b3c8be7",
+  "CreatedAt": "2026-12-01T08:35:31.089881773Z",
+  "ArtifactID": "sha256:20b1dcef9555c977fb39ad9526ea72fb1f6a08e90c4141cd466b4c75ad8244cd",
   "ArtifactName": "matchwise-admin-client:trivy-fix",
   "ArtifactType": "container_image",
   "Metadata": {
-    "Size": 331393536,
+    "Size": 331395584,
     "OS": {
       "Family": "alpine",
       "Name": "3.24.4"
     },
-    "ImageID": "sha256:494478bc2eff5442b3c2240585659264d95553d9015cd31b55f575fd294d0779",
+    "ImageID": "sha256:83764d134c934a520249b00171fc6df46f0b1bf81d591b04b81237e2f72ee5e6",
     "DiffIDs": [
       "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
       "sha256:9ccf77f00194a097d4f4e848d326e5bf9ebb2e59a7324c5d99ea71abb43580bc",
@@ -25,7 +25,8 @@
       "sha256:84768c751cfa62b4f52e1372e876b088300118f3fc9d972824f8fd8d7ef01c1b",
       "sha256:5518f341f02b5e8570402276e6c16e1efc6d7bf93795b62e79076168ec6e8044",
       "sha256:d3ec7584e64aa0c1d1f0c6cc1a7036c4da41beb37baf6da3cfad6cac8e738fca",
-      "sha256:f01acd2bfc7c2c1c6a85dd642531bda3a125ba926f2e99039fbaa695b38e838e"
+      "sha256:e614e88bf2165f6c86bc01bad5f70fa7d2237cb4b7e1a483af96981b2366ed33",
+      "sha256:571849d86fb713184aff04c67d777bb6ac37c9ea39d79428ec87cce0c29a0b69"
     ],
     "RepoTags": [
       "matchwise-admin-client:trivy-fix"
@@ -33,7 +34,7 @@
     "Reference": "matchwise-admin-client:trivy-fix",
     "ImageConfig": {
       "architecture": "amd64",
-      "created": "2026-12-01T07:52:32.018829056Z",
+      "created": "2026-12-01T08:30:39.624604453Z",
       "history": [
         {
           "created": "2026-11-05T18:00:28Z",
@@ -111,31 +112,36 @@
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-01T07:52:32Z",
-          "created_by": "COPY --chown=node:node /app/vite.config.js ./vite.config.js # buildkit",
+          "created": "2026-12-01T08:28:02Z",
+          "created_by": "COPY --chown=node:node /app/vite.preview.config.js ./vite.preview.config.js # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-01T07:52:32Z",
+          "created": "2026-12-01T08:30:39Z",
+          "created_by": "RUN /bin/sh -c chown node:node /app # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-01T08:30:39Z",
           "created_by": "ENV PORT=3001",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-01T07:52:32Z",
+          "created": "2026-12-01T08:30:39Z",
           "created_by": "EXPOSE [3001/tcp]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-01T07:52:32Z",
+          "created": "2026-12-01T08:30:39Z",
           "created_by": "USER node",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-01T07:52:32Z",
-          "created_by": "CMD [\"node\" \"node_modules/vite/bin/vite.js\" \"preview\" \"--port\" \"3001\" \"--host\"]",
+          "created": "2026-12-01T08:30:39Z",
+          "created_by": "CMD [\"node\" \"node_modules/vite/bin/vite.js\" \"preview\" \"--config\" \"./vite.preview.config.js\" \"--port\" \"3001\" \"--host\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         }
@@ -153,7 +159,8 @@
           "sha256:84768c751cfa62b4f52e1372e876b088300118f3fc9d972824f8fd8d7ef01c1b",
           "sha256:5518f341f02b5e8570402276e6c16e1efc6d7bf93795b62e79076168ec6e8044",
           "sha256:d3ec7584e64aa0c1d1f0c6cc1a7036c4da41beb37baf6da3cfad6cac8e738fca",
-          "sha256:f01acd2bfc7c2c1c6a85dd642531bda3a125ba926f2e99039fbaa695b38e838e"
+          "sha256:e614e88bf2165f6c86bc01bad5f70fa7d2237cb4b7e1a483af96981b2366ed33",
+          "sha256:571849d86fb713184aff04c67d777bb6ac37c9ea39d79428ec87cce0c29a0b69"
         ]
       },
       "config": {
@@ -161,6 +168,8 @@
           "node",
           "node_modules/vite/bin/vite.js",
           "preview",
+          "--config",
+          "./vite.preview.config.js",
           "--port",
           "3001",
           "--host"
@@ -221,7 +230,11 @@
       },
       {
         "Size": 2560,
-        "DiffID": "sha256:f01acd2bfc7c2c1c6a85dd642531bda3a125ba926f2e99039fbaa695b38e838e"
+        "DiffID": "sha256:e614e88bf2165f6c86bc01bad5f70fa7d2237cb4b7e1a483af96981b2366ed33"
+      },
+      {
+        "Size": 2048,
+        "DiffID": "sha256:571849d86fb713184aff04c67d777bb6ac37c9ea39d79428ec87cce0c29a0b69"
       }
     ]
   },

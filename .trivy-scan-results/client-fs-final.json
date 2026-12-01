@@ -3,8 +3,8 @@
   "Trivy": {
     "Version": "0.76.2"
   },
-  "ReportID": "01a230a4-2dd2-75b5-a310-24600c5c52fc",
-  "CreatedAt": "2026-12-01T08:06:35.730380534Z",
+  "ReportID": "01a230bf-eef2-73a0-ac86-c6b41c8e037d",
+  "CreatedAt": "2026-12-01T08:36:54.642255104Z",
   "ArtifactName": "/workspace/admin/client",
   "ArtifactType": "filesystem",
   "Results": [
@@ -35,6 +35,31 @@
             {
               "StartLine": 621,
               "EndLine": 634
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@vitejs/plugin-react@6.3.0",
+          "Name": "@vitejs/plugin-react",
+          "Identifier": {
+            "PURL": "pkg:npm/%40vitejs/plugin-react@6.3.0",
+            "UID": "dfba1d2d6310f42d"
+          },
+          "Version": "6.3.0",
+          "Dev": true,
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@rolldown/pluginutils@1.1.1",
+            "vite@8.4.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 635,
+              "EndLine": 664
             }
           ],
           "AnalyzedBy": "npm"
