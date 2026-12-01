@@ -9,9 +9,22 @@ import logActivity from "../services/activity.service.js";
 import { dailyUsageLimiter } from "../services/usageQuota.service.js";
 
 const router = express.Router();
+const pdfFileFilter = (_req, file, cb) => {
+  const isPdfMime = file.mimetype === "application/pdf";
+  const isPdfExt = /\.pdf$/i.test(file.originalname || "");
+  if (isPdfMime || isPdfExt) {
+    cb(null, true);
+  } else {
+    const err = new Error("Only PDF resume files are allowed.");
+    err.statusCode = 400;
+    err.code = "INVALID_FILE_TYPE";
+    cb(err);
+  }
+};
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 }, // 5MB max upload limit
+  fileFilter: pdfFileFilter,
 });
 
 /**
@@ -37,6 +50,11 @@ router.post(
   async (req, res) => {
     if (!req.file) {
       return res.status(400).json({ message: "Resume file is required." });
+    }
+
+    const header = req.file.buffer?.subarray(0, 5).toString("ascii");
+    if (header !== "%PDF-") {
+      return res.status(400).json({ message: "Uploaded file is not a valid PDF document." });
     }
 
     try {

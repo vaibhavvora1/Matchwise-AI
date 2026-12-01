@@ -6,6 +6,7 @@ import usermodel from "../models/user.model.js";
 import BlacklistedAccessToken from "../models/blacklistedAccessToken.model.js";
 import RefreshToken from "../models/refreshToken.model.js";
 import logActivity from "../services/activity.service.js";
+import { sendWelcomeEmail } from "../services/email.service.js";
 import {
   generateAccessToken,
   generateRefreshToken,
@@ -170,6 +171,27 @@ export async function registerUsercontroller(req, res) {
       metadata: { username: newUser.username, email: newUser.email },
       req,
     });
+
+    // Send welcome email only after successful persistence; SMTP failures never fail registration
+    try {
+      const welcomeResult = await sendWelcomeEmail({ user: newUser });
+      console.info("[Welcome Email] Delivery accepted.", {
+        userId: String(newUser._id),
+        acceptedCount: welcomeResult.accepted.length,
+      });
+    } catch (emailError) {
+      const errorCode =
+        typeof emailError?.code === "string" &&
+        /^[A-Z0-9_-]{1,40}$/i.test(emailError.code)
+          ? emailError.code
+          : "DELIVERY_FAILED";
+
+      // Never log SMTP credentials, responses, or recipient addresses.
+      console.error("[Welcome Email] Delivery failed.", {
+        userId: String(newUser._id),
+        errorCode,
+      });
+    }
 
     res.status(201).json({
       success: true,

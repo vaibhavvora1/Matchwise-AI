@@ -77,27 +77,39 @@ export async function registerAdminController(req, res) {
       });
     }
 
-    // Security check: Check admin registration secret key
-    const validSecrets = [
+    // Security check: Require configured admin registration secret key
+    const configuredSecrets = [
       process.env.ADMIN_REGISTER_SECRET,
       process.env.ADMIN_SECRET_KEY,
-      "MATCHWISE_ADMIN_2026",
-      "matchwise_admin_secret_2026",
-      "admin123",
-    ].filter(Boolean);
+    ]
+      .map((v) => String(v || "").trim())
+      .filter(Boolean);
 
-    const existingAdminCount = await User.countDocuments({ role: "admin" });
+    if (configuredSecrets.length === 0) {
+      return res.status(503).json({
+        success: false,
+        message:
+          "Public admin registration is disabled. Use scripts/create-admin.js or configure ADMIN_REGISTER_SECRET.",
+        code: "ADMIN_REGISTRATION_DISABLED",
+      });
+    }
 
-    // If there are existing admins, require a matching secret key
-    if (existingAdminCount > 0) {
-      if (!adminSecretKey || !validSecrets.includes(adminSecretKey)) {
-        return res.status(403).json({
-          success: false,
-          message:
-            "Invalid admin invitation secret key. Please provide the authorized administrative security code.",
-          code: "INVALID_ADMIN_SECRET",
-        });
-      }
+    const providedBuf = Buffer.from(adminSecretKey);
+    const isValidSecret = configuredSecrets.some((secret) => {
+      const expectedBuf = Buffer.from(secret);
+      return (
+        providedBuf.length === expectedBuf.length &&
+        crypto.timingSafeEqual(providedBuf, expectedBuf)
+      );
+    });
+
+    if (!adminSecretKey || !isValidSecret) {
+      return res.status(403).json({
+        success: false,
+        message:
+          "Invalid admin invitation secret key. Please provide the authorized administrative security code.",
+        code: "INVALID_ADMIN_SECRET",
+      });
     }
 
     // Check if user with this email or username already exists

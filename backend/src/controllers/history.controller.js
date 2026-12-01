@@ -1,4 +1,8 @@
+import mongoose from "mongoose";
 import AnalysisHistory from "../models/analysisHistory.model.js";
+
+const escapeRegex = (value) =>
+  String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
  * @route GET /api/user/history
@@ -22,10 +26,11 @@ export async function getUserHistoryController(req, res) {
       filter.type = type;
     }
     if (search) {
+      const safeSearch = escapeRegex(search);
       filter.$or = [
-        { resumeName: { $regex: search, $options: "i" } },
-        { jobTitle: { $regex: search, $options: "i" } },
-        { company: { $regex: search, $options: "i" } },
+        { resumeName: { $regex: safeSearch, $options: "i" } },
+        { jobTitle: { $regex: safeSearch, $options: "i" } },
+        { company: { $regex: safeSearch, $options: "i" } },
       ];
     }
 
@@ -70,6 +75,14 @@ export async function getHistoryItemController(req, res) {
     const userId = req.user.id;
     const { id } = req.params;
 
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid history item ID.",
+        code: "INVALID_ID",
+      });
+    }
+
     const item = await AnalysisHistory.findOne({ _id: id, userId }).lean();
     if (!item) {
       return res.status(404).json({
@@ -97,6 +110,14 @@ export async function deleteHistoryItemController(req, res) {
   try {
     const userId = req.user.id;
     const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid history item ID.",
+        code: "INVALID_ID",
+      });
+    }
 
     const result = await AnalysisHistory.findOneAndDelete({ _id: id, userId });
     if (!result) {

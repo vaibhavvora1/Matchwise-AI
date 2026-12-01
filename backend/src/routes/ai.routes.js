@@ -13,7 +13,23 @@ import {
 } from "../controllers/ai.controller.js";
 
 const aiRouter = Router();
-const upload = multer({ storage: multer.memoryStorage() });
+const pdfFileFilter = (_req, file, cb) => {
+  const isPdfMime = file.mimetype === "application/pdf";
+  const isPdfExt = /\.pdf$/i.test(file.originalname || "");
+  if (isPdfMime || isPdfExt) {
+    cb(null, true);
+  } else {
+    const err = new Error("Only PDF resume files are allowed.");
+    err.statusCode = 400;
+    err.code = "INVALID_FILE_TYPE";
+    cb(err);
+  }
+};
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: pdfFileFilter,
+});
 
 /**
  * @route POST /api/ai/interview-report

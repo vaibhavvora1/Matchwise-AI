@@ -4,7 +4,7 @@ import Feedback, {
 } from "../models/feedback.model.js";
 import usermodel from "../models/user.model.js";
 import logActivity from "../services/activity.service.js";
-import { sendFeedbackNotification } from "../services/feedbackEmail.service.js";
+import { sendFeedbackNotification } from "../services/email.service.js";
 
 const MIN_MESSAGE_LENGTH = 10;
 const MAX_MESSAGE_LENGTH = 2000;
