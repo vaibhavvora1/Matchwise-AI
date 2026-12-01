@@ -1,3 +1,4 @@
+import React from 'react'
 import { motion } from 'framer-motion'
 
 const SEVERITY_CONFIG = {
@@ -8,7 +9,7 @@ const SEVERITY_CONFIG = {
 
 const SEV_WIDTHS = { low: '33%', medium: '66%', high: '100%' }
 
-const SkillGapCard = ({ skill, severity, description, index }) => {
+const SkillGapCard = React.memo(({ skill, severity, description, index }) => {
   const config = SEVERITY_CONFIG[severity] || SEVERITY_CONFIG.medium
 
   return (
@@ -60,6 +61,8 @@ const SkillGapCard = ({ skill, severity, description, index }) => {
       </div>
     </motion.div>
   )
-}
+})
+
+SkillGapCard.displayName = 'SkillGapCard'
 
 export default SkillGapCard

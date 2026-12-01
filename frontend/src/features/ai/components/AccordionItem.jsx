@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-const AccordionItem = ({ question, intention, howToAnswer, index }) => {
+const AccordionItem = React.memo(({ question, intention, howToAnswer, index }) => {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
@@ -120,6 +120,8 @@ const AccordionItem = ({ question, intention, howToAnswer, index }) => {
       </AnimatePresence>
     </motion.div>
   )
-}
+})
+
+AccordionItem.displayName = 'AccordionItem'
 
 export default AccordionItem

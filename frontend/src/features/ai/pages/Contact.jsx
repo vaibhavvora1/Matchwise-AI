@@ -5,6 +5,8 @@ import Footer from '../../../components/layout/Footer'
 import SEO from '../../../components/ui/SEO'
 import PageTransition from '../../../components/ui/PageTransition'
 import { useToast } from '../../../components/ui/Toast'
+import { submitContactMessage } from '../../../services/contact.api'
+import { getErrorMessage } from '../../../services/apiError'
 
 const Contact = () => {
   const { addToast } = useToast()
@@ -26,28 +28,46 @@ const Contact = () => {
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       newErrors.email = 'Please enter a valid email address'
     }
-    if (!formData.message.trim()) newErrors.message = 'Please enter your message'
+    if (!formData.message.trim()) {
+      newErrors.message = 'Please enter your message'
+    } else if (formData.message.trim().length < 10) {
+      newErrors.message = 'Message must be at least 10 characters'
+    }
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (!validate()) return
 
     setLoading(true)
-    // Simulate swift, responsive support submission
-    setTimeout(() => {
-      setLoading(false)
+    try {
+      const data = await submitContactMessage({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        subject: formData.subject,
+        message: formData.message.trim(),
+      })
       setSuccess(true)
-      addToast('Support message sent successfully! We will get back to you shortly.', 'success')
+      addToast(
+        data?.message || 'Support message sent successfully! We will get back to you shortly.',
+        'success'
+      )
       setFormData({
         name: '',
         email: '',
         subject: 'General Question',
         message: '',
       })
-    }, 800)
+    } catch (error) {
+      addToast(
+        getErrorMessage(error, 'Unable to send your message. Please try again.'),
+        'error'
+      )
+    } finally {
+      setLoading(false)
+    }
   }
 
   const handleChange = (field, value) => {

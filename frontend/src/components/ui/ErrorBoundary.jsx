@@ -12,7 +12,6 @@ class ErrorBoundary extends Component {
 
   componentDidCatch(error, errorInfo) {
     if (import.meta.env.DEV) {
-      // eslint-disable-next-line no-console
       console.error('[ErrorBoundary caught error]', error, errorInfo)
     }
   }

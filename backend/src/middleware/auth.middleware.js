@@ -55,6 +55,27 @@ const authMiddleware = async (req, res, next) => {
         }
       }
 
+      const account = await usermodel
+        .findById(decoded.id)
+        .select("_id isActive")
+        .lean();
+      if (!account) {
+        return sendAuthError(
+          res,
+          401,
+          "User account no longer exists.",
+          "USER_NOT_FOUND",
+        );
+      }
+      if (account.isActive === false) {
+        return sendAuthError(
+          res,
+          403,
+          "This account is currently disabled.",
+          "ACCOUNT_DISABLED",
+        );
+      }
+
       req.user = decoded;
       return next();
     } catch (jwtError) {

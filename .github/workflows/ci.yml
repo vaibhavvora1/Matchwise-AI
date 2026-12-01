@@ -23,10 +23,10 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Check out source
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
           cache: npm
@@ -58,10 +58,10 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Check out source
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
           cache: npm
@@ -95,46 +95,77 @@ jobs:
     name: Repository security checks
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      TRIVY_VERSION: 0.76.2
     steps:
       - name: Check out source
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: Scan repository history for secrets
-        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITLEAKS_ENABLE_COMMENTS: "false"
 
       - name: Install Trivy from GitHub Releases
+        id: install-trivy
         run: |
           set -euo pipefail
-          VERSION=0.65.0
-          TEMP_DIR="$(mktemp -d)"
-          trap 'rm -rf "$TEMP_DIR"' EXIT
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          archive="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          release_url="https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}"
 
-          curl -sSfL "https://github.com/aquasecurity/trivy/releases/download/v${VERSION}/trivy_${VERSION}_Linux-64bit.tar.gz" \
-            -o "$TEMP_DIR/trivy_${VERSION}_Linux-64bit.tar.gz"
-          curl -sSfL "https://github.com/aquasecurity/trivy/releases/download/v${VERSION}/trivy_${VERSION}_checksums.txt" \
-            -o "$TEMP_DIR/trivy_${VERSION}_checksums.txt"
+          if ! curl -sSfL "${release_url}/${archive}" -o "${temp_dir}/${archive}"; then
+            echo "::error::Failed to download Trivy ${TRIVY_VERSION} archive from GitHub Releases."
+            exit 1
+          fi
+          if ! curl -sSfL "${release_url}/trivy_${TRIVY_VERSION}_checksums.txt" -o "${temp_dir}/checksums.txt"; then
+            echo "::error::Failed to download Trivy ${TRIVY_VERSION} checksums from GitHub Releases."
+            exit 1
+          fi
 
-          grep -E "^[[:xdigit:]]{64}  trivy_${VERSION}_Linux-64bit[.]tar[.]gz$" \
-            "$TEMP_DIR/trivy_${VERSION}_checksums.txt" > "$TEMP_DIR/trivy.sha256"
-          (
-            cd "$TEMP_DIR"
-            sha256sum -c trivy.sha256
-          )
+          if ! awk -v archive="${archive}" '$2 == archive { print; found = 1 } END { if (!found) exit 1 }' \
+            "${temp_dir}/checksums.txt" > "${temp_dir}/trivy.sha256"; then
+            echo "::error::Trivy ${TRIVY_VERSION} checksums do not contain ${archive}."
+            exit 1
+          fi
+          if ! (cd "${temp_dir}" && sha256sum -c trivy.sha256); then
+            echo "::error::Trivy ${TRIVY_VERSION} archive failed SHA-256 verification."
+            exit 1
+          fi
 
-          tar -xzf "$TEMP_DIR/trivy_${VERSION}_Linux-64bit.tar.gz" -C "$TEMP_DIR" trivy
-          sudo install -m 0755 "$TEMP_DIR/trivy" /usr/local/bin/trivy
-          trivy image --db-repository ghcr.io/aquasecurity/trivy-db --download-db-only
+          tar -xzf "${temp_dir}/${archive}" -C "${temp_dir}" trivy
+          sudo install -m 0755 "${temp_dir}/trivy" /usr/local/bin/trivy
           trivy --version
+
+      - name: Report Trivy installation failure
+        if: ${{ failure() && steps.install-trivy.outcome == 'failure' }}
+        run: echo "::error::The Trivy GitHub Releases installation failed. Review the download, checksum, and extraction output above."
+
+      - name: Verify Trivy installation and vulnerability database access
+        run: |
+          set -euo pipefail
+          if ! command -v trivy >/dev/null 2>&1; then
+            echo "::error::Trivy installation completed without adding trivy to PATH."
+            exit 1
+          fi
+          trivy --version || {
+            echo "::error::The installed Trivy binary could not run."
+            exit 1
+          }
+          trivy --timeout 10m image --db-repository ghcr.io/aquasecurity/trivy-db --download-db-only || {
+            echo "::error::Trivy could not download the vulnerability database from ghcr.io/aquasecurity/trivy-db."
+            exit 1
+          }
 
       - name: Scan filesystem with Trivy
         uses: aquasecurity/trivy-action@b6643a29fecd7f34b3597bc6acb0a98b03d33ff8 # v0.33.1
         with:
           skip-setup-trivy: true
+          version: v${{ env.TRIVY_VERSION }}
           scan-type: fs
           scan-ref: .
           scanners: vuln,secret,misconfig

@@ -10,6 +10,9 @@ gsap.registerPlugin(ScrollTrigger)
  */
 export const useGSAPReveal = (options = {}) => {
   const ref = useRef(null)
+  const stagger = options.stagger ?? 0.12
+  const start = options.start ?? 'top 80%'
+  const scrollTriggerOptions = options.scrollTrigger
 
   useEffect(() => {
     const el = ref.current
@@ -34,19 +37,19 @@ export const useGSAPReveal = (options = {}) => {
         y: 40,
         opacity: 0,
         duration: 0.8,
-        stagger: options.stagger ?? 0.12,
+        stagger,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: el,
-          start: options.start ?? 'top 80%',
+          start,
           once: true,
-          ...options.scrollTrigger,
+          ...scrollTriggerOptions,
         },
       })
     }, el)
 
     return () => ctx.revert()
-  }, [options.stagger, options.start])
+  }, [stagger, start, scrollTriggerOptions])
 
   return ref
 }
@@ -122,6 +125,12 @@ export const useHeroReveal = (containerRef) => {
  * Animated counter from 0 to a target value using GSAP.
  */
 export const useGSAPCounter = (ref, target, options = {}) => {
+  const duration = options.duration ?? 1.5
+  const ease = options.ease ?? 'power2.out'
+  const delay = options.delay ?? 0.3
+  const suffix = options.suffix ?? ''
+  const enableScrollTrigger = Boolean(options.scrollTrigger)
+
   useEffect(() => {
     if (!ref.current || target === null || target === undefined) return
 
@@ -131,22 +140,22 @@ export const useGSAPCounter = (ref, target, options = {}) => {
 
     if (prefersReduced) {
       // Immediately set the text to target value
-      if (ref.current) ref.current.textContent = Math.round(target) + (options.suffix ?? '')
+      if (ref.current) ref.current.textContent = Math.round(target) + suffix
       return
     }
 
     const ctx = gsap.context(() => {
       gsap.to(obj, {
         value: target,
-        duration: options.duration ?? 1.5,
-        ease: options.ease ?? 'power2.out',
-        delay: options.delay ?? 0.3,
+        duration,
+        ease,
+        delay,
         onUpdate: () => {
           if (ref.current) {
-            ref.current.textContent = Math.round(obj.value) + (options.suffix ?? '')
+            ref.current.textContent = Math.round(obj.value) + suffix
           }
         },
-        scrollTrigger: options.scrollTrigger ? {
+        scrollTrigger: enableScrollTrigger ? {
           trigger: ref.current,
           start: 'top 80%',
           once: true,
@@ -155,5 +164,5 @@ export const useGSAPCounter = (ref, target, options = {}) => {
     })
 
     return () => ctx.revert()
-  }, [target, ref])
+  }, [target, ref, duration, ease, delay, suffix, enableScrollTrigger])
 }

@@ -14,7 +14,7 @@ const authRouter = Router();
 // Publicly accessible admin endpoints (rate-limited)
 authRouter.post("/register", adminLoginLimiter, registerAdminController);
 authRouter.post("/login", adminLoginLimiter, loginAdminController);
-authRouter.post("/refresh", refreshAdminController);
+authRouter.post("/refresh", adminLoginLimiter, refreshAdminController);
 
 // Protected admin endpoints
 authRouter.post("/logout", adminAuth, logoutAdminController);

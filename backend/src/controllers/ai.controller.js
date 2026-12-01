@@ -30,6 +30,13 @@ const parseUploadedResume = async (req) => {
   }
 
   if (fileBuffer) {
+    const header = fileBuffer.subarray(0, 5).toString("ascii");
+    if (header !== "%PDF-") {
+      const err = new Error("Uploaded file is not a valid PDF document.");
+      err.statusCode = 400;
+      err.code = "INVALID_PDF_CONTENT";
+      throw err;
+    }
     try {
       const uint8Data = new Uint8Array(fileBuffer);
       const parser = new PDFParse(uint8Data);
@@ -37,10 +44,10 @@ const parseUploadedResume = async (req) => {
       return text?.trim();
     } catch (err) {
       console.warn(
-        "[AI Controller] PDF parsing failed, falling back to raw upload.",
+        "[AI Controller] PDF parsing failed:",
         err.message,
       );
-      return fileBuffer.toString("utf-8");
+      return undefined;
     }
   }
 
@@ -72,8 +79,7 @@ export async function generateInterviewReportController(req, res) {
       selfDescription,
     });
 
-    // Persist to analysis history (non-blocking — fires and doesn't await)
-    saveAnalysisHistory({
+    const savedHistory = await saveAnalysisHistory({
       userId: req.user.id,
       type: "interview_report",
       resumeName: req.file?.originalname || "Resume",
@@ -98,8 +104,19 @@ export async function generateInterviewReportController(req, res) {
       req,
     });
 
-    res.status(200).json({ success: true, report });
+    res.status(200).json({
+      success: true,
+      report,
+      historySaved: Boolean(savedHistory),
+    });
   } catch (error) {
+    if (error?.statusCode === 400) {
+      return res.status(400).json({
+        success: false,
+        message: error.message,
+        code: error.code || "BAD_REQUEST",
+      });
+    }
     console.error(
       "[AI Controller] Interview report error:",
       error?.message || error,
@@ -139,8 +156,7 @@ export async function generateATSResumeController(req, res) {
       selfDescription,
     });
 
-    // Persist to analysis history (non-blocking — fires and doesn't await)
-    saveAnalysisHistory({
+    const savedHistory = await saveAnalysisHistory({
       userId: req.user.id,
       type: "ats_resume",
       resumeName: req.file?.originalname || "Generated Resume",
@@ -165,8 +181,19 @@ export async function generateATSResumeController(req, res) {
       req,
     });
 
-    res.status(200).json({ success: true, optimizedResume });
+    res.status(200).json({
+      success: true,
+      optimizedResume,
+      historySaved: Boolean(savedHistory),
+    });
   } catch (error) {
+    if (error?.statusCode === 400) {
+      return res.status(400).json({
+        success: false,
+        message: error.message,
+        code: error.code || "BAD_REQUEST",
+      });
+    }
     console.error("[AI Controller] ATS resume error:", error?.message || error);
     res.status(503).json({
       success: false,

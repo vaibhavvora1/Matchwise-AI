@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 
 /**
@@ -8,7 +8,7 @@ import { gsap } from 'gsap'
  * @param {number} strokeWidth
  * @param {string} color - stroke color
  */
-const CircularProgress = ({ value = 0, size = 140, strokeWidth = 10, color = '#6366F1' }) => {
+const CircularProgress = React.memo(({ value = 0, size = 140, strokeWidth = 10, color = '#6366F1' }) => {
   const circleRef = useRef(null)
   const textRef = useRef(null)
 
@@ -82,6 +82,8 @@ const CircularProgress = ({ value = 0, size = 140, strokeWidth = 10, color = '#6
       </text>
     </svg>
   )
-}
+})
+
+CircularProgress.displayName = 'CircularProgress'
 
 export default CircularProgress

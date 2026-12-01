@@ -25,7 +25,7 @@ export async function saveAnalysisHistory({
   reportData,
 }) {
   try {
-    await AnalysisHistory.create({
+    const doc = await AnalysisHistory.create({
       userId,
       type,
       resumeName: resumeName || "Resume Analysis",
@@ -35,7 +35,9 @@ export async function saveAnalysisHistory({
       skills: Array.isArray(skills) ? skills.slice(0, 10) : [],
       reportData,
     });
+    return doc;
   } catch (err) {
-    console.error("[History Service] Non-blocking save error:", err.message);
+    console.error("[History Service] Save error:", err.message);
+    return null;
   }
 }
