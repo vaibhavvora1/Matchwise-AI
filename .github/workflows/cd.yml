@@ -57,9 +57,34 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.cache-scope }}
           cache-to: type=gha,mode=max,scope=${{ matrix.cache-scope }}
 
+      - name: Install Trivy from GitHub Releases
+        run: |
+          set -euo pipefail
+          VERSION=0.76.2
+          TEMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TEMP_DIR"' EXIT
+
+          curl -sSfL "https://github.com/aquasecurity/trivy/releases/download/v${VERSION}/trivy_${VERSION}_Linux-64bit.tar.gz" \
+            -o "$TEMP_DIR/trivy_${VERSION}_Linux-64bit.tar.gz"
+          curl -sSfL "https://github.com/aquasecurity/trivy/releases/download/v${VERSION}/trivy_${VERSION}_checksums.txt" \
+            -o "$TEMP_DIR/trivy_${VERSION}_checksums.txt"
+
+          grep -E "^[[:xdigit:]]{64}  trivy_${VERSION}_Linux-64bit[.]tar[.]gz$" \
+            "$TEMP_DIR/trivy_${VERSION}_checksums.txt" > "$TEMP_DIR/trivy.sha256"
+          (
+            cd "$TEMP_DIR"
+            sha256sum -c trivy.sha256
+          )
+
+          tar -xzf "$TEMP_DIR/trivy_${VERSION}_Linux-64bit.tar.gz" -C "$TEMP_DIR" trivy
+          sudo install -m 0755 "$TEMP_DIR/trivy" /usr/local/bin/trivy
+          trivy image --db-repository ghcr.io/aquasecurity/trivy-db --download-db-only
+          trivy --version
+
       - name: Scan image for fixable HIGH and CRITICAL vulnerabilities
         uses: aquasecurity/trivy-action@b6643a29fecd7f34b3597bc6acb0a98b03d33ff8 # v0.33.1
         with:
+          skip-setup-trivy: true
           scan-type: image
           image-ref: ${{ matrix.image }}:${{ github.sha }}
           scanners: vuln
