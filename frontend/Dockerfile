@@ -1,5 +1,7 @@
 FROM node:24.11.1-alpine3.22 AS builder
 
+ARG VITE_API_URL=https://matchwise-ai-1qls.onrender.com/api
+
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci

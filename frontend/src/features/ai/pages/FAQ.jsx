@@ -33,7 +33,7 @@ const FAQ_DATA = [
     category: 'Resume',
     question: 'What formats can I upload?',
     answer:
-      'MatchWise AI accepts PDF (.pdf) documents up to 10MB. You can also paste your resume or career experience directly into our text analyzer.',
+      'MatchWise AI accepts PDF (.pdf) documents up to 5MB. You can also paste your resume or career experience directly into our text analyzer.',
   },
   {
     id: 'res-2',

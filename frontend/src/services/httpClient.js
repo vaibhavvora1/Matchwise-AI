@@ -1,14 +1,10 @@
 ﻿import axios from "axios";
 
-/**
- * API base URL strategy:
- *  - Production (single-origin app): frontend and backend share the same
- *    origin, so all API calls use the relative path "/api".
- *  - Local development: the same relative URL works through the local proxy,
- *    and no hardcoded production hostname is embedded in the client bundle.
- */
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
+const apiBaseURL = (configuredApiUrl || "/api").replace(/\/+$/, "");
+
 const api = axios.create({
-  baseURL: "/api",
+  baseURL: apiBaseURL,
   timeout: 120000,
   withCredentials: true,
 });

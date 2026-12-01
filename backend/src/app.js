@@ -39,10 +39,16 @@ app.use(
 app.use(compression());
 
 // CORS configuration
-const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
+const productionClientUrl = "https://matchwise-ai-latest.onrender.com";
+const clientUrl =
+  process.env.CLIENT_URL ||
+  (process.env.NODE_ENV === "production"
+    ? productionClientUrl
+    : "http://localhost:5173");
 
 const allowedOrigins = [
   clientUrl,
+  ...(process.env.NODE_ENV === "production" ? [productionClientUrl] : []),
   ...(process.env.NODE_ENV !== "production"
     ? ["http://localhost:5173", "http://127.0.0.1:5173"]
     : []),

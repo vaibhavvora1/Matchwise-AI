@@ -24,8 +24,8 @@ import {
  * @returns {import("express").CookieOptions} Express cookie options
  */
 const getCookieOptions = (maxAge) => {
-  // In production (Render runs over HTTPS) cookies must be Secure.
-  // Also respect the explicit COOKIE_SECURE env var so local HTTPS setups work.
+  // Cross-origin production API requests require Secure + SameSite=None cookies.
+  // Also respect COOKIE_SECURE for local HTTPS setups.
   const useSecureCookies =
     process.env.NODE_ENV === "production" ||
     process.env.COOKIE_SECURE === "true";
@@ -33,9 +33,7 @@ const getCookieOptions = (maxAge) => {
   return {
     httpOnly: true,
     secure: useSecureCookies,
-    // The browser calls the frontend origin; its Nginx proxy forwards cookies
-    // to the backend, so the refresh flow remains same-site.
-    sameSite: "lax",
+    sameSite: useSecureCookies ? "none" : "lax",
     maxAge,
     path: "/",
   };

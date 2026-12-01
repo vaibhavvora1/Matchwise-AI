@@ -9,12 +9,12 @@ export const getErrorMessage = (
 
   // Timeout error
   if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
-    return 'The request timed out. Please check your network connection and try again.'
+    return 'The request timed out. The server may be waking up; please try again shortly.'
   }
 
   // Network / Connection error
   if (error.message === 'Network Error' || !error.response) {
-    return 'Unable to connect to MatchWise AI servers. Please check your internet connection.'
+    return 'Unable to reach MatchWise AI. Check your connection and try again; the server may also be waking up.'
   }
 
   const status = error.response?.status

@@ -33,7 +33,11 @@ export const generateATSResume = async (
   selfDescription,
 ) => {
   const formData = new FormData();
-  formData.append("resume", resumeFile);
+  if (typeof Blob !== "undefined" && resumeFile instanceof Blob) {
+    formData.append("resume", resumeFile);
+  } else if (typeof resumeFile === "string" && resumeFile.trim()) {
+    formData.append("resume", resumeFile);
+  }
   formData.append("jobDescription", jobDescription);
   formData.append("selfDescription", selfDescription);
 
@@ -57,7 +61,11 @@ export const generateInterviewReport = async (
   selfDescription,
 ) => {
   const formData = new FormData();
-  formData.append("resume", resumeFile);
+  if (typeof Blob !== "undefined" && resumeFile instanceof Blob) {
+    formData.append("resume", resumeFile);
+  } else if (typeof resumeFile === "string" && resumeFile.trim()) {
+    formData.append("resume", resumeFile);
+  }
   formData.append("jobDescription", jobDescription);
   formData.append("selfDescription", selfDescription);
 

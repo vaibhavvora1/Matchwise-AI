@@ -3,33 +3,27 @@ import api from "../../../services/httpClient";
 
 const JobMatch = () => {
   const [resumeText, setResumeText] = useState("");
+  const [resumeFile, setResumeFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [criteria, setCriteria] = useState(null);
   const [jobs, setJobs] = useState([]);
 
-  const handleFileChange = async (e) => {
+  const handleFileChange = (e) => {
     const file = e.target.files[0];
-    if (!file) return;
-
-    // Reuses your existing resume-parsing endpoint (pdf-parse v2 based)
-    const formData = new FormData();
-    formData.append("resume", file);
-
-    try {
-      setError("");
-      const { data } = await api.post("/resume/extract-text", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      setResumeText(data.text || "");
-    } catch (err) {
-      setError("Couldn't read that resume file. Try pasting the text instead.");
-      err.message = "";
+    if (file && file.size > 5 * 1024 * 1024) {
+      setResumeFile(null);
+      setError("PDF files must be 5MB or smaller.");
+      e.target.value = "";
+      return;
     }
+    setResumeFile(file || null);
+    if (file) setResumeText("");
+    setError("");
   };
 
   const handleFindJobs = async () => {
-    if (!resumeText || resumeText.trim().length < 50) {
+    if (!resumeFile && (!resumeText || resumeText.trim().length < 50)) {
       setError("Add resume content first (upload or paste, at least a few lines).");
       return;
     }
@@ -40,7 +34,14 @@ const JobMatch = () => {
     setCriteria(null);
 
     try {
-      const { data } = await api.post("/jobs/match", { resumeText });
+      let data;
+      if (resumeFile) {
+        const formData = new FormData();
+        formData.append("resume", resumeFile);
+        ({ data } = await api.post("/jobs/match", formData));
+      } else {
+        ({ data } = await api.post("/jobs/match-text", { resumeText }));
+      }
       setCriteria(data.criteria);
       setJobs(data.jobs);
     } catch (err) {
@@ -79,7 +80,10 @@ const JobMatch = () => {
 
           <textarea
             value={resumeText}
-            onChange={(e) => setResumeText(e.target.value)}
+            onChange={(e) => {
+              setResumeText(e.target.value);
+              setResumeFile(null);
+            }}
             rows={6}
             placeholder="Paste your resume content here..."
             className="w-full bg-neutral-900 border border-neutral-800 rounded-lg p-3

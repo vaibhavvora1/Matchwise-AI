@@ -110,8 +110,8 @@ const Analyze = () => {
     onDrop,
     accept: { 'application/pdf': ['.pdf'] },
     maxFiles: 1,
-    maxSize: 10 * 1024 * 1024, // 10MB
-    onDropRejected: () => setError('Only PDF files up to 10MB are accepted.'),
+    maxSize: 5 * 1024 * 1024, // Match the backend's 5MB upload limit.
+    onDropRejected: () => setError('Only PDF files up to 5MB are accepted.'),
   })
 
   const removeFile = (e) => {
@@ -163,31 +163,40 @@ const Analyze = () => {
       const resumeText = resumeFile ? null : resumeObjectToText(generatedResumeObj)
 
       setIsLoadingReport(true)
-      setJobMatches(null)
+      // Mark matching as started before navigation so ResumeResult does not
+      // issue a duplicate request while this parallel request is in flight.
+      setJobMatches([])
       setJobsWarning('')
       setIsLoadingJobs(true)
 
-      Promise.allSettled([
-        generateInterviewReport(
-          resumeFile || resumeText,
-          jobDescription,
-          selfDescription,
-        ).then((reportData) => {
-          setInterviewReportData(reportData)
-          return reportData
-        }),
-        getMatchingJobs(resumeObjectToText(generatedResumeObj)).then(({ jobs, warning }) => {
+      const reportRequest = generateInterviewReport(
+        resumeFile || resumeText,
+        jobDescription,
+        selfDescription,
+      ).then((reportData) => {
+        setInterviewReportData(reportData)
+      }).catch((e) => {
+        setInterviewReportData(null)
+        console.warn('Background interview analysis failed:', {
+          status: e?.response?.status,
+          code: e?.code,
+        })
+      })
+
+      const jobsRequest = getMatchingJobs(resumeObjectToText(generatedResumeObj))
+        .then(({ jobs, warning }) => {
           setJobMatches(jobs)
           setJobsWarning(warning || '')
-          return { jobs, warning }
-        }),
-      ])
+        })
         .catch((e) => {
-          console.warn('Background analysis failed:', e?.response?.data?.message || e)
-          setInterviewReportData(null)
           setJobMatches([])
           setJobsWarning(getErrorMessage(e, 'Job search is temporarily unavailable.'))
         })
+
+      Promise.allSettled([
+        reportRequest,
+        jobsRequest,
+      ])
         .finally(() => {
           setIsLoadingReport(false)
           setIsLoadingJobs(false)
@@ -305,7 +314,7 @@ const Analyze = () => {
                   </svg>
                 }
                 title="Resume Upload"
-                subtitle="PDF only, max 10MB — optional for Generate Resume, required for Interview Report"
+                subtitle="PDF only, max 5MB — optional for Generate Resume, required for Interview Report"
               />
 
               <AnimatePresence mode="wait">

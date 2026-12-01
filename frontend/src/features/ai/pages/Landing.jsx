@@ -843,7 +843,7 @@ const Landing = () => {
               },
               {
                 q: 'What formats can I upload?',
-                a: 'MatchWise AI supports PDF (.pdf) documents up to 10MB as well as direct plain text paste inputs.',
+                a: 'MatchWise AI supports PDF (.pdf) documents up to 5MB as well as direct plain text paste inputs.',
               },
               {
                 q: 'How is the match score calculated?',

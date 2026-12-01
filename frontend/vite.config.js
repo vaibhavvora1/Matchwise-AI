@@ -11,9 +11,8 @@ export default defineConfig(() => {
       host: "0.0.0.0",
       port: 5173,
       strictPort: true,
-      // In local development, Vite proxies /api to the backend.
-      // In production the frontend and backend share the same origin,
-      // so the browser can use the relative /api path directly.
+      // Local clients that use the relative /api fallback can proxy to a
+      // development backend. VITE_API_URL clients call their configured API.
       proxy: {
         "/api": {
           target: process.env.API_PROXY_TARGET || "http://localhost:3000",

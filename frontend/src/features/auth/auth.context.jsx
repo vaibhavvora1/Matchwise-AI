@@ -7,31 +7,37 @@ export { AuthContext } from './auth.context.store.jsx'
 export const AuthContextProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(false)
-  const [accessToken, setAccessToken] = useState(() => sessionStorage.getItem('accessToken'))
-  const [csrfToken, setCsrfToken] = useState(() => sessionStorage.getItem('csrfToken'))
+  const [accessToken, setAccessToken] = useState(null)
+  const [csrfToken, setCsrfToken] = useState(null)
   const [isAuthReady, setIsAuthReady] = useState(false)
   // Guard: run initializeAuth only once on mount, not on every token change
   const initRan = useRef(false)
 
   useEffect(() => {
     if (accessToken) {
-      sessionStorage.setItem('accessToken', accessToken)
       setAuthHeader(accessToken)
     } else {
-      sessionStorage.removeItem('accessToken')
       setAuthHeader(null)
     }
   }, [accessToken])
 
   useEffect(() => {
     if (csrfToken) {
-      sessionStorage.setItem('csrfToken', csrfToken)
       setCsrfHeader(csrfToken)
     } else {
-      sessionStorage.removeItem('csrfToken')
       setCsrfHeader(null)
     }
   }, [csrfToken])
+
+  useEffect(() => {
+    // Remove tokens saved by older frontend versions; refresh now uses cookies.
+    try {
+      window.sessionStorage.removeItem('accessToken')
+      window.sessionStorage.removeItem('csrfToken')
+    } catch {
+      // Authentication does not depend on browser storage.
+    }
+  }, [])
 
   useEffect(() => {
     registerRefreshHandlers({
@@ -43,6 +49,8 @@ export const AuthContextProvider = ({ children }) => {
         setAccessToken(null)
         setCsrfToken(null)
         setUser(null)
+        setAuthHeader(null)
+        setCsrfHeader(null)
       },
     })
 
@@ -57,35 +65,29 @@ export const AuthContextProvider = ({ children }) => {
     initRan.current = true
 
     const initializeAuth = async () => {
-      // Read from sessionStorage directly to avoid stale closure
-      const storedToken = sessionStorage.getItem('accessToken')
       try {
-        if (storedToken) {
-          setAuthHeader(storedToken)
+        const refreshData = await refreshAccessToken()
+        if (refreshData?.accessToken) {
+          setAuthHeader(refreshData.accessToken)
+          setAccessToken(refreshData.accessToken)
+        }
+        if (refreshData?.csrfToken) {
+          setCsrfHeader(refreshData.csrfToken)
+          setCsrfToken(refreshData.csrfToken)
+        }
+
+        if (refreshData?.accessToken) {
           const profileData = await getUserProfile()
           if (profileData?.user) {
             setUser(profileData.user)
-          }
-        } else {
-          const refreshData = await refreshAccessToken()
-          if (refreshData?.accessToken) {
-            setAccessToken(refreshData.accessToken)
-          }
-          if (refreshData?.csrfToken) {
-            setCsrfToken(refreshData.csrfToken)
-          }
-
-          if (refreshData?.accessToken) {
-            const profileData = await getUserProfile()
-            if (profileData?.user) {
-              setUser(profileData.user)
-            }
           }
         }
       } catch {
         setUser(null)
         setAccessToken(null)
         setCsrfToken(null)
+        setAuthHeader(null)
+        setCsrfHeader(null)
       } finally {
         setIsAuthReady(true)
       }
