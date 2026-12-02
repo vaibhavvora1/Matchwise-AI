@@ -7,20 +7,27 @@ import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Explicit path — no longer depends on the current working directory
-// you happen to launch the process from.
-const dotenvResult = dotenv.config({ path: path.join(__dirname, ".env") });
+// Load .env only in local development. In production (Render), environment
+// variables come from the dashboard, so there is no .env file in the image.
+if (process.env.NODE_ENV !== "production") {
+  // Explicit path — no longer depends on the current working directory
+  // you happen to launch the process from.
+  const dotenvResult = dotenv.config({
+    path: path.join(__dirname, ".env"),
+    quiet: true,
+  });
 
-if (dotenvResult.error) {
-  console.error(
-    "[dotenv] Failed to load .env file:",
-    dotenvResult.error.message,
-  );
-} else {
-  console.log(
-    "[dotenv] .env loaded. RAPID_API_KEY present:",
-    !!process.env.RAPID_API_KEY,
-  );
+  if (dotenvResult.error) {
+    console.error(
+      "[dotenv] Failed to load .env file:",
+      dotenvResult.error.message,
+    );
+  } else {
+    console.log(
+      "[dotenv] .env loaded. RAPID_API_KEY present:",
+      !!process.env.RAPID_API_KEY,
+    );
+  }
 }
 
 /**

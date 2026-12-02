@@ -44,10 +44,8 @@ const allowedOrigins = new Set(
   [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "https://matchwise-ai.vrvora11.workers.dev",
-    "https://matchwise-ai-1-aqdf.onrender.com",
-    // Keep the previous Render frontend hostname working during migration.
-    "https://matchwise-ai-latest.onrender.com",
+    // Production frontend (Vercel)
+    "https://matchwise-ai-pi.vercel.app",
     normalizeOrigin(process.env.CLIENT_URL),
   ].filter(Boolean),
 );
@@ -57,7 +55,13 @@ app.use(
     origin: (origin, callback) => {
       // Requests without an Origin header do not need CORS headers. Browser
       // requests must match this explicit allowlist.
-      return callback(null, Boolean(origin && allowedOrigins.has(origin)));
+      const isAllowed = Boolean(origin && allowedOrigins.has(origin));
+
+      if (origin && !isAllowed) {
+        console.warn("[CORS] Blocked origin:", origin);
+      }
+
+      return callback(null, isAllowed);
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
@@ -149,9 +153,7 @@ app.use((err, req, res, next) => {
   }
 
   const status =
-    err.statusCode ||
-    err.status ||
-    (err.name === "MulterError" ? 400 : 500);
+    err.statusCode || err.status || (err.name === "MulterError" ? 400 : 500);
 
   const message =
     status >= 500 && isProd
