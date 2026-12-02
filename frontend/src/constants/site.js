@@ -6,14 +6,14 @@
  */
 export const SITE_URL = (
   (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_SITE_URL) ||
-  'https://matchwise-ai-latest.onrender.com'
+  'https://matchwise-ai.vrvora11.workers.dev'
 ).replace(/\/+$/, '')
 
 /**
  * Build a fully-qualified canonical URL from a page path.
  *
  * @param {string} [path='/'] - Absolute path, e.g. '/register' or '/'
- * @returns {string} e.g. 'https://matchwise-ai-latest.onrender.com/register'
+ * @returns {string} e.g. 'https://matchwise-ai.vrvora11.workers.dev/register'
  */
 export const buildCanonicalUrl = (path = '/') => {
   if (!path || path === '/') return `${SITE_URL}/`

@@ -54,10 +54,13 @@ export const getSmtpConfig = ({ requireFeedbackReceiver = false } = {}) => {
     throw error;
   }
 
+  const secure = secureValue ? secureValue === "true" : port === 465;
+
   return {
     host: process.env.SMTP_HOST.trim(),
     port,
-    secure: secureValue ? secureValue === "true" : port === 465,
+    secure,
+    requireTLS: !secure,
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS,

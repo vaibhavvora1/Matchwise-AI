@@ -23,21 +23,23 @@ if (dotenvResult.error) {
   );
 }
 
-import express from "express";
-import app from "./src/app.js";
-import connectDB from "./src/config/db.js";
-
-const PORT = process.env.PORT || 3000;
-
 /**
  * Boots the server by initializing connections to the MongoDB database
- * and Redis store, then starts the Express app.
+ * then starts the Express app.
  */
 const startServer = async () => {
   try {
+    // Load app configuration only after dotenv has populated process.env.
+    // Static ESM imports would evaluate app.js before dotenv.config() runs.
+    const [{ default: app }, { default: connectDB }] = await Promise.all([
+      import("./src/app.js"),
+      import("./src/config/db.js"),
+    ]);
+
     // Connect to database once at startup
     await connectDB();
 
+    const PORT = process.env.PORT || 3000;
     app.listen(PORT, "0.0.0.0", () => {
       console.log(`Server is running on port ${PORT}`);
     });

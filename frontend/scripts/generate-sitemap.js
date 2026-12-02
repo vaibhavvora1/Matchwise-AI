@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const frontendRoot = path.resolve(__dirname, '..')
 const siteUrl = (
-  process.env.VITE_SITE_URL || process.env.SITE_URL || 'https://matchwise-ai-latest.onrender.com'
+  process.env.VITE_SITE_URL || process.env.SITE_URL || 'https://matchwise-ai.vrvora11.workers.dev'
 ).replace(/\/+$/, '')
 
 const staticRoutes = [

@@ -1,7 +1,55 @@
 ﻿import axios from "axios";
 
-const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
-const apiBaseURL = (configuredApiUrl || "/api").replace(/\/+$/, "");
+const isProduction = import.meta.env.PROD;
+const defaultApiUrl = isProduction
+  ? "https://matchwise-ai-1qls.onrender.com/api"
+  : "/api";
+
+const normalizeApiPath = (pathname) => {
+  const normalizedPath = pathname.replace(/\/+$/, "");
+  const singleApiSuffix = normalizedPath.replace(/(?:\/api){2,}$/i, "/api");
+  return /\/api$/i.test(singleApiSuffix)
+    ? singleApiSuffix || "/api"
+    : `${singleApiSuffix}/api`;
+};
+
+const resolveApiBaseUrl = (configuredUrl) => {
+  if (!configuredUrl) return defaultApiUrl;
+
+  const candidate = configuredUrl.trim();
+  if (!candidate) return defaultApiUrl;
+
+  // Relative API URLs are useful both for Vite's development proxy and for
+  // Docker's same-origin Nginx proxy. Reject protocol-relative URLs.
+  if (candidate.startsWith("/") && !candidate.startsWith("//")) {
+    const pathOnly = candidate.split(/[?#]/, 1)[0] || "/api";
+    return normalizeApiPath(pathOnly);
+  }
+
+  try {
+    const parsedUrl = new URL(candidate);
+    const isLoopback = ["localhost", "127.0.0.1", "[::1]"].includes(
+      parsedUrl.hostname,
+    );
+    if (
+      !["http:", "https:"].includes(parsedUrl.protocol) ||
+      parsedUrl.username ||
+      parsedUrl.password ||
+      (isProduction && (parsedUrl.protocol !== "https:" || isLoopback))
+    ) {
+      return defaultApiUrl;
+    }
+
+    parsedUrl.search = "";
+    parsedUrl.hash = "";
+    parsedUrl.pathname = normalizeApiPath(parsedUrl.pathname);
+    return parsedUrl.toString().replace(/\/+$/, "");
+  } catch {
+    return defaultApiUrl;
+  }
+};
+
+const apiBaseURL = resolveApiBaseUrl(import.meta.env.VITE_API_URL);
 
 const api = axios.create({
   baseURL: apiBaseURL,
@@ -11,8 +59,10 @@ const api = axios.create({
 
 // Guard against duplicate /api/ if a caller supplies a path starting with /api/
 api.interceptors.request.use((config) => {
-  if (config.url && config.url.startsWith("/api/")) {
-    config.url = config.url.replace(/^\/api/, "");
+  if (config.url === "/api") {
+    config.url = "/";
+  } else if (config.url?.startsWith("/api/")) {
+    config.url = config.url.slice("/api".length);
   }
   return config;
 });

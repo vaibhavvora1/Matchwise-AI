@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://matchwise-ai-latest.onrender.com/sitemap.xml
+Sitemap: https://matchwise-ai.vrvora11.workers.dev/sitemap.xml

@@ -39,37 +39,25 @@ app.use(
 app.use(compression());
 
 // CORS configuration
-const productionClientUrl = "https://matchwise-ai-latest.onrender.com";
-const clientUrl =
-  process.env.CLIENT_URL ||
-  (process.env.NODE_ENV === "production"
-    ? productionClientUrl
-    : "http://localhost:5173");
-
-const allowedOrigins = [
-  clientUrl,
-  ...(process.env.NODE_ENV === "production" ? [productionClientUrl] : []),
-  ...(process.env.NODE_ENV !== "production"
-    ? ["http://localhost:5173", "http://127.0.0.1:5173"]
-    : []),
-].filter(Boolean);
-
-const isLocalhostOrigin = (origin) =>
-  process.env.NODE_ENV !== "production" &&
-  /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin || "");
+const normalizeOrigin = (origin) => origin?.trim().replace(/\/+$/, "");
+const allowedOrigins = new Set(
+  [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://matchwise-ai.vrvora11.workers.dev",
+    "https://matchwise-ai-1-aqdf.onrender.com",
+    // Keep the previous Render frontend hostname working during migration.
+    "https://matchwise-ai-latest.onrender.com",
+    normalizeOrigin(process.env.CLIENT_URL),
+  ].filter(Boolean),
+);
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (
-        !origin ||
-        allowedOrigins.includes(origin) ||
-        isLocalhostOrigin(origin)
-      ) {
-        return callback(null, true);
-      }
-
-      return callback(null, false);
+      // Requests without an Origin header do not need CORS headers. Browser
+      // requests must match this explicit allowlist.
+      return callback(null, Boolean(origin && allowedOrigins.has(origin)));
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
@@ -102,6 +90,16 @@ app.get("/", (req, res) => {
       feedback: "/api/feedback",
       contact: "/api/contact",
     },
+  });
+});
+
+// API base endpoint
+app.get("/api", (req, res) => {
+  res.status(200).json({
+    success: true,
+    status: "ok",
+    service: "MatchWise AI API",
+    health: "/api/health",
   });
 });
 

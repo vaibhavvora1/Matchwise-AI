@@ -46,8 +46,6 @@ Return ONLY valid JSON, no markdown fences, no preamble, in this exact shape:
 Resume:
 ${resumeText}`;
 
-  let lastError;
-
   for (const modelName of MODEL_FALLBACK_CHAIN) {
     const maxAttemptsForThisModel = 2;
 
@@ -71,8 +69,7 @@ ${resumeText}`;
         geminiCriteriaCache.set(cacheKey, parsed);
         return parsed;
       } catch (err) {
-        lastError = err;
-        const message = err.message || "";
+        const message = String(err?.message || "");
         const isTransientOverload =
           message.includes("UNAVAILABLE") || message.includes("503");
 
@@ -84,13 +81,16 @@ ${resumeText}`;
           continue;
         }
 
-        console.warn(`[ResumeMatch] ${modelName} failed:`, message);
+        console.warn(`[ResumeMatch] ${modelName} request failed:`, {
+          status: Number.isInteger(err?.status) ? err.status : undefined,
+          name: typeof err?.name === "string" ? err.name : "Error",
+        });
         break;
       }
     }
   }
 
-  throw new Error(`All Gemini models failed: ${lastError?.message}`);
+  throw new Error("All Gemini models failed to extract search criteria.");
 };
 
 // ─── Compute a 0-100 match score for a single job against the resume's criteria ───
@@ -159,7 +159,7 @@ const runJSearchQuery = async (query, datePosted, criteria) => {
   const cacheKey = `jsearch:${query}:${datePosted}`;
   const cached = jsearchCache.get(cacheKey);
   if (cached) {
-    console.log(`[ResumeMatch] JSearch cache hit: "${query}" | ${datePosted}`);
+    console.log(`[ResumeMatch] JSearch cache hit (${datePosted})`);
     // Re-score against current criteria (criteria may differ between callers)
     return cached.map((rawJob) => normalizeJob(rawJob, criteria));
   }
@@ -179,14 +179,10 @@ const runJSearchQuery = async (query, datePosted, criteria) => {
     timeout: 20000,
   });
 
-  console.log(
-    "[ResumeMatch] JSearch query:",
-    query,
-    "| date_posted:",
+  console.log("[ResumeMatch] JSearch request completed:", {
     datePosted,
-    "| status:",
-    data?.status,
-  );
+    status: data?.status,
+  });
 
   const jobs = data?.data?.jobs;
   const safeJobs = Array.isArray(jobs) ? jobs : [];
@@ -235,7 +231,10 @@ const searchMatchingJobs = async (criteria) => {
 
 export const getResumeMatchedJobs = async (resumeText) => {
   const criteria = await extractSearchCriteria(resumeText);
-  console.log("[ResumeMatch] Criteria:", criteria);
+  console.log("[ResumeMatch] Search criteria extracted:", {
+    hasJobTitle: Boolean(criteria?.jobTitle),
+    skillCount: Array.isArray(criteria?.skills) ? criteria.skills.length : 0,
+  });
 
   try {
     const { jobs, matchLevel } = await searchMatchingJobs(criteria);
@@ -248,11 +247,12 @@ export const getResumeMatchedJobs = async (resumeText) => {
     );
     return { criteria, jobs: safeJobs, matchLevel };
   } catch (error) {
-    console.error("[ResumeMatch] JSearch error:", error.message);
-    console.error(
-      "[ResumeMatch] JSearch error full response:",
-      error.response?.data,
-    );
+    console.error("[ResumeMatch] JSearch request failed:", {
+      status: Number.isInteger(error?.response?.status)
+        ? error.response.status
+        : undefined,
+      code: typeof error?.code === "string" ? error.code : undefined,
+    });
     return { criteria, jobs: [], matchLevel: "error" };
   }
 };
