@@ -2,7 +2,7 @@
 
 const isProduction = import.meta.env.PROD;
 const defaultApiUrl = isProduction
-  ? "https://matchwise-ai-1qls.onrender.com/api"
+  ? "https://matchwise-ai-1-3bpz.onrender.com/api"
   : "/api";
 
 const normalizeApiPath = (pathname) => {
