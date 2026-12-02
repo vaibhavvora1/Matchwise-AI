@@ -25,9 +25,11 @@ import {
  */
 const getCookieOptions = (maxAge) => {
   // Cross-origin production API requests require Secure + SameSite=None cookies.
-  // Also respect COOKIE_SECURE for local HTTPS setups.
+  // RENDER is set automatically by Render, so cookies stay correct even if
+  // NODE_ENV is missing. Also respect COOKIE_SECURE for local HTTPS setups.
   const useSecureCookies =
     process.env.NODE_ENV === "production" ||
+    process.env.RENDER === "true" ||
     process.env.COOKIE_SECURE === "true";
 
   return {
@@ -53,8 +55,7 @@ const normalizeEmail = (value) =>
     .trim()
     .toLowerCase();
 
-const escapeRegex = (value) =>
-  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const findUserByEmailNormalized = async (email, projection) => {
   const exactMatch = await usermodel.findOne({ email }).select(projection);
@@ -121,7 +122,9 @@ export async function registerUsercontroller(req, res) {
       .select("_id email username");
     if (existingUser) {
       const isEmailConflict =
-        String(existingUser.email || "").trim().toLowerCase() === email;
+        String(existingUser.email || "")
+          .trim()
+          .toLowerCase() === email;
       return sendAuthError(
         res,
         409,
@@ -183,26 +186,31 @@ export async function registerUsercontroller(req, res) {
       req,
     });
 
-    // Send welcome email only after successful persistence; SMTP failures never fail registration
-    try {
-      const welcomeResult = await sendWelcomeEmail({ user: newUser });
-      console.info("[Welcome Email] Delivery accepted.", {
-        userId: String(newUser._id),
-        acceptedCount: welcomeResult.accepted.length,
-      });
-    } catch (emailError) {
-      const errorCode =
-        typeof emailError?.code === "string" &&
-        /^[A-Z0-9_-]{1,40}$/i.test(emailError.code)
-          ? emailError.code
-          : "DELIVERY_FAILED";
+    // Send the welcome email in the background. Registration must never wait
+    // for SMTP (it can hang or be blocked on the hosting provider), and SMTP
+    // failures never fail registration.
+    const newUserIdString = String(newUser._id);
+    Promise.resolve()
+      .then(() => sendWelcomeEmail({ user: newUser }))
+      .then((welcomeResult) => {
+        console.info("[Welcome Email] Delivery accepted.", {
+          userId: newUserIdString,
+          acceptedCount: welcomeResult?.accepted?.length ?? 0,
+        });
+      })
+      .catch((emailError) => {
+        const errorCode =
+          typeof emailError?.code === "string" &&
+          /^[A-Z0-9_-]{1,40}$/i.test(emailError.code)
+            ? emailError.code
+            : "DELIVERY_FAILED";
 
-      // Never log SMTP credentials, responses, or recipient addresses.
-      console.error("[Welcome Email] Delivery failed.", {
-        userId: String(newUser._id),
-        errorCode,
+        // Never log SMTP credentials, responses, or recipient addresses.
+        console.error("[Welcome Email] Delivery failed.", {
+          userId: newUserIdString,
+          errorCode,
+        });
       });
-    }
 
     res.status(201).json({
       success: true,
@@ -279,9 +287,12 @@ export async function loginUsercontroller(req, res) {
       "_id username email password isActive",
     );
     if (!user) {
-      console.warn("[Auth Controller] Login failed: user not found in database", {
-        db: mongoose.connection.name,
-      });
+      console.warn(
+        "[Auth Controller] Login failed: user not found in database",
+        {
+          db: mongoose.connection.name,
+        },
+      );
       return sendAuthError(
         res,
         401,
