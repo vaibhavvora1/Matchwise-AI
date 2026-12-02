@@ -92,6 +92,15 @@ export async function registerUsercontroller(req, res) {
       );
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return sendAuthError(
+        res,
+        400,
+        "Please enter a valid email address",
+        "VALIDATION_ERROR",
+      );
+    }
+
     if (password.length < 6) {
       return sendAuthError(
         res,
@@ -109,13 +118,17 @@ export async function registerUsercontroller(req, res) {
           { username },
         ],
       })
-      .select("_id");
+      .select("_id email username");
     if (existingUser) {
+      const isEmailConflict =
+        String(existingUser.email || "").trim().toLowerCase() === email;
       return sendAuthError(
         res,
         409,
-        "Username or Email already exists",
-        "USER_EXISTS",
+        isEmailConflict
+          ? "An account with this email already exists. Please sign in instead."
+          : "This username is already taken. Please choose another.",
+        isEmailConflict ? "EMAIL_EXISTS" : "USERNAME_EXISTS",
       );
     }
 
@@ -204,11 +217,23 @@ export async function registerUsercontroller(req, res) {
     });
   } catch (error) {
     if (error?.code === 11000) {
+      const isEmailDup = Boolean(error?.keyPattern?.email);
       return sendAuthError(
         res,
         409,
-        "Username or Email already exists",
-        "USER_EXISTS",
+        isEmailDup
+          ? "An account with this email already exists. Please sign in instead."
+          : "This username is already taken. Please choose another.",
+        isEmailDup ? "EMAIL_EXISTS" : "USERNAME_EXISTS",
+      );
+    }
+    if (error?.name === "ValidationError") {
+      const firstIssue = Object.values(error.errors || {})[0]?.message;
+      return sendAuthError(
+        res,
+        400,
+        firstIssue || "Invalid registration details.",
+        "VALIDATION_ERROR",
       );
     }
     console.error("[Auth Controller] Register error:", {

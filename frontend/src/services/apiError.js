@@ -18,7 +18,13 @@ export const getErrorMessage = (
   }
 
   const status = error.response?.status
-  const backendMsg = error.response?.data?.message || error.response?.data?.error
+  const rawMessage = error.response?.data?.message
+  const rawError = error.response?.data?.error
+  const backendMsg =
+    (typeof rawMessage === 'string' && rawMessage.trim()) ||
+    (typeof rawError === 'string' && rawError.trim()) ||
+    (typeof rawError?.message === 'string' && rawError.message.trim()) ||
+    ''
 
   switch (status) {
     case 400:
