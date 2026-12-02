@@ -11,7 +11,7 @@ const createAuthRateLimiter = (limit) =>
   rateLimit({
     windowMs: 15 * 60 * 1000,
     limit,
-    standardHeaders: "draft-7",
+    standardHeaders: "draft-7",       
     legacyHeaders: false,
     message: authRateLimitMessage,
   });
