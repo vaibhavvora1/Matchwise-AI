@@ -1,7 +1,7 @@
 export const createResumePdfBlob = async (resume) => {
-  const { default: jsPDF } = await import("jspdf");
+  const { default:  } = await import("");
 
-  const doc = new jsPDF({ unit: "pt", format: "letter" });
+  const doc = new ({ unit: "pt", format: "letter" });
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
   const marginX = 54; // 0.75in
