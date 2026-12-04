@@ -1,5 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /analyze
+Disallow: /resume-result
+Disallow: /interview-report
+Disallow: /match-jobs
+Disallow: /profile
 Disallow: /api/
 
-Sitemap: https://matchwise-ai.vrvora11.workers.dev/sitemap.xml
+Sitemap: https://matchwise-ai-pi.vercel.app/sitemap.xml
