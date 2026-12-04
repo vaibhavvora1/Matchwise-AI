@@ -9,7 +9,6 @@ import SecureRoute from './features/auth/components/SecureRoute'
 // ─── AI pages (lazy loaded) ───
 const Register = lazy(() => import('./features/auth/pages/Register'))
 const Login = lazy(() => import('./features/auth/pages/Login'))
-const ErrorPage = lazy(() => import('./features/auth/pages/Error.page'))
 const Landing = lazy(() => import('./features/ai/pages/Landing'))
 const Analyze = lazy(() => import('./features/ai/pages/Analyze'))
 const ResumeResult = lazy(() => import('./features/ai/pages/ResumeResult'))
@@ -17,8 +16,11 @@ const InterviewReport = lazy(() => import('./features/ai/pages/InterviewReport')
 const Profile = lazy(() => import('./features/auth/pages/Profile'))
 const MatchedJobs = lazy(() => import('./features/ai/pages/MatchedJobs'))
 
-// ─── Static/info pages (lazy loaded, in components/ui) ───
-const AboutUs = lazy(() => import(('./components/layout/Aboutus')))
+// ─── Feedback pages (404) ───
+const NotFound = lazy(() => import('./features/feedback/pages/NotFound'))
+
+// ─── Static/info pages (lazy loaded) ───
+const AboutUs = lazy(() => import('./components/layout/Aboutus'))
 const FAQ = lazy(() => import('./features/ai/pages/FAQ'))
 const Contact = lazy(() => import('./features/ai/pages/Contact'))
 const PrivacyPolicy = lazy(() => import('./features/ai/pages/PrivacyPolicy'))
@@ -26,6 +28,7 @@ const Terms = lazy(() => import('./features/ai/pages/Terms'))
 const CookiePolicy = lazy(() => import('./features/ai/pages/CookiePolicy'))
 const BlogList = lazy(() => import('./features/blog/pages/BlogList'))
 const BlogPost = lazy(() => import('./features/blog/pages/BlogPost'))
+
 // ─── Loading fallback ───
 const PageLoader = () => (
   <div style={{
@@ -215,7 +218,7 @@ export const Router = createBrowserRouter([
     path: '*',
     element: (
       <Suspense fallback={<PageLoader />}>
-        <ErrorPage />
+        <NotFound />
       </Suspense>
     ),
   },
