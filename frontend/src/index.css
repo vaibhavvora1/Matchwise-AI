@@ -7,11 +7,18 @@
   --color-bg-alt: #f7f3ea;
   --color-surface: #ffffff;
   --color-surface-hover: #fcfbf7;
-  --color-primary: #d97706;
+
+  /* Accessible amber (WCAG AA): use for TEXT and for buttons with white text.
+     Contrast: 5.5:1 on white, 5.3:1 on cream, 5.0:1 on beige. */
+  --color-primary: #a85007;
+  --color-highlight: #a85007;
+  --color-accent-text: #a85007;
+
   --color-secondary: #475569;
   --color-border: rgba(245, 158, 11, 0.2);
   --color-border-glow: rgba(245, 158, 11, 0.4);
-  --color-highlight: #d97706;
+
+  /* Bright amber: decorative use only (backgrounds, icons, borders, gradients). Do NOT use for small text. */
   --color-accent-amber: #f59e0b;
   --color-accent-coral: #f43f5e;
   --color-accent-gold: #fbbf24;
@@ -20,14 +27,14 @@
   --color-error: #ef4444;
   --color-text-primary: #18181b;
   --color-text-secondary: #475569;
-  --color-text-muted: #64748b;
+  --color-text-muted: #566478; /* was #64748b: failed AA on the beige section background */
 
   /* Amber & Warm shades */
   --color-amber-50: rgba(245, 158, 11, 0.08);
   --color-amber-100: rgba(245, 158, 11, 0.16);
   --color-amber-500: #f59e0b;
-  --color-amber-600: #d97706;
-  --color-amber-700: #b45309;
+  --color-amber-600: #a85007; /* darkened from #d97706 for text contrast */
+  --color-amber-700: #92400e;
 
   /* Typography */
   --font-serif: "Cormorant Garamond", Georgia, serif;
@@ -233,7 +240,7 @@ code {
 .hero-blob-1 {
   width: 500px;
   height: 500px;
-  background: var(--color-highlight);
+  background: var(--color-accent-amber);
   top: -150px;
   right: -100px;
   animation-delay: 0s;
@@ -521,7 +528,7 @@ code {
   position: absolute;
   bottom: 0;
   height: 2px;
-  background: var(--color-highlight);
+  background: var(--color-accent-amber);
   border-radius: var(--radius-full);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -532,7 +539,7 @@ code {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-highlight);
+  color: var(--color-accent-text);
 }
 
 /* ─── Divider ───────────────────────────────────────────────── */
@@ -663,7 +670,7 @@ body {
 
 /* ─── Keyboard Focus Accessibility Ring ─────────────────────── */
 :focus-visible {
-  outline: 2px solid #d97706 !important;
+  outline: 2px solid var(--color-primary) !important;
   outline-offset: 2px !important;
 }
 
@@ -679,4 +686,3 @@ body {
   white-space: nowrap;
   border-width: 0;
 }
-

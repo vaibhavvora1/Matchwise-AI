@@ -10,6 +10,9 @@ import SEO from '../../../components/ui/SEO'
 import { ALL_KEYWORDS } from '../../../constants/seoKeywords'
 import { SITE_URL } from '../../../constants/site'
 
+/* Accessible amber for text (5.5:1 on white). Bright amber stays for backgrounds/decoration. */
+const ACCENT_TEXT = 'var(--color-accent-text, #a85007)'
+
 /* ─── Product Walkthrough Capabilities ─── */
 const PRODUCT_FEATURES = [
   {
@@ -23,12 +26,12 @@ const PRODUCT_FEATURES = [
         <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke="#d97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    accentColor: '#d97706',
+    accentColor: '#a85007',
     previewVisual: (
       <div style={{ background: '#ffffff', border: '1px solid rgba(245, 158, 11, 0.25)', borderRadius: '20px', padding: '24px', boxShadow: '0 10px 30px rgba(0,0,0,0.05)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
           <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#1e293b' }}>ATS Compatibility Score</span>
-          <span style={{ fontSize: '1.4rem', fontWeight: 800, color: '#d97706' }}>94%</span>
+          <span style={{ fontSize: '1.4rem', fontWeight: 800, color: ACCENT_TEXT }}>94%</span>
         </div>
         <div style={{ width: '100%', height: '8px', background: '#f1f5f9', borderRadius: '999px', overflow: 'hidden', marginBottom: '20px' }}>
           <div style={{ width: '94%', height: '100%', background: 'linear-gradient(90deg, #f59e0b, #10b981)', borderRadius: '999px' }} />
@@ -38,7 +41,7 @@ const PRODUCT_FEATURES = [
             <span>✓ Matched: System Architecture, CI/CD, React</span>
             <span>High Priority</span>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(245, 158, 11, 0.08)', padding: '8px 12px', borderRadius: '8px', color: '#b45309', fontWeight: 600 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(245, 158, 11, 0.08)', padding: '8px 12px', borderRadius: '8px', color: '#92400e', fontWeight: 600 }}>
             <span>+ Added: Kubernetes, Technical Mentorship</span>
             <span>Keyword Gap</span>
           </div>
@@ -57,10 +60,10 @@ const PRODUCT_FEATURES = [
         <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="#f43f5e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    accentColor: '#f43f5e',
+    accentColor: '#be123c',
     previewVisual: (
       <div style={{ background: '#ffffff', border: '1px solid rgba(244, 63, 94, 0.25)', borderRadius: '20px', padding: '24px', boxShadow: '0 10px 30px rgba(0,0,0,0.05)' }}>
-        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#f43f5e', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '12px' }}>
+        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#be123c', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '12px' }}>
           Bullet Optimization Comparison
         </div>
         <div style={{ background: '#fef2f2', padding: '12px 14px', borderRadius: '10px', fontSize: '0.9rem', color: '#991b1b', marginBottom: '10px', textDecoration: 'line-through' }}>
@@ -83,7 +86,7 @@ const PRODUCT_FEATURES = [
         <path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-4l-4 4-4-4z" stroke="#d97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    accentColor: '#d97706',
+    accentColor: '#a85007',
     previewVisual: (
       <div style={{ background: '#18181b', borderRadius: '20px', padding: '24px', color: '#f8fafc', boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.8rem', fontWeight: 700, color: '#fbbf24', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '10px' }}>
@@ -92,7 +95,7 @@ const PRODUCT_FEATURES = [
         <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontStyle: 'italic', color: '#e2e8f0', lineHeight: 1.5, marginBottom: '14px' }}>
           "How did you handle system trade-offs when scaling your backend under strict latency limits?"
         </p>
-        <div style={{ fontSize: '0.85rem', background: 'rgba(255,255,255,0.08)', padding: '8px 12px', borderRadius: '8px', color: '#10b981', fontWeight: 600 }}>
+        <div style={{ fontSize: '0.85rem', background: 'rgba(255,255,255,0.08)', padding: '8px 12px', borderRadius: '8px', color: '#34d399', fontWeight: 600 }}>
           ✓ Framework Suggestion: Focus on metric baseline → trade-off decision → measured outcome
         </div>
       </div>
@@ -109,23 +112,23 @@ const PRODUCT_FEATURES = [
         <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    accentColor: '#fbbf24',
+    accentColor: '#92400e',
     previewVisual: (
       <div style={{ background: '#ffffff', border: '1px solid rgba(251, 191, 36, 0.3)', borderRadius: '20px', padding: '24px', boxShadow: '0 10px 30px rgba(0,0,0,0.05)' }}>
-        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#b45309', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '12px' }}>
+        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#92400e', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '12px' }}>
           7-Day Skill Action Plan
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.9rem' }}>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#d97706', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.8rem' }}>1</span>
+            <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#a85007', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.8rem' }}>1</span>
             <span>Day 1-2: Refresh Docker containerization patterns</span>
           </div>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#d97706', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.8rem' }}>2</span>
+            <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#a85007', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.8rem' }}>2</span>
             <span>Day 3-5: Build a mini microservice deployment project</span>
           </div>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#10b981', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.8rem' }}>3</span>
+            <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#047857', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.8rem' }}>3</span>
             <span>Day 6-7: Add key metrics & project link to resume</span>
           </div>
         </div>
@@ -189,6 +192,7 @@ const Landing = () => {
       />
       <Navbar />
 
+      <main id="main-content">
       {/* ─── Hero Section ─── */}
       <section
         style={{
@@ -364,7 +368,7 @@ const Landing = () => {
                   gap: '20px',
                   flexWrap: 'wrap',
                   fontSize: '0.88rem',
-                  color: '#64748b',
+                  color: '#566478',
                 }}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
@@ -418,7 +422,7 @@ const Landing = () => {
                 <div style={{ marginBottom: '24px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', fontWeight: 600, color: '#334155', marginBottom: '8px' }}>
                     <span>ATS Keyword & Impact Score</span>
-                    <span style={{ color: '#d97706', fontWeight: 800 }}>94%</span>
+                    <span style={{ color: ACCENT_TEXT, fontWeight: 800 }}>94%</span>
                   </div>
                   <div style={{ width: '100%', height: '10px', background: '#f1f5f9', borderRadius: '999px', overflow: 'hidden' }}>
                     <motion.div
@@ -432,11 +436,11 @@ const Landing = () => {
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '24px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#fcfbf7', padding: '10px 14px', borderRadius: '12px', border: '1px solid rgba(245, 158, 11, 0.15)', fontSize: '0.9rem', color: '#1e293b' }}>
-                    <span style={{ color: '#10b981', fontWeight: 800 }}>✓</span>
+                    <span style={{ color: '#047857', fontWeight: 800 }}>✓</span>
                     <span><strong>14 Critical Keywords Matched</strong> (System Architecture, CI/CD, Leadership)</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#fcfbf7', padding: '10px 14px', borderRadius: '12px', border: '1px solid rgba(245, 158, 11, 0.15)', fontSize: '0.9rem', color: '#1e293b' }}>
-                    <span style={{ color: '#10b981', fontWeight: 800 }}>✓</span>
+                    <span style={{ color: '#047857', fontWeight: 800 }}>✓</span>
                     <span><strong>Bullet Metrics Re-engineered</strong> ("Increased throughput by 42%")</span>
                   </div>
                 </div>
@@ -500,7 +504,7 @@ const Landing = () => {
                   fontFamily: 'var(--font-serif)',
                   fontSize: 'clamp(2.2rem, 3.8vw, 3.2rem)',
                   fontWeight: 700,
-                  color: '#d97706',
+                  color: ACCENT_TEXT,
                   letterSpacing: '-0.02em',
                   lineHeight: 1,
                 }}
@@ -532,7 +536,7 @@ const Landing = () => {
                 fontWeight: 700,
                 letterSpacing: '0.15em',
                 textTransform: 'uppercase',
-                color: '#d97706',
+                color: ACCENT_TEXT,
                 marginBottom: '12px',
               }}
             >
@@ -580,7 +584,7 @@ const Landing = () => {
                   cursor: 'pointer',
                   border: activeTab === index ? '1px solid #d97706' : '1px solid rgba(0, 0, 0, 0.08)',
                   background: activeTab === index ? 'rgba(245, 158, 11, 0.15)' : '#ffffff',
-                  color: activeTab === index ? '#b45309' : '#475569',
+                  color: activeTab === index ? '#92400e' : '#475569',
                   boxShadow: activeTab === index ? '0 4px 14px rgba(245, 158, 11, 0.2)' : 'none',
                   transition: 'all 0.25s ease',
                 }}
@@ -649,7 +653,7 @@ const Landing = () => {
                   >
                     {f.title}
                   </h3>
-                  <p style={{ color: '#d97706', fontSize: '0.96rem', fontWeight: 600, marginBottom: '14px' }}>
+                  <p style={{ color: ACCENT_TEXT, fontSize: '0.96rem', fontWeight: 600, marginBottom: '14px' }}>
                     {f.subtitle}
                   </p>
 
@@ -692,7 +696,7 @@ const Landing = () => {
                 fontWeight: 700,
                 letterSpacing: '0.15em',
                 textTransform: 'uppercase',
-                color: '#d97706',
+                color: ACCENT_TEXT,
                 marginBottom: '12px',
               }}
             >
@@ -827,7 +831,7 @@ const Landing = () => {
       >
         <div className="container" style={{ maxWidth: '840px' }}>
           <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-            <p style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#d97706', marginBottom: '12px' }}>
+            <p style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: ACCENT_TEXT, marginBottom: '12px' }}>
               Got Questions?
             </p>
             <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(2rem, 4vw, 3.2rem)', fontWeight: 700, color: '#18181b', lineHeight: 1.15 }}>
@@ -880,7 +884,7 @@ const Landing = () => {
                 whileTap={{ scale: 0.97 }}
                 style={{
                   background: 'rgba(245, 158, 11, 0.1)',
-                  color: '#d97706',
+                  color: ACCENT_TEXT,
                   border: '1px solid rgba(245, 158, 11, 0.3)',
                   padding: '12px 28px',
                   borderRadius: '999px',
@@ -955,6 +959,7 @@ const Landing = () => {
           </Link>
         </div>
       </section>
+      </main>
 
       <Footer />
     </PageTransition>

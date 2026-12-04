@@ -114,7 +114,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <nav aria-label="Footer Quick Links">
-            <h4
+            <h3
               style={{
                 fontSize: '0.78rem',
                 fontWeight: 700,
@@ -125,7 +125,7 @@ const Footer = () => {
               }}
             >
               Quick Links
-            </h4>
+            </h3>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {FOOTER_NAV.map((link) => (
                 <li key={link.label}>
