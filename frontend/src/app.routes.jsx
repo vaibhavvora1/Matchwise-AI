@@ -17,7 +17,7 @@ const Profile = lazy(() => import('./features/auth/pages/Profile'))
 const MatchedJobs = lazy(() => import('./features/ai/pages/MatchedJobs'))
 
 // ─── Feedback pages (404) ───
-const NotFound = lazy(() => import('./features/feedback/pages/NotFound'))
+const NotFound = lazy(() => import('./features/feedback/pages/Notfound'))
 
 // ─── Static/info pages (lazy loaded) ───
 const AboutUs = lazy(() => import('./components/layout/Aboutus'))
