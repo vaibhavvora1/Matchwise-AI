@@ -1,7 +1,7 @@
 export const createResumePdfBlob = async (resume) => {
-  const { default:  } = await import("");
+  const { jsPDF } = await import("jspdf");
 
-  const doc = new ({ unit: "pt", format: "letter" });
+  const doc = new jsPDF({ unit: "pt", format: "letter" });
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
   const marginX = 54; // 0.75in
@@ -115,7 +115,10 @@ export const createResumePdfBlob = async (resume) => {
 };
 
 export const getResumePdfFilename = (resume) => {
-  const safeName = (resume?.name || "ATS_Resume").trim().replace(/[^\w-]+/g, "_").slice(0, 80);
+  const safeName = (resume?.name || "ATS_Resume")
+    .trim()
+    .replace(/[^\w-]+/g, "_")
+    .slice(0, 80);
   return `${safeName || "ATS_Resume"}.pdf`;
 };
 
