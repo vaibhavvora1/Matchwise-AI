@@ -59,7 +59,7 @@ const values = [
 
 export default function AboutUs() {
   return (
-    <main style={{ background: "#FBFAF7", color: "#151812" }}>
+    <main style={{ background: "#FBFAF7", color: "#151812", overflowX: "hidden" }}>
       <SEO
         title="About MatchWise AI | Resume, ATS & Interview Coaching"
         description="Learn how MatchWise AI helps job seekers improve resumes, pass ATS filters, and prepare for interviews with honest, practical career coaching."
@@ -193,12 +193,8 @@ export default function AboutUs() {
               viewport={{ once: true, margin: "-60px" }}
               variants={fadeUp}
               custom={i}
-              style={{
-                display: "grid",
-                gridTemplateColumns: "minmax(0, 220px) 1fr",
-                gap: "20px",
-                alignItems: "start",
-              }}
+              // Stacks on phones, two columns from the sm breakpoint (640px) up
+              className="grid grid-cols-1 items-start gap-2 sm:grid-cols-[minmax(0,220px)_1fr] sm:gap-5"
             >
               <h3 style={{ fontSize: "17px", fontWeight: 600 }}>
                 {v.heading}
@@ -258,11 +254,9 @@ export default function AboutUs() {
               viewport={{ once: true, margin: "-60px" }}
               variants={fadeUp}
               custom={i}
+              // Label stacks above the text on phones, sits beside it from sm (640px) up
+              className="grid grid-cols-1 items-start gap-2.5 sm:grid-cols-[108px_1fr] sm:gap-5"
               style={{
-                display: "grid",
-                gridTemplateColumns: "108px 1fr",
-                gap: "20px",
-                alignItems: "start",
                 padding: "18px 0",
                 borderBottom: "1px solid #E7E4DA",
               }}
@@ -284,7 +278,7 @@ export default function AboutUs() {
               >
                 {item.label}
               </span>
-              <div>
+              <div style={{ minWidth: 0 }}>
                 <p
                   style={{
                     fontSize: "16px",
@@ -316,7 +310,7 @@ export default function AboutUs() {
           variants={fadeUp}
           style={{
             marginTop: "48px",
-            padding: "28px",
+            padding: "clamp(20px, 5vw, 28px)",
             borderRadius: "16px",
             background: "#F2F0E8",
             display: "flex",

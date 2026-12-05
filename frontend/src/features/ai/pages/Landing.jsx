@@ -37,11 +37,11 @@ const PRODUCT_FEATURES = [
           <div style={{ width: '94%', height: '100%', background: 'linear-gradient(90deg, #f59e0b, #10b981)', borderRadius: '999px' }} />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.9rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(16, 185, 129, 0.08)', padding: '8px 12px', borderRadius: '8px', color: '#047857', fontWeight: 600 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 12px', justifyContent: 'space-between', background: 'rgba(16, 185, 129, 0.08)', padding: '8px 12px', borderRadius: '8px', color: '#047857', fontWeight: 600 }}>
             <span>✓ Matched: System Architecture, CI/CD, React</span>
             <span>High Priority</span>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(245, 158, 11, 0.08)', padding: '8px 12px', borderRadius: '8px', color: '#92400e', fontWeight: 600 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 12px', justifyContent: 'space-between', background: 'rgba(245, 158, 11, 0.08)', padding: '8px 12px', borderRadius: '8px', color: '#92400e', fontWeight: 600 }}>
             <span>+ Added: Kubernetes, Technical Mentorship</span>
             <span>Keyword Gap</span>
           </div>
@@ -120,15 +120,15 @@ const PRODUCT_FEATURES = [
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.9rem' }}>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#a85007', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.8rem' }}>1</span>
+            <span style={{ width: '24px', height: '24px', flexShrink: 0, borderRadius: '50%', background: '#a85007', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.8rem' }}>1</span>
             <span>Day 1-2: Refresh Docker containerization patterns</span>
           </div>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#a85007', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.8rem' }}>2</span>
+            <span style={{ width: '24px', height: '24px', flexShrink: 0, borderRadius: '50%', background: '#a85007', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.8rem' }}>2</span>
             <span>Day 3-5: Build a mini microservice deployment project</span>
           </div>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#047857', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.8rem' }}>3</span>
+            <span style={{ width: '24px', height: '24px', flexShrink: 0, borderRadius: '50%', background: '#047857', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.8rem' }}>3</span>
             <span>Day 6-7: Add key metrics & project link to resume</span>
           </div>
         </div>
@@ -526,10 +526,19 @@ const Landing = () => {
         `}</style>
       </section>
 
-      {/* ─── Deep Product Walkthrough Section ─── */}
-      <section id="features" style={{ paddingTop: '110px', paddingBottom: '110px', background: '#fdfbf7' }}>
+      {/* ─── Deep Product Walkthrough Section (Features) ─── */}
+      <section
+        id="features"
+        style={{
+          paddingTop: 'clamp(64px, 11vw, 110px)',
+          paddingBottom: 'clamp(64px, 11vw, 110px)',
+          background: '#fdfbf7',
+          /* keeps the heading clear of the fixed navbar when jumping to #features */
+          scrollMarginTop: 'calc(var(--navbar-height, 88px) + 8px)',
+        }}
+      >
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
+          <div style={{ textAlign: 'center', marginBottom: 'clamp(36px, 6vw, 64px)' }}>
             <p
               style={{
                 fontSize: '0.8rem',
@@ -568,7 +577,7 @@ const Landing = () => {
               justifyContent: 'center',
               gap: '10px',
               flexWrap: 'wrap',
-              marginBottom: '48px',
+              marginBottom: 'clamp(28px, 5vw, 48px)',
             }}
           >
             {PRODUCT_FEATURES.map((item, index) => (
@@ -608,6 +617,7 @@ const Landing = () => {
               <motion.div
                 key={f.id}
                 data-reveal
+                className="walkthrough-card"
                 whileHover={{ y: -6, scale: 1.01 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 22 }}
                 style={{
@@ -620,6 +630,7 @@ const Landing = () => {
                   flexDirection: 'column',
                   justifyContent: 'space-between',
                   position: 'relative',
+                  minWidth: 0,
                 }}
               >
                 <div>
@@ -662,7 +673,7 @@ const Landing = () => {
                   </p>
                 </div>
 
-                <div style={{ marginTop: '16px' }}>
+                <div className="feature-preview" style={{ marginTop: '16px' }}>
                   {f.previewVisual}
                 </div>
               </motion.div>
@@ -671,8 +682,22 @@ const Landing = () => {
 
           <style>{`
             @media (max-width: 860px) {
-              .walkthrough-grid { grid-template-columns: 1fr !important; }
-              .feature-tabs { justify-content: flex-start !important; overflow-x: auto; flex-wrap: nowrap !important; padding-bottom: 4px; }
+              .walkthrough-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
+              /* tabs become a single swipeable row instead of overflowing the page */
+              .feature-tabs {
+                justify-content: flex-start !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 6px;
+              }
+              .feature-tabs::-webkit-scrollbar { display: none; }
+              .feature-tabs button { flex-shrink: 0; white-space: nowrap; }
+            }
+            @media (max-width: 560px) {
+              .walkthrough-card { padding: 22px 18px !important; border-radius: 20px !important; }
+              .feature-preview > div { padding: 16px !important; border-radius: 16px !important; }
             }
           `}</style>
         </div>
