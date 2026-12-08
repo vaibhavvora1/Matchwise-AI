@@ -81,7 +81,7 @@ const addMetadata = (template, metadata, canonicalUrl, jsonLd) => {
   const keywords = Array.isArray(metadata.keywords)
     ? metadata.keywords.filter(Boolean).join(', ')
     : metadata.keywords || ''
-  const image = `${SITE_URL}/matchwise-ai-social.svg`
+  const image = `${SITE_URL}/matchwise-ai-social.png`
   const imageAlt = 'MatchWise AI resume analysis and job matching tools'
   const ogType = metadata.ogType || 'website'
   const robots = metadata.noindex ? 'noindex, nofollow' : 'index, follow'
@@ -98,7 +98,7 @@ const addMetadata = (template, metadata, canonicalUrl, jsonLd) => {
     [/<meta\s+property=["']og:url["'][^>]*>/i, `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`],
     [/<meta\s+property=["']og:image["'][^>]*>/i, `<meta property="og:image" content="${image}" />`],
     [/<meta\s+property=["']og:image:secure_url["'][^>]*>/i, `<meta property="og:image:secure_url" content="${image}" />`],
-    [/<meta\s+property=["']og:image:type["'][^>]*>/i, '<meta property="og:image:type" content="image/svg+xml" />'],
+    [/<meta\s+property=["']og:image:type["'][^>]*>/i, '<meta property="og:image:type" content="image/png" />'],
     [/<meta\s+property=["']og:image:width["'][^>]*>/i, '<meta property="og:image:width" content="1200" />'],
     [/<meta\s+property=["']og:image:height["'][^>]*>/i, '<meta property="og:image:height" content="630" />'],
     [/<meta\s+property=["']og:image:alt["'][^>]*>/i, `<meta property="og:image:alt" content="${imageAlt}" />`],
