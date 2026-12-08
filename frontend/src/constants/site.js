@@ -4,7 +4,7 @@ export const SITE_URL = 'https://matchwise-ai-pi.vercel.app'
  * Build a fully-qualified canonical URL from a page path.
  *
  * @param {string} [path='/'] - Absolute path, e.g. '/register' or '/'
- * @returns {string} e.g. 'https://matchwise-ai.vrvora11.workers.dev/register'
+ * @returns {string} e.g. 'https://matchwise-ai-pi.vercel.app/register'
  */
 export const buildCanonicalUrl = (path = '/') => {
   if (!path || path === '/') return `${SITE_URL}/`

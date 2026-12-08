@@ -88,26 +88,26 @@ const addMetadata = (template, metadata, canonicalUrl, jsonLd) => {
 
   let html = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`)
   const tags = [
-    [/\<meta\s+name=["']description["'][^>]*>/i, `<meta name="description" content="${description}" />`],
-    [/\<meta\s+name=["']keywords["'][^>]*>/i, `<meta name="keywords" content="${escapeHtml(keywords)}" />`],
-    [/\<meta\s+name=["']robots["'][^>]*>/i, `<meta name="robots" content="${robots}" />`],
-    [/\<link\s+rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`],
-    [/\<meta\s+property=["']og:title["'][^>]*>/i, `<meta property="og:title" content="${title}" />`],
-    [/\<meta\s+property=["']og:description["'][^>]*>/i, `<meta property="og:description" content="${socialDescription}" />`],
-    [/\<meta\s+property=["']og:type["'][^>]*>/i, `<meta property="og:type" content="${ogType}" />`],
-    [/\<meta\s+property=["']og:url["'][^>]*>/i, `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`],
-    [/\<meta\s+property=["']og:image["'][^>]*>/i, `<meta property="og:image" content="${image}" />`],
-    [/\<meta\s+property=["']og:image:secure_url["'][^>]*>/i, `<meta property="og:image:secure_url" content="${image}" />`],
-    [/\<meta\s+property=["']og:image:type["'][^>]*>/i, '<meta property="og:image:type" content="image/svg+xml" />'],
-    [/\<meta\s+property=["']og:image:width["'][^>]*>/i, '<meta property="og:image:width" content="1200" />'],
-    [/\<meta\s+property=["']og:image:height["'][^>]*>/i, '<meta property="og:image:height" content="630" />'],
-    [/\<meta\s+property=["']og:image:alt["'][^>]*>/i, `<meta property="og:image:alt" content="${imageAlt}" />`],
-    [/\<meta\s+property=["']og:site_name["'][^>]*>/i, '<meta property="og:site_name" content="MatchWise AI" />'],
-    [/\<meta\s+name=["']twitter:card["'][^>]*>/i, '<meta name="twitter:card" content="summary_large_image" />'],
-    [/\<meta\s+name=["']twitter:title["'][^>]*>/i, `<meta name="twitter:title" content="${title}" />`],
-    [/\<meta\s+name=["']twitter:description["'][^>]*>/i, `<meta name="twitter:description" content="${socialDescription}" />`],
-    [/\<meta\s+name=["']twitter:image["'][^>]*>/i, `<meta name="twitter:image" content="${image}" />`],
-    [/\<meta\s+name=["']twitter:image:alt["'][^>]*>/i, `<meta name="twitter:image:alt" content="${imageAlt}" />`],
+    [/<meta\s+name=["']description["'][^>]*>/i, `<meta name="description" content="${description}" />`],
+    [/<meta\s+name=["']keywords["'][^>]*>/i, `<meta name="keywords" content="${escapeHtml(keywords)}" />`],
+    [/<meta\s+name=["']robots["'][^>]*>/i, `<meta name="robots" content="${robots}" />`],
+    [/<link\s+rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`],
+    [/<meta\s+property=["']og:title["'][^>]*>/i, `<meta property="og:title" content="${title}" />`],
+    [/<meta\s+property=["']og:description["'][^>]*>/i, `<meta property="og:description" content="${socialDescription}" />`],
+    [/<meta\s+property=["']og:type["'][^>]*>/i, `<meta property="og:type" content="${ogType}" />`],
+    [/<meta\s+property=["']og:url["'][^>]*>/i, `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`],
+    [/<meta\s+property=["']og:image["'][^>]*>/i, `<meta property="og:image" content="${image}" />`],
+    [/<meta\s+property=["']og:image:secure_url["'][^>]*>/i, `<meta property="og:image:secure_url" content="${image}" />`],
+    [/<meta\s+property=["']og:image:type["'][^>]*>/i, '<meta property="og:image:type" content="image/svg+xml" />'],
+    [/<meta\s+property=["']og:image:width["'][^>]*>/i, '<meta property="og:image:width" content="1200" />'],
+    [/<meta\s+property=["']og:image:height["'][^>]*>/i, '<meta property="og:image:height" content="630" />'],
+    [/<meta\s+property=["']og:image:alt["'][^>]*>/i, `<meta property="og:image:alt" content="${imageAlt}" />`],
+    [/<meta\s+property=["']og:site_name["'][^>]*>/i, '<meta property="og:site_name" content="MatchWise AI" />'],
+    [/<meta\s+name=["']twitter:card["'][^>]*>/i, '<meta name="twitter:card" content="summary_large_image" />'],
+    [/<meta\s+name=["']twitter:title["'][^>]*>/i, `<meta name="twitter:title" content="${title}" />`],
+    [/<meta\s+name=["']twitter:description["'][^>]*>/i, `<meta name="twitter:description" content="${socialDescription}" />`],
+    [/<meta\s+name=["']twitter:image["'][^>]*>/i, `<meta name="twitter:image" content="${image}" />`],
+    [/<meta\s+name=["']twitter:image:alt["'][^>]*>/i, `<meta name="twitter:image:alt" content="${imageAlt}" />`],
   ]
 
   for (const [pattern, tag] of tags) html = setHeadTag(html, pattern, tag)
@@ -160,10 +160,20 @@ const sitemapRoutes = [
   })),
 ]
 
+const sitemapUrls = sitemapRoutes.map(({ route }) =>
+  `${SITE_URL}${route === '/' ? '/' : route}`
+)
+if (new Set(sitemapUrls).size !== sitemapUrls.length) {
+  throw new Error('Sitemap contains duplicate canonical URLs.')
+}
+if (sitemapUrls.some((url) => new URL(url).origin !== SITE_URL)) {
+  throw new Error('Sitemap URLs must use the production canonical origin.')
+}
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapRoutes.map(({ route, priority, changefreq, lastmod }) => `  <url>
-    <loc>${escapeHtml(`${SITE_URL}${route === '/' ? '/' : route}`)}</loc>
+${sitemapRoutes.map(({ priority, changefreq, lastmod }, index) => `  <url>
+    <loc>${escapeHtml(sitemapUrls[index])}</loc>
 ${lastmod ? `    <lastmod>${escapeHtml(lastmod)}</lastmod>\n` : ''}    <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`).join('\n')}
