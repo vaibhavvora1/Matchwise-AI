@@ -7,7 +7,6 @@ import Footer from '../../../components/layout/Footer'
 import PageTransition from '../../../components/ui/PageTransition'
 import TextPressure from '../../../components/ui/TextPressure'
 import SEO from '../../../components/ui/SEO'
-import { ALL_KEYWORDS } from '../../../constants/seoKeywords'
 import { SITE_URL } from '../../../constants/site'
 
 /* Accessible amber for text (5.5:1 on white). Bright amber stays for backgrounds/decoration. */
@@ -175,19 +174,16 @@ const Landing = () => {
     '@type': 'Organization',
     name: 'MatchWise AI',
     url: SITE_URL,
-    logo: `${SITE_URL}/Hero.png`,
+    logo: `${SITE_URL}/matchwise-ai-logo.png`,
     description:
-      'AI resume builder, ATS resume checker, and AI interview preparation platform for job seekers.',
+      'AI resume analysis, ATS-focused resume optimization, interview reports, skill-gap insights and job matching for job seekers.',
     sameAs: ['https://instagram.com/ivaibhavora'],
   }
 
   return (
     <PageTransition>
       <SEO
-        title="MatchWise AI | AI Resume Builder & Interview Prep"
-        description="Build ATS friendly resumes, test ATS compatibility, and practice interview questions with MatchWise AI resume builder and interview preparation."
-        keywords={ALL_KEYWORDS}
-        path="/"
+        page="home"
         jsonLd={organizationJsonLd}
       />
       <Navbar />
@@ -237,7 +233,7 @@ const Landing = () => {
               {/* Headline with Text Pressure Effect */}
               <div style={{ marginBottom: '26px' }}>
                 <TextPressure
-                  text="AI Resume Builder & Interview Prep to Get You Hired."
+                  text="AI Resume Analyzer, ATS Checker & Job Matcher."
                   accentColor="#d97706"
                   defaultColor="#18181b"
                   textAlign="left"

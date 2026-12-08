@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 import { SITE_URL, buildCanonicalUrl } from '../../constants/site'
+import { SEO_PAGES } from '../../constants/seoPages'
 
 /**
  * Reusable SEO Component
@@ -8,6 +9,7 @@ import { SITE_URL, buildCanonicalUrl } from '../../constants/site'
  * Open Graph, Twitter cards, robots indexing directives, and JSON-LD schema.
  *
  * @param {Object} props
+ * @param {string} [props.page] - Key of a page in the shared SEO page map
  * @param {string} props.title - Page title (recommended under 60 chars)
  * @param {string} props.description - Meta description (recommended under 160 chars)
  * @param {string|string[]} [props.keywords] - Comma-separated or array of target keywords
@@ -19,46 +21,60 @@ import { SITE_URL, buildCanonicalUrl } from '../../constants/site'
  * @param {Object} [props.jsonLd] - Optional JSON-LD structured data object
  */
 const SEO = ({
-  title = 'MatchWise AI | AI Resume Builder & Interview Prep',
-  description = 'MatchWise AI helps job seekers create ATS friendly resumes, pass screening filters, and prepare for interviews with realistic AI mock interview questions.',
+  page,
+  title = SEO_PAGES.home.title,
+  description = SEO_PAGES.home.description,
   keywords = '',
   path = '/',
   canonical,
   noindex = false,
   ogType = 'website',
-  ogImage = `${SITE_URL}/Hero.png`,
+  ogImage = `${SITE_URL}/matchwise-ai-social.svg`,
   jsonLd = null,
 }) => {
-  const canonicalUrl = canonical || buildCanonicalUrl(path)
-  const keywordString = Array.isArray(keywords)
-    ? keywords.filter(Boolean).join(', ')
-    : keywords
+  const pageMetadata = page ? SEO_PAGES[page] : null
+  const pageTitle = pageMetadata?.title || title
+  const pageDescription = pageMetadata?.description || description
+  const socialDescription = pageMetadata?.ogDescription || pageDescription
+  const pageKeywords = pageMetadata?.keywords || keywords
+  const pagePath = pageMetadata?.path || path
+  const pageNoindex = pageMetadata?.noindex ?? noindex
+  const canonicalUrl = canonical || buildCanonicalUrl(pagePath)
+  const keywordString = Array.isArray(pageKeywords)
+    ? pageKeywords.filter(Boolean).join(', ')
+    : pageKeywords
 
   return (
     <Helmet>
       {/* Primary HTML Meta Tags */}
-      <title>{title}</title>
-      <meta name="description" content={description} />
+      <title>{pageTitle}</title>
+      <meta name="description" content={pageDescription} />
       {keywordString ? <meta name="keywords" content={keywordString} /> : null}
       <link rel="canonical" href={canonicalUrl} />
       <meta
         name="robots"
-        content={noindex ? 'noindex, nofollow' : 'index, follow'}
+        content={pageNoindex ? 'noindex, nofollow' : 'index, follow'}
       />
 
       {/* Open Graph / Facebook */}
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:type" content={ogType} />
+      <meta property="og:title" content={pageTitle} />
+      <meta property="og:description" content={socialDescription} />
+      <meta property="og:type" content={pageMetadata?.ogType || ogType} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={ogImage} />
+      <meta property="og:image:secure_url" content={ogImage} />
+      <meta property="og:image:type" content="image/svg+xml" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="MatchWise AI resume analysis and job matching tools" />
       <meta property="og:site_name" content="MatchWise AI" />
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:title" content={pageTitle} />
+      <meta name="twitter:description" content={socialDescription} />
       <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image:alt" content="MatchWise AI resume analysis and job matching tools" />
 
       {/* JSON-LD Structured Data */}
       {jsonLd ? (

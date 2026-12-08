@@ -236,7 +236,7 @@ const BlogPost = () => {
       url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/Hero.png`,
+        url: `${SITE_URL}/matchwise-ai-logo.png`,
       },
     },
     keywords: post.keywords.join(', '),
@@ -367,7 +367,7 @@ const BlogPost = () => {
               marginBottom: '48px',
             }}
           >
-            <h3
+            <h2
               style={{
                 fontFamily: 'var(--font-serif)',
                 fontSize: '1.6rem',
@@ -377,7 +377,7 @@ const BlogPost = () => {
               }}
             >
               Ready to Upgrade Your Resume and Ace Your Interviews?
-            </h3>
+            </h2>
             <p
               style={{
                 color: '#92400e',
@@ -433,7 +433,7 @@ const BlogPost = () => {
           {/* Related Articles */}
           {relatedPosts.length > 0 && (
             <div>
-              <h3
+              <h2
                 style={{
                   fontFamily: 'var(--font-serif)',
                   fontSize: '1.4rem',
@@ -443,7 +443,7 @@ const BlogPost = () => {
                 }}
               >
                 Recommended Reading
-              </h3>
+              </h2>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
                 {relatedPosts.map((related) => (
                   <Link
@@ -462,7 +462,7 @@ const BlogPost = () => {
                     <span style={{ fontSize: '0.75rem', color: '#d97706', fontWeight: 600 }}>
                       {related.readTime}
                     </span>
-                    <h4
+                    <h3
                       style={{
                         fontFamily: 'var(--font-serif)',
                         fontSize: '1.1rem',
@@ -473,7 +473,7 @@ const BlogPost = () => {
                       }}
                     >
                       {related.title}
-                    </h4>
+                    </h3>
                     <span style={{ fontSize: '0.85rem', color: '#d97706', fontWeight: 600 }}>
                       Read Article →
                     </span>

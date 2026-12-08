@@ -136,12 +136,7 @@ const ResumeResult = () => {
 
   return (
     <PageTransition>
-      <SEO
-        title="ATS Resume Builder Result | MatchWise AI"
-        description="Your AI-optimized resume is ready with custom bullet enhancements, ATS score breakdown, and job recommendations."
-        path="/resume-result"
-        noindex={true}
-      />
+      <SEO page="resumeResult" />
       <Navbar />
 
       <div style={{ paddingTop: '72px', minHeight: '100vh' }}>

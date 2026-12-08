@@ -408,12 +408,7 @@ const ProfilePage = () => {
 
   return (
     <>
-      <SEO
-        title="User Dashboard & Resume History | MatchWise AI"
-        description="View your saved ATS resume analyses, interview prep reports, and account settings."
-        path="/profile"
-        noindex={true}
-      />
+      <SEO page="profile" />
       <Navbar />
       <main style={{
         paddingTop: '80px',

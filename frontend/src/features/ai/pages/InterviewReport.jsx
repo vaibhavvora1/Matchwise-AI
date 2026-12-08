@@ -240,10 +240,7 @@ const InterviewReport = () => {
   return (
     <PageTransition>
       <SEO
-        title="AI Interview Preparation Report | MatchWise AI"
-        description="Detailed interview preparation report featuring predicted role-specific questions, STAR framework model answers, and a 7-day action roadmap."
-        path="/interview-report"
-        noindex={true}
+        page="interviewReport"
       />
       <Navbar />
 

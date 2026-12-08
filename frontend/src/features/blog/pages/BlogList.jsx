@@ -6,7 +6,6 @@ import Footer from '../../../components/layout/Footer'
 import SEO from '../../../components/ui/SEO'
 import PageTransition from '../../../components/ui/PageTransition'
 import { BLOG_POSTS } from '../../../data/blogPosts'
-import { MAIN_KEYWORDS, SECONDARY_KEYWORDS } from '../../../constants/seoKeywords'
 
 const BlogList = () => {
   const [searchQuery, setSearchQuery] = useState('')
@@ -23,10 +22,7 @@ const BlogList = () => {
   return (
     <PageTransition>
       <SEO
-        title="Career Blog | AI Resume Builder & ATS Checker Tips"
-        description="Explore actionable guides on creating ATS friendly resumes, passing ATS resume checkers, and acing job interviews with AI interview preparation."
-        keywords={[...MAIN_KEYWORDS, ...SECONDARY_KEYWORDS]}
-        path="/blog"
+        page="blog"
       />
       <Navbar />
 

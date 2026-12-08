@@ -169,7 +169,11 @@ const JobMatchCard = React.memo(({
             {job.companyLogo ? (
               <img
                 src={job.companyLogo}
-                alt={`${job.company} logo`}
+                alt={`${job.company || 'Company'} logo`}
+                width="36"
+                height="36"
+                loading="lazy"
+                decoding="async"
                 style={{ width: '36px', height: '36px', borderRadius: '8px', objectFit: 'contain' }}
               />
             ) : (
@@ -275,7 +279,11 @@ const JobMatchCard = React.memo(({
           {job.companyLogo ? (
             <img
               src={job.companyLogo}
-              alt={`${job.company} logo`}
+              alt={`${job.company || 'Company'} logo`}
+              width="48"
+              height="48"
+              loading="lazy"
+              decoding="async"
               style={{
                 width: '48px',
                 height: '48px',

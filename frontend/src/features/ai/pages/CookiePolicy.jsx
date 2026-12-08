@@ -7,10 +7,7 @@ const CookiePolicy = () => {
   return (
     <PageTransition>
       <SEO
-        title="Cookie Policy | MatchWise AI Security & Privacy"
-        description="Learn how MatchWise AI uses essential cookies for secure login, ATS analysis, and account protection while respecting your browsing privacy."
-        keywords={['ATS resume checker', 'AI resume builder', 'resume analyzer online']}
-        path="/cookie-policy"
+        page="cookiePolicy"
       />
       <Navbar />
 

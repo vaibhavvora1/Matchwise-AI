@@ -52,10 +52,7 @@ const MatchedJobs = () => {
   return (
     <PageTransition>
       <SEO
-        title="AI Job Matching | Matched Roles for Your Resume"
-        description="View real-time job openings tailored to your AI-optimized resume, skills, and experience level."
-        path="/match-jobs"
-        noindex={true}
+        page="matchedJobs"
       />
 
       <Navbar />

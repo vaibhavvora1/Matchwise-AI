@@ -80,10 +80,7 @@ const Contact = () => {
   return (
     <PageTransition>
       <SEO
-        title="MatchWise AI Support | Resume & Interview Help"
-        description="Need help with resume feedback, ATS scoring, or interview prep? Contact MatchWise AI support for direct answers and practical next steps."
-        keywords={['ATS resume checker', 'AI resume builder', 'AI interview preparation', 'resume analyzer online']}
-        path="/contact"
+        page="contact"
       />
       <Navbar />
 
@@ -172,9 +169,9 @@ const Contact = () => {
                     <p style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#d97706', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                       Support Helpline
                     </p>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#18181b' }}>
+                    <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#18181b' }}>
                       Direct Phone Assistance
-                    </h3>
+                    </h2>
                   </div>
                 </div>
                 <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '16px', lineHeight: 1.6 }}>
@@ -235,9 +232,9 @@ const Contact = () => {
                     <p style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#e11d48', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                       Social & Updates
                     </p>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#18181b' }}>
+                    <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#18181b' }}>
                       Instagram Support
-                    </h3>
+                    </h2>
                   </div>
                 </div>
                 <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '16px', lineHeight: 1.6 }}>
@@ -275,9 +272,9 @@ const Contact = () => {
                   border: '1px solid rgba(0, 0, 0, 0.08)',
                 }}
               >
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#18181b', marginBottom: '8px' }}>
+                <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#18181b', marginBottom: '8px' }}>
                   💡 When to Contact Support?
-                </h4>
+                </h3>
                 <p style={{ fontSize: '0.875rem', color: '#64748b', lineHeight: 1.6 }}>
                   You should reach out to support if you encounter issues during resume parsing, need guidance on improving your match score, have questions about your subscription/account, or want to report a technical bug.
                 </p>

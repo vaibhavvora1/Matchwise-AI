@@ -38,10 +38,7 @@ const LoginPage = () => {
   return (
     <>
       <SEO
-        title="Sign In | MatchWise AI Resume Platform"
-        description="Sign in to your MatchWise AI account to access your saved resume analyses and interview prep dashboard."
-        path="/login"
-        noindex={true}
+        page="login"
       />
       {/* Header */}
       <div style={{ marginBottom: '32px' }}>

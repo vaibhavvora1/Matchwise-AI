@@ -78,7 +78,7 @@ const AuthLayout = ({ children, reverse = false }) => {
           </span>
         </div>
 
-        <h1
+        <h2
           style={{
             fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
             fontWeight: 800,
@@ -88,7 +88,7 @@ const AuthLayout = ({ children, reverse = false }) => {
           }}
         >
           Land your next role, faster.
-        </h1>
+        </h2>
 
         <p
           style={{

@@ -44,10 +44,7 @@ const RegisterPage = () => {
   return (
     <>
       <SEO
-        title="Create Account | MatchWise AI Resume Platform"
-        description="Create a free MatchWise AI account to start optimizing your resume and preparing for target job interviews."
-        path="/register"
-        noindex={true}
+        page="register"
       />
       {/* Header */}
       <div style={{ marginBottom: '32px' }}>

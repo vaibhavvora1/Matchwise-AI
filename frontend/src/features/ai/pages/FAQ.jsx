@@ -125,10 +125,7 @@ const FAQ = () => {
   return (
     <PageTransition>
       <SEO
-        title="MatchWise AI FAQ | Resume, ATS & Interview Questions"
-        description="Find clear answers about MatchWise AI resume analysis, ATS compatibility checks, job matching, interview prep, privacy, and support."
-        keywords={['ATS resume checker', 'AI resume builder', 'mock interview questions AI', 'resume score checker']}
-        path="/faq"
+        page="faq"
       />
       <Navbar />
 
@@ -400,9 +397,9 @@ const FAQ = () => {
             }}
           >
             <div>
-              <h3 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '8px' }}>
+              <h2 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '8px' }}>
                 Still have questions?
-              </h3>
+              </h2>
               <p style={{ color: '#a1a1aa', fontSize: '0.925rem', maxWidth: '480px' }}>
                 Our support team is ready to help you optimize your resume and navigate your job application journey.
               </p>

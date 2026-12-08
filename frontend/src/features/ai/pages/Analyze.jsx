@@ -231,10 +231,7 @@ const Analyze = () => {
   return (
     <PageTransition>
       <SEO
-        title="Analyze Profile | AI Resume Builder & ATS Checker"
-        description="Analyze your resume against job postings to generate ATS scores, bullet optimizations, and role-specific interview coaching."
-        path="/analyze"
-        noindex={true}
+        page="analyze"
       />
       <Navbar />
 

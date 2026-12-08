@@ -7,10 +7,7 @@ const Terms = () => {
   return (
     <PageTransition>
       <SEO
-        title="Terms & Conditions | MatchWise AI Platform Agreement"
-        description="Read the MatchWise AI service agreement covering resume analysis, ATS checks, interview prep, account access, and responsible platform use."
-        keywords={['AI resume builder', 'ATS friendly resume', 'AI interview preparation']}
-        path="/terms"
+        page="terms"
       />
       <Navbar />
 

@@ -61,11 +61,7 @@ export default function AboutUs() {
   return (
     <main style={{ background: "#FBFAF7", color: "#151812", overflowX: "hidden" }}>
       <SEO
-        title="About MatchWise AI | Resume, ATS & Interview Coaching"
-        description="Learn how MatchWise AI helps job seekers improve resumes, pass ATS filters, and prepare for interviews with honest, practical career coaching."
-        keywords={['AI resume builder', 'ATS resume checker', 'AI interview preparation', 'resume analyzer online']}
-        path="/about"
-
+        page="about"
       />
       {/* Hero */}
       <section

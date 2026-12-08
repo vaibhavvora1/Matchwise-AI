@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">MatchWise AI — AI resume analysis and job matching</title>
+  <desc id="description">MatchWise AI helps job seekers compare resumes with roles, find skill gaps, and prepare for interviews.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#13162c"/>
+      <stop offset="1" stop-color="#322248"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <circle cx="1080" cy="90" r="290" fill="url(#glow)"/>
+  <circle cx="50" cy="650" r="260" fill="#ec4899" opacity=".07"/>
+
+  <rect x="68" y="58" width="58" height="58" rx="15" fill="url(#accent)"/>
+  <path d="M81 101V73h7l9 15 9-15h7v28h-7V84l-9 14-9-14v17z" fill="#fff"/>
+  <text x="146" y="98" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="700">MatchWise AI</text>
+
+  <text x="70" y="180" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">AI RESUME ANALYSIS · CAREER TOOLS</text>
+  <text x="66" y="278" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="64" font-weight="700">Resume match,</text>
+  <text x="66" y="352" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="700">without the guesswork.</text>
+  <text x="70" y="418" fill="#d8dae5" font-family="Segoe UI, Arial, sans-serif" font-size="24">Compare your resume with a role, find skill gaps,</text>
+  <text x="70" y="456" fill="#d8dae5" font-family="Segoe UI, Arial, sans-serif" font-size="24">and prepare for your next interview with AI.</text>
+  <text x="70" y="572" fill="#a0a6b7" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1.5">MATCHWISE-AI-PI.VERCEL.APP</text>
+
+  <rect x="796" y="182" width="340" height="304" rx="22" fill="#1b1d30" stroke="#fff" stroke-opacity=".18"/>
+  <text x="829" y="230" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Your career toolkit</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#d8dae5">
+    <circle cx="840" cy="284" r="11" fill="url(#accent)"/>
+    <path d="m835 284 4 4 7-8" fill="none" stroke="#1b1d30" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="868" y="291">ATS resume insights</text>
+    <circle cx="840" cy="342" r="11" fill="url(#accent)"/>
+    <path d="m835 342 4 4 7-8" fill="none" stroke="#1b1d30" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="868" y="349">Role-specific interview prep</text>
+    <circle cx="840" cy="400" r="11" fill="url(#accent)"/>
+    <path d="m835 400 4 4 7-8" fill="none" stroke="#1b1d30" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="868" y="407">Matched job listings</text>
+  </g>
+</svg>
