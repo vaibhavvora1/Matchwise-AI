@@ -14,7 +14,7 @@
 - `ACCESS_TOKEN_EXPIRY`: `15m` (15m–45m enforced).
 - `REFRESH_TOKEN_EXPIRY`: `7d` (7d–30d enforced).
 - `BCRYPT_SALT_ROUNDS`: `12` in production (`10` minimum).
-- `CLIENT_URL`: `http://localhost:5173` locally; `https://matchwise-ai.vrvora11.workers.dev` in production.
+- `CLIENT_URL`: `http://localhost:5173` locally; `https://matchwise-ai-pi.vercel.app` in production.
 - `COOKIE_SECURE`: `false` locally (HTTP); `true` in production (HTTPS).
 - `GOOGLE_GENAI_API_KEY`: Google Gemini API key.
 - `RAPID_API_KEY`: RapidAPI JSearch key.
@@ -24,7 +24,7 @@
 ## 2. Frontend (`frontend/.env`)
 - No secrets or API keys may ever use `VITE_*` prefixes.
 - Production builds default to `VITE_API_URL=https://matchwise-ai-1-3bpz.onrender.com/api`. Leave it unset locally to use the `/api` Vite proxy.
-- Optional public URL only: `VITE_SITE_URL=https://matchwise-ai.vrvora11.workers.dev`.
+- SEO canonical URLs, sitemap URLs, and social metadata use the fixed production origin `https://matchwise-ai-pi.vercel.app`; `VITE_SITE_URL` is not used.
 - If using the Render frontend's same-origin Nginx proxy, set `BACKEND_URL` on the **frontend** service to `https://matchwise-ai-1-3bpz.onrender.com`.
 
 ## 3. Admin Server (`admin/server/.env`)
