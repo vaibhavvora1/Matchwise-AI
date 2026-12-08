@@ -29,7 +29,7 @@ const SEO = ({
   canonical,
   noindex = false,
   ogType = 'website',
-  ogImage = `${SITE_URL}/matchwise-ai-social.svg`,
+  ogImage = `${SITE_URL}/matchwise-ai-social.png`,
   jsonLd = null,
 }) => {
   const pageMetadata = page ? SEO_PAGES[page] : null
