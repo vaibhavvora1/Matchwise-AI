@@ -40,6 +40,7 @@ const SEO = ({
   const pagePath = pageMetadata?.path || path
   const pageNoindex = pageMetadata?.noindex ?? noindex
   const canonicalUrl = canonical || buildCanonicalUrl(pagePath)
+  const ogImageType = ogImage.endsWith('.svg') ? 'image/svg+xml' : 'image/png'
   const keywordString = Array.isArray(pageKeywords)
     ? pageKeywords.filter(Boolean).join(', ')
     : pageKeywords
@@ -63,7 +64,7 @@ const SEO = ({
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={ogImage} />
       <meta property="og:image:secure_url" content={ogImage} />
-      <meta property="og:image:type" content="image/svg+xml" />
+      <meta property="og:image:type" content={ogImageType} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content="MatchWise AI resume analysis and job matching tools" />
