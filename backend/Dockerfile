@@ -20,6 +20,12 @@ COPY --from=dependencies --chown=node:node /app/node_modules ./node_modules
 
 COPY --chown=node:node . .
 
+# npm isn't needed at runtime; removing it also removes its bundled
+# (vulnerable) copy of tar flagged by Trivy.
+RUN rm -rf /usr/local/lib/node_modules/npm \
+           /usr/local/bin/npm \
+           /usr/local/bin/npx
+
 USER node
 
 EXPOSE 3000
