@@ -8,7 +8,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.27-alpine AS runtime
+FROM nginxinc/nginx-unprivileged:stable-alpine AS runtime
 
 ENV NGINX_ENVSUBST_FILTER=^(BACKEND_URL|PORT)$
 ENV PORT=8080
