@@ -8,9 +8,9 @@ const ErrorPage = () => {
   return (
     <>
       <SEO
-        title="Page Not Found — MatchWise AI"
-        description="The page you are looking for does not exist or has been moved. Return home to continue optimizing your resume and job match score."
-        noindex={true}
+        noindex
+        title="Page not found | MatchWise AI"
+        description="This page doesn't exist."
       />
 
       <main

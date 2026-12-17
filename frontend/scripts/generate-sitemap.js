@@ -10,6 +10,18 @@ const frontendRoot = path.resolve(scriptDirectory, '..')
 const distRoot = path.join(frontendRoot, 'dist')
 const publicRoot = path.join(frontendRoot, 'public')
 
+const IMAGE_TYPES = {
+  svg: 'image/svg+xml',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp',
+}
+
+const OG_IMAGE_URL = `${SITE_URL}/matchwise-ai-social.png`
+const OG_IMAGE_EXT = OG_IMAGE_URL.split('?')[0].split('.').pop().toLowerCase()
+const OG_IMAGE_TYPE = IMAGE_TYPES[OG_IMAGE_EXT] || 'image/png'
+
 const publicRouteSettings = new Map([
   ['/', ['1.0', 'weekly']],
   ['/blog', ['0.9', 'weekly']],
@@ -56,7 +68,7 @@ const buildArticleJsonLd = (post, canonicalUrl) => ({
       url: `${SITE_URL}/matchwise-ai-logo.png`,
     },
   },
-  keywords: post.keywords.join(', '),
+  keywords: (post.keywords || []).join(', '),
 })
 
 const buildOrganizationJsonLd = () => ({
@@ -81,7 +93,7 @@ const addMetadata = (template, metadata, canonicalUrl, jsonLd) => {
   const keywords = Array.isArray(metadata.keywords)
     ? metadata.keywords.filter(Boolean).join(', ')
     : metadata.keywords || ''
-  const image = `${SITE_URL}/matchwise-ai-social.png`
+  const image = OG_IMAGE_URL
   const imageAlt = 'MatchWise AI resume analysis and job matching tools'
   const ogType = metadata.ogType || 'website'
   const robots = metadata.noindex ? 'noindex, nofollow' : 'index, follow'
@@ -98,7 +110,7 @@ const addMetadata = (template, metadata, canonicalUrl, jsonLd) => {
     [/<meta\s+property=["']og:url["'][^>]*>/i, `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`],
     [/<meta\s+property=["']og:image["'][^>]*>/i, `<meta property="og:image" content="${image}" />`],
     [/<meta\s+property=["']og:image:secure_url["'][^>]*>/i, `<meta property="og:image:secure_url" content="${image}" />`],
-    [/<meta\s+property=["']og:image:type["'][^>]*>/i, '<meta property="og:image:type" content="image/png" />'],
+    [/<meta\s+property=["']og:image:type["'][^>]*>/i, `<meta property="og:image:type" content="${OG_IMAGE_TYPE}" />`],
     [/<meta\s+property=["']og:image:width["'][^>]*>/i, '<meta property="og:image:width" content="1200" />'],
     [/<meta\s+property=["']og:image:height["'][^>]*>/i, '<meta property="og:image:height" content="630" />'],
     [/<meta\s+property=["']og:image:alt["'][^>]*>/i, `<meta property="og:image:alt" content="${imageAlt}" />`],
