@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/generate-sitemap.js",
+    "analyze": "ANALYZE=true vite build",
+    "verify:seo": "node scripts/verify-seo.mjs",
     "lint": "eslint .",
     "check:dist-secrets": "node scripts/check-dist-secrets.mjs",
     "preview": "vite preview"

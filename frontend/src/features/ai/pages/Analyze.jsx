@@ -360,6 +360,9 @@ const Analyze = () => {
                       or click to browse files
                     </p>
                     <span className="badge badge-neutral">PDF · Optional</span>
+                    <p style={{ color: 'var(--color-text-muted)', fontSize: '0.75rem', marginTop: '12px', lineHeight: 1.5 }}>
+                      Your PDF is parsed in server memory for AI analysis and is not stored as a public file.
+                    </p>
                   </motion.div>
                 ) : (
                   <motion.div

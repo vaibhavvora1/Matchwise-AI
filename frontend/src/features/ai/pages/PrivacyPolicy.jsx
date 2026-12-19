@@ -98,11 +98,10 @@ const PrivacyPolicy = () => {
 
             <section>
               <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#18181b', marginBottom: '12px' }}>
-                3. How We Process Uploaded Files
+                3. How We Process Uploaded Files &amp; AI Services
               </h2>
               <p>
-                When you upload a resume file (PDF), MatchWise AI processes the file temporarily in memory using secure server-side buffer parsing to extract textual data for AI evaluation. 
-                Original raw file binaries are not stored permanently on public file storage. Your extracted career history and analysis summaries are linked exclusively to your authenticated account in our encrypted database so you can access them in your personal profile.
+                When you upload a resume PDF (up to 5 MB), MatchWise AI parses the file temporarily in server memory using <code style={{ fontSize: '0.875em' }}>pdf-parse</code> to extract text. Raw PDF binaries are not stored permanently on disk or in public cloud storage. Extracted resume text, job descriptions, and self-descriptions are sent to <strong>Google Gemini</strong> (<code style={{ fontSize: '0.875em' }}>@google/genai</code>) to generate ATS resume optimizations and interview preparation reports, and (when you run job matching) to <strong>RapidAPI JSearch</strong> to retrieve matching job listings. Your account profile and saved analysis history are stored in MongoDB until you delete them (session refresh tokens and temporary usage counters expire automatically via TTL indexes).
               </p>
             </section>
 
@@ -129,7 +128,7 @@ const PrivacyPolicy = () => {
                 6. Contact & Support
               </h2>
               <p>
-                If you have questions regarding this Privacy Policy or wish to exercise your data access or deletion rights, please reach out to our support team:
+                You can delete individual saved resume and interview reports anytime from your <Link to="/profile" style={{ color: '#d97706', fontWeight: 600 }}>Profile History</Link>. To request full account deletion or ask privacy questions, contact us:
               </p>
               <div
                 style={{
@@ -143,8 +142,9 @@ const PrivacyPolicy = () => {
                   gap: '6px',
                 }}
               >
-                <div><strong>Support Helpline:</strong> <a href="tel:8153875076" style={{ color: '#d97706', fontWeight: 700 }}>8153875076</a></div>
-                <div><strong>Instagram Support:</strong> <a href="https://instagram.com/ivaibhavora" target="_blank" rel="noopener noreferrer" style={{ color: '#d97706', fontWeight: 700 }}>@ivaibhavora</a></div>
+                <div><strong>Privacy &amp; Deletion Email:</strong> <span>[CONTACT_EMAIL_PLACEHOLDER]</span></div>
+                <div><strong>Support Form:</strong> <Link to="/contact" style={{ color: '#d97706', fontWeight: 700 }}>Contact &amp; Support</Link></div>
+                <div><strong>Instagram:</strong> <a href="https://instagram.com/ivaibhavora" target="_blank" rel="noopener noreferrer" style={{ color: '#d97706', fontWeight: 700 }}>@ivaibhavora</a></div>
               </div>
             </section>
           </div>

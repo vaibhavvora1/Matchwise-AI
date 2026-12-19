@@ -6,10 +6,10 @@ import Footer from '../../../components/layout/Footer'
 import SEO from '../../../components/ui/SEO'
 import PageTransition from '../../../components/ui/PageTransition'
 import { getBlogPostBySlug, BLOG_POSTS } from '../../../data/blogPosts'
-import { SITE_URL, buildCanonicalUrl } from '../../../constants/site'
+import { SITE_URL, OG_IMAGE_URL, buildCanonicalUrl } from '../../../constants/site'
 
 /**
- * Lightweight, safe parser for blog markdown content
+ * Lightweight, safe parser for blog markdown content.
  */
 const renderMarkdownContent = (content) => {
   const lines = content.trim().split('\n')
@@ -37,6 +37,7 @@ const renderMarkdownContent = (content) => {
           ))}
         </ul>
       )
+
       currentList = []
     }
   }
@@ -52,15 +53,21 @@ const renderMarkdownContent = (content) => {
       if (match.index > lastIndex) {
         parts.push(renderBoldItalic(text.substring(lastIndex, match.index)))
       }
+
       const label = match[1]
       const url = match[2]
       const isInternal = url.startsWith('/')
+
       if (isInternal) {
         parts.push(
           <Link
             key={`link-${match.index}`}
             to={url}
-            style={{ color: '#d97706', fontWeight: 600, textDecoration: 'underline' }}
+            style={{
+              color: '#d97706',
+              fontWeight: 600,
+              textDecoration: 'underline',
+            }}
           >
             {label}
           </Link>
@@ -72,12 +79,17 @@ const renderMarkdownContent = (content) => {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: '#d97706', fontWeight: 600, textDecoration: 'underline' }}
+            style={{
+              color: '#d97706',
+              fontWeight: 600,
+              textDecoration: 'underline',
+            }}
           >
             {label}
           </a>
         )
       }
+
       lastIndex = linkRegex.lastIndex
     }
 
@@ -91,16 +103,34 @@ const renderMarkdownContent = (content) => {
   const renderBoldItalic = (text) => {
     // Basic bold **text** and italic *text* handling
     const boldParts = text.split(/\*\*([^*]+)\*\*/g)
+
     return boldParts.map((part, i) => {
       if (i % 2 === 1) {
-        return <strong key={i} style={{ color: '#18181b', fontWeight: 700 }}>{part}</strong>
+        return (
+          <strong
+            key={i}
+            style={{ color: '#18181b', fontWeight: 700 }}
+          >
+            {part}
+          </strong>
+        )
       }
+
       // Check italics *text*
       const italicParts = part.split(/\*([^*]+)\*/g)
+
       return italicParts.map((sub, j) => {
         if (j % 2 === 1) {
-          return <em key={j} style={{ fontStyle: 'italic', color: '#1e293b' }}>{sub}</em>
+          return (
+            <em
+              key={j}
+              style={{ fontStyle: 'italic', color: '#1e293b' }}
+            >
+              {sub}
+            </em>
+          )
         }
+
         return sub
       })
     })
@@ -117,6 +147,7 @@ const renderMarkdownContent = (content) => {
 
     if (line === '---') {
       flushList()
+
       elements.push(
         <hr
           key={`hr-${keyCounter++}`}
@@ -127,11 +158,13 @@ const renderMarkdownContent = (content) => {
           }}
         />
       )
+
       continue
     }
 
     if (line.startsWith('### ')) {
       flushList()
+
       elements.push(
         <h3
           key={`h3-${keyCounter++}`}
@@ -148,11 +181,13 @@ const renderMarkdownContent = (content) => {
           {renderInline(line.replace('### ', ''))}
         </h3>
       )
+
       continue
     }
 
     if (line.startsWith('## ')) {
       flushList()
+
       elements.push(
         <h2
           key={`h2-${keyCounter++}`}
@@ -171,6 +206,7 @@ const renderMarkdownContent = (content) => {
           {renderInline(line.replace('## ', ''))}
         </h2>
       )
+
       continue
     }
 
@@ -185,6 +221,7 @@ const renderMarkdownContent = (content) => {
     }
 
     flushList()
+
     elements.push(
       <p
         key={`p-${keyCounter++}`}
@@ -201,6 +238,7 @@ const renderMarkdownContent = (content) => {
   }
 
   flushList()
+
   return elements
 }
 
@@ -212,34 +250,72 @@ const BlogPost = () => {
     return <Navigate to="/blog" replace />
   }
 
-  const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 2)
+  const relatedPosts = BLOG_POSTS
+    .filter((p) => p.slug !== post.slug)
+    .slice(0, 2)
 
+  const canonicalUrl = buildCanonicalUrl(`/blog/${post.slug}`)
+
+  // Normalize keywords to an array.
+  const keywords = Array.isArray(post.keywords)
+    ? post.keywords
+    : []
+
+  /**
+   * BlogPosting + BreadcrumbList structured data.
+   *
+   * Organization is referenced through its existing @id
+   * defined in the site's static Organization schema.
+   */
   const articleJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
-    dateModified: post.date,
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': buildCanonicalUrl(`/blog/${post.slug}`),
-    },
-    author: {
-      '@type': 'Organization',
-      name: 'MatchWise AI',
-      url: SITE_URL,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'MatchWise AI',
-      url: SITE_URL,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE_URL}/matchwise-ai-logo.png`,
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${canonicalUrl}#article`,
+        headline: post.title,
+        description: post.description,
+        image: OG_IMAGE_URL,
+        datePublished: post.date,
+        dateModified: post.date,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+        author: {
+          '@id': `${SITE_URL}/#organization`,
+        },
+        publisher: {
+          '@id': `${SITE_URL}/#organization`,
+        },
+        keywords,
+        inLanguage: 'en-IN',
       },
-    },
-    keywords: post.keywords.join(', '),
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: buildCanonicalUrl('/'),
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Blog',
+            item: buildCanonicalUrl('/blog'),
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: post.title,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
   }
 
   return (
@@ -247,11 +323,12 @@ const BlogPost = () => {
       <SEO
         title={post.title}
         description={post.description}
-        keywords={post.keywords}
+        keywords={keywords}
         path={`/blog/${post.slug}`}
         ogType="article"
         jsonLd={articleJsonLd}
       />
+
       <Navbar />
 
       <main
@@ -262,7 +339,14 @@ const BlogPost = () => {
           background: 'var(--color-bg, #fdfbf7)',
         }}
       >
-        <div className="container" style={{ maxWidth: '820px', margin: '0 auto', padding: '0 24px' }}>
+        <div
+          className="container"
+          style={{
+            maxWidth: '820px',
+            margin: '0 auto',
+            padding: '0 24px',
+          }}
+        >
           {/* Breadcrumbs */}
           <nav
             aria-label="Breadcrumb"
@@ -275,15 +359,27 @@ const BlogPost = () => {
               marginBottom: '24px',
             }}
           >
-            <Link to="/" style={{ color: '#64748b', textDecoration: 'none' }}>
+            <Link
+              to="/"
+              style={{ color: '#64748b', textDecoration: 'none' }}
+            >
               Home
             </Link>
+
             <span>/</span>
-            <Link to="/blog" style={{ color: '#64748b', textDecoration: 'none' }}>
+
+            <Link
+              to="/blog"
+              style={{ color: '#64748b', textDecoration: 'none' }}
+            >
               Blog
             </Link>
+
             <span>/</span>
-            <span style={{ color: '#d97706', fontWeight: 600 }}>Article</span>
+
+            <span style={{ color: '#d97706', fontWeight: 600 }}>
+              Article
+            </span>
           </nav>
 
           {/* Article Header */}
@@ -310,9 +406,14 @@ const BlogPost = () => {
               >
                 MatchWise AI Career Guide
               </span>
+
               <span>Published {post.date}</span>
+
               <span>•</span>
-              <span style={{ fontWeight: 600, color: '#d97706' }}>{post.readTime}</span>
+
+              <span style={{ fontWeight: 600, color: '#d97706' }}>
+                {post.readTime}
+              </span>
             </div>
 
             <h1
@@ -359,7 +460,8 @@ const BlogPost = () => {
           {/* Call to Action Box */}
           <div
             style={{
-              background: 'linear-gradient(135deg, rgba(254, 243, 199, 0.7) 0%, rgba(254, 215, 170, 0.45) 100%)',
+              background:
+                'linear-gradient(135deg, rgba(254, 243, 199, 0.7) 0%, rgba(254, 215, 170, 0.45) 100%)',
               border: '1px solid rgba(245, 158, 11, 0.35)',
               borderRadius: '20px',
               padding: '36px 28px',
@@ -378,6 +480,7 @@ const BlogPost = () => {
             >
               Ready to Upgrade Your Resume and Ace Your Interviews?
             </h2>
+
             <p
               style={{
                 color: '#92400e',
@@ -387,15 +490,26 @@ const BlogPost = () => {
                 lineHeight: 1.55,
               }}
             >
-              Use MatchWise AI to check your ATS score, rewrite bullets with high-impact action verbs, and practice role-tailored mock interview questions for free.
+              Use MatchWise AI to check your ATS score, rewrite bullets with
+              high-impact action verbs, and practice role-tailored mock
+              interview questions for free.
             </p>
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
+
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'center',
+                gap: '12px',
+                flexWrap: 'wrap',
+              }}
+            >
               <Link to="/analyze" style={{ textDecoration: 'none' }}>
                 <motion.button
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.98 }}
                   style={{
-                    background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+                    background:
+                      'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
                     color: '#ffffff',
                     fontWeight: 700,
                     fontSize: '0.95rem',
@@ -409,6 +523,7 @@ const BlogPost = () => {
                   Analyze Resume Now
                 </motion.button>
               </Link>
+
               <Link to="/blog" style={{ textDecoration: 'none' }}>
                 <motion.button
                   whileHover={{ scale: 1.04 }}
@@ -444,7 +559,14 @@ const BlogPost = () => {
               >
                 Recommended Reading
               </h2>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr',
+                  gap: '20px',
+                }}
+              >
                 {relatedPosts.map((related) => (
                   <Link
                     key={related.slug}
@@ -459,9 +581,16 @@ const BlogPost = () => {
                       transition: 'border-color 0.2s',
                     }}
                   >
-                    <span style={{ fontSize: '0.75rem', color: '#d97706', fontWeight: 600 }}>
+                    <span
+                      style={{
+                        fontSize: '0.75rem',
+                        color: '#d97706',
+                        fontWeight: 600,
+                      }}
+                    >
                       {related.readTime}
                     </span>
+
                     <h3
                       style={{
                         fontFamily: 'var(--font-serif)',
@@ -474,7 +603,14 @@ const BlogPost = () => {
                     >
                       {related.title}
                     </h3>
-                    <span style={{ fontSize: '0.85rem', color: '#d97706', fontWeight: 600 }}>
+
+                    <span
+                      style={{
+                        fontSize: '0.85rem',
+                        color: '#d97706',
+                        fontWeight: 600,
+                      }}
+                    >
                       Read Article →
                     </span>
                   </Link>

@@ -1,72 +1,89 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google Tag Manager -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        window.dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-    </script>
-    <script
-      async
-      src="https://www.googletagmanager.com/gtm.js?id=GTM-M2RZ9ZLL"
-    ></script>
-    <!-- End Google Tag Manager -->
-
-    <!-- Basic SEO -->
+    <!-- Charset and viewport -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>AI Resume Builder &amp; ATS Checker | MatchWise</title>
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+          'gtm.start': new Date().getTime(),
+          event: 'gtm.js',
+        });
+
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+
+        j.async = true;
+        j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-M2RZ9ZLL');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Basic SEO -->
+    <title>AI Resume Builder, ATS Checker &amp; Interview Prep | MatchWise</title>
 
     <meta
       name="description"
-      content="Build ATS-friendly resumes, check your ATS score and prepare for interviews with MatchWise AI."
+      content="Build an ATS-friendly resume with AI, check your ATS score against any job description, find skill gaps and practice interview questions from your resume."
     />
 
-    <meta name="robots" content="index, follow" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large"
+    />
+
     <meta name="author" content="MatchWise AI" />
     <meta name="theme-color" content="#ffffff" />
 
     <!-- Canonical URL -->
     <link
       rel="canonical"
-      href="https://matchwise-ai-pi.vercel.app/"
+      href="__SITE_URL__/"
     />
 
-    <!-- Favicon -->
+    <!-- Icons -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" href="/matchwise-ai-logo.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Open Graph: WhatsApp, Facebook, LinkedIn -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MatchWise AI" />
 
     <meta
       property="og:title"
-      content="AI Resume Builder &amp; ATS Checker | MatchWise"
+      content="AI Resume Builder, ATS Checker &amp; Interview Prep | MatchWise"
     />
 
     <meta
       property="og:description"
-      content="Match your resume with any job. Check ATS scores and prepare for interviews."
+      content="Build an ATS-friendly resume, check your ATS score, find skill gaps and practice interview questions from your resume with MatchWise AI."
     />
 
     <meta
       property="og:url"
-      content="https://matchwise-ai-pi.vercel.app/"
+      content="__SITE_URL__/"
     />
 
     <meta
       property="og:image"
-      content="https://matchwise-ai-pi.vercel.app/matchwise-ai-social.png"
+      content="__SITE_URL__/matchwise-ai-social.png"
     />
 
     <meta
       property="og:image:secure_url"
-      content="https://matchwise-ai-pi.vercel.app/matchwise-ai-social.png"
+      content="__SITE_URL__/matchwise-ai-social.png"
     />
 
     <meta property="og:image:type" content="image/png" />
@@ -75,54 +92,100 @@
 
     <meta
       property="og:image:alt"
-      content="MatchWise AI - Analyze your resume, check ATS scores and prepare for interviews. Try MatchWise AI free."
+      content="MatchWise AI resume analysis and job matching tools"
     />
+
+    <meta property="og:locale" content="en_IN" />
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
 
     <meta
       name="twitter:title"
-      content="AI Resume Builder &amp; ATS Checker | MatchWise"
+      content="AI Resume Builder, ATS Checker &amp; Interview Prep | MatchWise"
     />
 
     <meta
       name="twitter:description"
-      content="Match your resume with any job. Check ATS scores and prepare for interviews."
+      content="Build an ATS-friendly resume, check your ATS score, find skill gaps and practice interview questions from your resume with MatchWise AI."
     />
 
     <meta
       name="twitter:image"
-      content="https://matchwise-ai-pi.vercel.app/matchwise-ai-social.png"
+      content="__SITE_URL__/matchwise-ai-social.png"
     />
 
     <meta
       name="twitter:image:alt"
-      content="MatchWise AI - Your AI-powered resume and career assistant."
+      content="MatchWise AI resume analysis and job matching tools"
     />
 
-    <!-- SEO Keywords -->
-    <meta
-      name="keywords"
-      content="AI resume builder, ATS resume checker, ATS friendly resume, AI interview preparation, resume analyzer, job matching AI"
-    />
+    <!-- Structured Data: Organization, WebSite, WebApplication, WebPage -->
+    <!-- Keep Organization defined only once site-wide. -->
 
-    <!-- Organization Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "MatchWise AI",
-        "url": "https://matchwise-ai-pi.vercel.app/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://matchwise-ai-pi.vercel.app/matchwise-ai-logo.png",
-          "width": 512,
-          "height": 512
-        },
-        "description": "Build ATS-friendly resumes, check your ATS score and prepare for interviews with MatchWise AI.",
-        "sameAs": [
-          "https://instagram.com/ivaibhavora"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "__SITE_URL__/#organization",
+            "name": "MatchWise AI",
+            "url": "__SITE_URL__/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "__SITE_URL__/matchwise-ai-logo.png",
+              "width": 512,
+              "height": 512
+            },
+            "description": "Build ATS-friendly resumes, check your ATS score and prepare for interviews with MatchWise AI.",
+            "sameAs": [
+              "https://instagram.com/ivaibhavora"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "__SITE_URL__/#website",
+            "url": "__SITE_URL__/",
+            "name": "MatchWise AI",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "__SITE_URL__/#organization"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "__SITE_URL__/#webapp",
+            "name": "MatchWise AI",
+            "url": "__SITE_URL__/",
+            "description": "Build an ATS-friendly resume with AI, check your ATS score against any job description, find skill gaps and practice interview questions from your resume.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "browserRequirements": "Requires JavaScript",
+            "inLanguage": "en",
+            "featureList": [
+              "AI resume builder",
+              "ATS score check against a job description",
+              "Skill gap analysis",
+              "Interview practice questions based on your resume"
+            ],
+            "publisher": {
+              "@id": "__SITE_URL__/#organization"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "__SITE_URL__/#webpage",
+            "url": "__SITE_URL__/",
+            "name": "AI Resume Builder, ATS Checker & Interview Prep | MatchWise",
+            "isPartOf": {
+              "@id": "__SITE_URL__/#website"
+            },
+            "about": {
+              "@id": "__SITE_URL__/#organization"
+            },
+            "inLanguage": "en"
+          }
         ]
       }
     </script>
@@ -140,8 +203,29 @@
     </noscript>
     <!-- End Google Tag Manager (noscript) -->
 
+    <!-- React Application -->
     <div id="root"></div>
 
+    <!-- Fallback content for crawlers without JavaScript -->
+    <noscript>
+      <main>
+        <h1>
+          AI Resume Builder, ATS Checker and Interview Prep
+        </h1>
+
+        <p>
+          MatchWise AI helps you build an ATS-friendly resume with AI,
+          check your ATS score against any job description, find skill
+          gaps and practice interview questions from your resume.
+        </p>
+
+        <p>
+          Please enable JavaScript to use MatchWise AI.
+        </p>
+      </main>
+    </noscript>
+
+    <!-- React Entry Point -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
